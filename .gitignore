@@ -1,0 +1,10 @@
+# too large for GitHub (>100 MB per file / ~1 GB per repo); all re-downloadable
+Resources/ROGII2_public_notebooks/baseline_output/submission.csv.zip
+Advanced EDA/output_v*/eda_outputs.zip
+# third-party git clones (1.3 GB total, nested .git): re-clone with Resources/ROGII1_top_code/clone_repos.sh
+Resources/ROGII1_top_code/*_github/
+# secrets: never commit Kaggle credentials
+kaggle.json
+.kaggle/
+__pycache__/
+*.pyc

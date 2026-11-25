@@ -1,0 +1,28 @@
+{
+  "id": "gufanmingmie/candidate-path-ensemble-with-residual-correction",
+  "id_no": 129814138,
+  "title": "Candidate-Path Ensemble with Residual Correction",
+  "code_file": "candidate-path-ensemble-with-residual-correction.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+  "machine_shape": "None"
+}

@@ -1,0 +1,198 @@
+[{"stream_name":"stderr","time":9.906991465,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.907054103,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.907060109,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.907063368,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.72357986,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.723634756,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.72364231,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.723647271,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.809617138,"data":"['datasets', 'asimandia', 'rogii-wellbore-test', 'rogii-wellbore-train', 'test_images_01', 'test_images_02', 'AGENTS.md', 'metric.py', 'metric_native.rs', 'sample_submission.csv', 'train_images_b01', 'train_images_b02', 'train_images_b03', 'train_images_b04', 'train_images_b05', 'train_images_b06', 'train_images_b07', 'train_images_b08', 'train_images_b09', 'train_images_b10', 'train_images_b11', 'train_images_b12', 'train_masks_b01', 'train_masks_b02', 'train_masks_b03', 'train_masks_b04', 'train_masks_b05', 'train_masks_b06', 'train_masks_b07', 'train_masks_b08', 'train_masks_b09', 'train_masks_b10', 'train_masks_b11', 'train_masks_b12', 'train_curves_b01.csv', 'train_curves_b02.csv', 'train_curves_b03.csv', 'train_curves_b04.csv', 'train_curves_b05.csv', 'train_curves_b06.csv', 'train_curves_b07.csv', 'train_curves_b08.csv', 'train_curves_b09.csv', 'train_curves_b10.csv', 'train_curves_b11.csv', 'train_curves_b12.csv', 'train_manifest.csv']\n"}
+,{"stream_name":"stdout","time":14.836602616,"data":"\n"}
+,{"stream_name":"stdout","time":14.836636673,"data":"## 1. Inventory and image sizes  (t=1s)\n"}
+,{"stream_name":"stdout","time":14.922885048,"data":"train wells: 5913 {'b01': 500, 'b02': 500, 'b03': 500, 'b04': 500, 'b05': 500, 'b06': 500, 'b07': 500, 'b08': 499, 'b09': 500, 'b10': 499, 'b11': 500, 'b12': 415}\n"}
+,{"stream_name":"stdout","time":687.423708524,"data":"modes: {('test', 'RGB'): 569, ('test', '1'): 192, ('test', 'P'): 184, ('test', 'RGBA'): 51, ('test', 'L'): 4, ('train', 'RGB'): 4781, ('train', 'RGBA'): 537, ('train', '1'): 316, ('train', 'P'): 268, ('train', 'L'): 11}\n"}
+,{"stream_name":"stdout","time":687.470831026,"data":"            W                                                             H                                                              \n"}
+,{"stream_name":"stdout","time":687.470872306,"data":"        count    mean    std    min     25%     50%     75%     max   count     mean      std    min      25%      50%      75%       max\n"}
+,{"stream_name":"stdout","time":687.470878864,"data":"split                                                                                                                                    \n"}
+,{"stream_name":"stdout","time":687.470884566,"data":"test   1000.0  1494.0  449.0  385.0  1010.0  1700.0  1701.0  5100.0  1000.0  62024.0  45981.0  641.0  26341.0  47854.0  92442.0  207957.0\n"}
+,{"stream_name":"stdout","time":687.470890151,"data":"train  5913.0  1535.0  419.0  287.0  1275.0  1700.0  1700.0  7030.0  5913.0  66498.0  49492.0  717.0  25001.0  52256.0  98705.0  282834.0\n"}
+,{"stream_name":"stdout","time":687.49358228,"data":"                     W              H        \n"}
+,{"stream_name":"stdout","time":687.493625196,"data":"                median   max   median     max\n"}
+,{"stream_name":"stdout","time":687.493656037,"data":"part                                         \n"}
+,{"stream_name":"stdout","time":687.493661078,"data":"b01             1700.0  4800  50361.0  211925\n"}
+,{"stream_name":"stdout","time":687.493665049,"data":"b02             1700.0  3000  59880.5  223482\n"}
+,{"stream_name":"stdout","time":687.493696227,"data":"b03             1700.0  2933  50732.0  242504\n"}
+,{"stream_name":"stdout","time":687.493703955,"data":"b04             1700.0  6800  57670.5  227848\n"}
+,{"stream_name":"stdout","time":687.49370811,"data":"b05             1700.0  5398  55867.0  282834\n"}
+,{"stream_name":"stdout","time":687.49371297,"data":"b06             1700.0  4964  46837.0  240068\n"}
+,{"stream_name":"stdout","time":687.493717313,"data":"b07             1700.0  2835  55180.0  222828\n"}
+,{"stream_name":"stdout","time":687.493721963,"data":"b08             1700.0  4323  53203.0  226352\n"}
+,{"stream_name":"stdout","time":687.493726277,"data":"b09             1700.0  7030  50663.5  202396\n"}
+,{"stream_name":"stdout","time":687.493730785,"data":"b10             1700.0  4293  50260.0  227652\n"}
+,{"stream_name":"stdout","time":687.49373544,"data":"b11             1700.0  7030  52485.5  214831\n"}
+,{"stream_name":"stdout","time":687.493739762,"data":"b12             1700.0  3647  45386.0  224690\n"}
+,{"stream_name":"stdout","time":687.493743521,"data":"test_images_01  1700.0  5100  51241.5  206618\n"}
+,{"stream_name":"stdout","time":687.49374766,"data":"test_images_02  1695.0  2970  41921.0  207957\n"}
+,{"stream_name":"stdout","time":687.508473046,"data":"total pixels (Gpx): train 634.9  test 98.1\n"}
+,{"stream_name":"stdout","time":688.571302502,"data":"\n"}
+,{"stream_name":"stdout","time":688.571347492,"data":"## 2. Annotation statistics  (t=675s)\n"}
+,{"stream_name":"stdout","time":726.33716017,"data":"b01 38s\n"}
+,{"stream_name":"stdout","time":765.074779038,"data":"b02 39s\n"}
+,{"stream_name":"stdout","time":802.230788687,"data":"b03 37s\n"}
+,{"stream_name":"stdout","time":840.941220618,"data":"b04 39s\n"}
+,{"stream_name":"stdout","time":879.260196953,"data":"b05 38s\n"}
+,{"stream_name":"stdout","time":915.500369027,"data":"b06 36s\n"}
+,{"stream_name":"stdout","time":956.938320669,"data":"b07 41s\n"}
+,{"stream_name":"stdout","time":998.982092015,"data":"b08 42s\n"}
+,{"stream_name":"stdout","time":1036.696855684,"data":"b09 38s\n"}
+,{"stream_name":"stdout","time":1072.002164967,"data":"b10 35s\n"}
+,{"stream_name":"stdout","time":1110.330310733,"data":"b11 38s\n"}
+,{"stream_name":"stdout","time":1142.231639468,"data":"b12 32s\n"}
+,{"stream_name":"stdout","time":1143.69928039,"data":"      n_curves  n_gaps  n_zone  zone_cover        H\n"}
+,{"stream_name":"stdout","time":1143.699322335,"data":"part                                               \n"}
+,{"stream_name":"stdout","time":1143.699329907,"data":"b01        4.0     7.0     3.0         1.0  50361.0\n"}
+,{"stream_name":"stdout","time":1143.6993354,"data":"b02        5.0    12.0     3.0         1.0  59880.5\n"}
+,{"stream_name":"stdout","time":1143.699340542,"data":"b03        4.0     9.5     2.0         1.0  50732.0\n"}
+,{"stream_name":"stdout","time":1143.699346215,"data":"b04        4.0    10.0     3.0         1.0  57670.5\n"}
+,{"stream_name":"stdout","time":1143.699351767,"data":"b05        4.0     8.0     3.0         1.0  55867.0\n"}
+,{"stream_name":"stdout","time":1143.699357106,"data":"b06        4.0     7.0     2.0         1.0  46837.0\n"}
+,{"stream_name":"stdout","time":1143.69936221,"data":"b07        4.0    10.0     2.5         1.0  55180.0\n"}
+,{"stream_name":"stdout","time":1143.699385941,"data":"b08        5.0    13.0     3.0         1.0  53203.0\n"}
+,{"stream_name":"stdout","time":1143.69939051,"data":"b09        4.0     8.0     3.0         1.0  50663.5\n"}
+,{"stream_name":"stdout","time":1143.699394327,"data":"b10        4.0     8.0     3.0         1.0  50260.0\n"}
+,{"stream_name":"stdout","time":1143.699398271,"data":"b11        4.0    10.0     2.5         1.0  52485.5\n"}
+,{"stream_name":"stdout","time":1143.69940252,"data":"b12        4.0     5.0     3.0         1.0  45386.0\n"}
+,{"stream_name":"stdout","time":1143.702157167,"data":"curves/well: {'count': 5913.0, 'mean': 7.6, 'std': 7.8, 'min': 1.0, '25%': 2.0, '50%': 4.0, '75%': 11.0, 'max': 95.0}\n"}
+,{"stream_name":"stdout","time":1143.706741487,"data":"wells with 0 curves: 0 | with \u003e300 curves: 0\n"}
+,{"stream_name":"stdout","time":1143.708156227,"data":"zone rects/well: {1: 1168, 2: 1700, 3: 787, 4: 613, 5: 259, 6: 1160, 7: 33, 8: 89, 9: 29, 10: 33, 11: 8, 12: 16, 13: 3, 14: 1, 15: 5}\n"}
+,{"stream_name":"stdout","time":1143.711734457,"data":"zone height / image height: {'count': 5913.0, 'mean': 0.938, 'std': 0.163, 'min': 0.01, '25%': 0.998, '50%': 1.0, '75%': 1.0, 'max': 1.677}\n"}
+,{"stream_name":"stdout","time":1143.717155347,"data":"curve y-extent: {'count': 44775.0, 'mean': 39568.0, 'std': 43374.0, 'min': 1.0, '5%': 1608.0, '25%': 3118.0, '50%': 20166.0, '75%': 81702.0, '95%': 110971.0, 'max': 282714.0}\n"}
+,{"stream_name":"stdout","time":1143.723463181,"data":"curve x-width (x1-x0): {'count': 44775.0, 'mean': 266.0, 'std': 564.0, 'min': 0.0, '5%': 30.0, '50%': 211.0, '95%': 669.0, 'max': 70487.0}\n"}
+,{"stream_name":"stdout","time":1143.728340814,"data":"curves with gaps: 0.463; gaps/curve mean 11.87; gap length median 62 p95 5382\n"}
+,{"stream_name":"stdout","time":1143.73045688,"data":"backtracking (length fraction going up): share of curves with \u003e1%: 0.0000, \u003e10%: 0.0000\n"}
+,{"stream_name":"stdout","time":1143.731664623,"data":"wrap-like jumps (|dx|\u003e40 within 3 rows): share of curves with \u003e=1: 0.449, mean per curve 71.35\n"}
+,{"stream_name":"stdout","time":1143.732891181,"data":"annotated points outside zone (curve-level mean in_zone_frac): 0.9987\n"}
+,{"stream_name":"stdout","time":1143.7348126,"data":"GT curves longer than 2,000,000 px (above the submission limit): 9; longest 7804719 px\n"}
+,{"stream_name":"stdout","time":1143.740336576,"data":"curve length / y-extent (wiggliness): median 1.3 p95 6.4\n"}
+,{"stream_name":"stdout","time":1143.743739286,"data":"vertices per 1000 px of curve: median 109.1\n"}
+,{"stream_name":"stdout","time":1143.770122608,"data":"\n"}
+,{"stream_name":"stdout","time":1143.770169317,"data":"## 3. Metric windows  (t=1130s)\n"}
+,{"stream_name":"stdout","time":1143.803303779,"data":"windows/well (scored): {'count': 5913.0, 'mean': 38.6, 'std': 29.2, 'min': 1.0, '25%': 15.0, '50%': 29.0, '75%': 60.0, 'max': 177.0}\n"}
+,{"stream_name":"stdout","time":1143.813106271,"data":"annotated curves per scored window: {'count': 228018.0, 'mean': 5.0, 'std': 3.9, 'min': 1.0, '10%': 1.0, '50%': 3.0, '90%': 11.0, '99%': 12.0, 'max': 31.0}\n"}
+,{"stream_name":"stdout","time":1143.828165468,"data":"{'b01': 4.0, 'b02': 3.0, 'b03': 3.0, 'b04': 3.0, 'b05': 3.0, 'b06': 3.0, 'b07': 3.0, 'b08': 4.0, 'b09': 3.0, 'b10': 3.0, 'b11': 3.0, 'b12': 3.0}\n"}
+,{"stream_name":"stdout","time":1143.829367957,"data":"share of windows with exactly 1 curve: 0.177\n"}
+,{"stream_name":"stdout","time":1144.014833041,"data":"\n"}
+,{"stream_name":"stdout","time":1144.014869273,"data":"## 4. Crossings  (t=1130s)\n"}
+,{"stream_name":"stdout","time":1156.387450894,"data":"crossings per well: {'count': 260.0, 'mean': 6321.2, 'std': 14555.4, 'min': 0.0, '50%': 287.5, '90%': 22926.0, 'max': 116991.0}\n"}
+,{"stream_name":"stdout","time":1156.390001931,"data":"share of wells with \u003e=1 crossing: 0.688\n"}
+,{"stream_name":"stdout","time":1156.39525922,"data":"rows where two curves are within 4 px, per well: median 2897, p90 878479\n"}
+,{"stream_name":"stdout","time":1156.396431012,"data":"      crossings  touch_rows\n"}
+,{"stream_name":"stdout","time":1156.396457066,"data":"part                       \n"}
+,{"stream_name":"stdout","time":1156.396462186,"data":"b01       399.5      6559.0\n"}
+,{"stream_name":"stdout","time":1156.396466201,"data":"b02        16.0       224.0\n"}
+,{"stream_name":"stdout","time":1156.396470257,"data":"b03       528.0      2326.0\n"}
+,{"stream_name":"stdout","time":1156.396474245,"data":"b04       202.5      2725.0\n"}
+,{"stream_name":"stdout","time":1156.396478353,"data":"b05       413.0      5393.0\n"}
+,{"stream_name":"stdout","time":1156.396482253,"data":"b06       157.5       681.0\n"}
+,{"stream_name":"stdout","time":1156.39648598,"data":"b07       472.0      1142.0\n"}
+,{"stream_name":"stdout","time":1156.396489623,"data":"b08       685.0      3660.0\n"}
+,{"stream_name":"stdout","time":1156.396494158,"data":"b09       455.5      8720.0\n"}
+,{"stream_name":"stdout","time":1156.396497743,"data":"b10       221.0      2651.0\n"}
+,{"stream_name":"stdout","time":1156.396501337,"data":"b11      3699.0     20760.0\n"}
+,{"stream_name":"stdout","time":1156.396505152,"data":"b12        41.0        70.0\n"}
+,{"stream_name":"stdout","time":1156.437246634,"data":"\n"}
+,{"stream_name":"stdout","time":1156.437284779,"data":"## 5. Colour and dash style  (t=1143s)\n"}
+,{"stream_name":"stdout","time":1547.323195127,"data":"wells sampled: 72 curves: 522\n"}
+,{"stream_name":"stdout","time":1547.324532784,"data":"curve hue share: {'black': 0.483, 'red': 0.182, 'green': 0.167, 'blue': 0.138, 'orange/brown': 0.019, 'yellow': 0.006, 'purple/magenta': 0.004, 'grey': 0.002}\n"}
+,{"stream_name":"stdout","time":1547.33451566,"data":"hue share per batch:\n"}
+,{"stream_name":"stdout","time":1547.334568466,"data":"hue   black  blue  green  grey  orange/brown  purple/magenta   red  yellow\n"}
+,{"stream_name":"stdout","time":1547.334576019,"data":"part                                                                      \n"}
+,{"stream_name":"stdout","time":1547.334582107,"data":"b01    0.29  0.18   0.35  0.00          0.00            0.00  0.18    0.00\n"}
+,{"stream_name":"stdout","time":1547.334587912,"data":"b02    0.44  0.00   0.33  0.00          0.00            0.00  0.22    0.00\n"}
+,{"stream_name":"stdout","time":1547.334592949,"data":"b03    0.34  0.23   0.20  0.00          0.02            0.00  0.20    0.00\n"}
+,{"stream_name":"stdout","time":1547.334598013,"data":"b04    0.50  0.19   0.11  0.00          0.00            0.00  0.20    0.00\n"}
+,{"stream_name":"stdout","time":1547.334602997,"data":"b05    0.45  0.14   0.12  0.02          0.00            0.00  0.26    0.02\n"}
+,{"stream_name":"stdout","time":1547.334615123,"data":"b06    0.26  0.16   0.35  0.00          0.03            0.06  0.13    0.00\n"}
+,{"stream_name":"stdout","time":1547.334619166,"data":"b07    0.30  0.20   0.50  0.00          0.00            0.00  0.00    0.00\n"}
+,{"stream_name":"stdout","time":1547.334622529,"data":"b08    0.62  0.05   0.14  0.00          0.04            0.00  0.15    0.00\n"}
+,{"stream_name":"stdout","time":1547.334625909,"data":"b09    0.57  0.04   0.16  0.00          0.06            0.00  0.14    0.04\n"}
+,{"stream_name":"stdout","time":1547.334629413,"data":"b10    0.58  0.12   0.14  0.00          0.00            0.00  0.16    0.00\n"}
+,{"stream_name":"stdout","time":1547.334632811,"data":"b11    0.56  0.12   0.06  0.00          0.03            0.00  0.22    0.00\n"}
+,{"stream_name":"stdout","time":1547.334652829,"data":"b12    0.34  0.32   0.16  0.00          0.00            0.00  0.18    0.00\n"}
+,{"stream_name":"stdout","time":1547.340000256,"data":"distinct hues per well: median 2\n"}
+,{"stream_name":"stdout","time":1547.341212259,"data":"ink_frac (low = dashed/dotted/faint): {'count': 522.0, 'mean': 0.97, 'std': 0.09, 'min': 0.27, '10%': 0.93, '25%': 0.97, '50%': 1.0, 'max': 1.0}\n"}
+,{"stream_name":"stdout","time":1547.342497543,"data":"share of curves with ink_frac \u003c 0.7 (likely dashed/dotted): 0.025\n"}
+,{"stream_name":"stdout","time":1547.354318367,"data":"share of curves sharing a hue with another curve of the same well: 0.334\n"}
+,{"stream_name":"stdout","time":1547.386952424,"data":"\n"}
+,{"stream_name":"stdout","time":1547.386986976,"data":"## 6. Masks  (t=1534s)\n"}
+,{"stream_name":"stdout","time":1586.058316269,"data":"          id part           shape  mask_px  px_per_curve_px  mask_outside_zone  pos_frac\n"}
+,{"stream_name":"stdout","time":1586.05835548,"data":"0   01751196  b01    (30210, 868)   506815         2.148735       4.371141e-01  0.019328\n"}
+,{"stream_name":"stdout","time":1586.058362797,"data":"1   01f6d380  b01    (13669, 677)   384246         2.027962       5.556466e-01  0.041523\n"}
+,{"stream_name":"stdout","time":1586.058376043,"data":"2   18c9101e  b02   (74004, 2142)  1108137         2.287592       4.847144e-01  0.006991\n"}
+,{"stream_name":"stdout","time":1586.058380037,"data":"3   1988e8c9  b02   (15493, 1125)   244513         2.328978       5.706445e-01  0.014029\n"}
+,{"stream_name":"stdout","time":1586.05838353,"data":"4   2e5c8078  b03   (86065, 1700)  1865681         1.635696       5.359973e-07  0.012752\n"}
+,{"stream_name":"stdout","time":1586.058387177,"data":"5   2efd4fa2  b03     (8510, 818)    39811         2.650228       0.000000e+00  0.005719\n"}
+,{"stream_name":"stdout","time":1586.058390609,"data":"6   455348f7  b04  (112901, 1700)  1366651         2.515119       1.555093e-01  0.007121\n"}
+,{"stream_name":"stdout","time":1586.058394101,"data":"7   45e64048  b04   (22903, 1700)   624362         1.757333       0.000000e+00  0.016036\n"}
+,{"stream_name":"stdout","time":1586.058397406,"data":"8   5ba2e391  b05   (34133, 1701)  1012228         1.660199       1.000000e+00  0.017434\n"}
+,{"stream_name":"stdout","time":1586.058401652,"data":"9   5c0d52b3  b05  (204623, 1700)  5810202         1.902443       0.000000e+00  0.016703\n"}
+,{"stream_name":"stdout","time":1586.058405016,"data":"10  729eb149  b06   (65106, 1700)   615090         2.763505       0.000000e+00  0.005557\n"}
+,{"stream_name":"stdout","time":1586.05840842,"data":"11  7351493f  b06   (23835, 1125)   686934         2.036983       7.522222e-01  0.025618\n"}
+,{"stream_name":"stdout","time":1586.058417675,"data":"12  8880da77  b07   (57367, 1700)   617444         2.662379       0.000000e+00  0.006331\n"}
+,{"stream_name":"stdout","time":1586.058422924,"data":"13  895f7567  b07   (14898, 1125)   154845         2.204649       1.000000e+00  0.009239\n"}
+,{"stream_name":"stdout","time":1586.0584263,"data":"14  9e53811c  b08   (31465, 1650)   572867         2.062597       0.000000e+00  0.011034\n"}
+,{"stream_name":"stdout","time":1586.058429619,"data":"15  9ec9d9f2  b08   (89102, 1888)  1058861         2.318087       1.959370e-02  0.006294\n"}
+,{"stream_name":"stdout","time":1586.058433068,"data":"16  b2f3fecc  b09   (99200, 2154)  3656570         1.999512       5.733414e-01  0.017113\n"}
+,{"stream_name":"stdout","time":1586.058436373,"data":"17  b35a5a8c  b09   (41302, 1700)   899929         1.751477       0.000000e+00  0.012817\n"}
+,{"stream_name":"stdout","time":1586.058439866,"data":"18  c86674fb  b10  (171456, 1700)   728781         2.540696       1.372154e-06  0.002500\n"}
+,{"stream_name":"stdout","time":1586.05846142,"data":"19  c9034234  b10  (225763, 2550)  2115876         2.662745       0.000000e+00  0.003675\n"}
+,{"stream_name":"stdout","time":1586.058464668,"data":"20  dccc26d1  b11  (128187, 1650)  3041674         2.791496       1.725606e-01  0.014381\n"}
+,{"stream_name":"stdout","time":1586.058467383,"data":"21  dd7692bf  b11  (124231, 1700)  1522208         2.344011       6.569404e-07  0.007208\n"}
+,{"stream_name":"stdout","time":1586.058471683,"data":"22  f0eadf41  b12   (91380, 1275)  1943113         2.351570       5.146381e-07  0.016678\n"}
+,{"stream_name":"stdout","time":1586.058474424,"data":"23  f17006da  b12   (91376, 1700)  2704407         2.072645       0.000000e+00  0.017410\n"}
+,{"stream_name":"stdout","time":1586.059568842,"data":"mask line width ~ px_per_curve_px median 2.25; positive pixel fraction median 0.01278\n"}
+,{"stream_name":"stdout","time":1586.313985912,"data":"\n"}
+,{"stream_name":"stdout","time":1586.314027587,"data":"## 7. Metric sensitivity (b12)  (t=1573s)\n"}
+,{"stream_name":"stdout","time":1621.756121465,"data":"ground truth                                            0.9999\n"}
+,{"stream_name":"stdout","time":1656.809305927,"data":"all curves shifted by 1 px in x                         0.9999\n"}
+,{"stream_name":"stdout","time":1688.716024231,"data":"all curves shifted by 2 px in x                         0.9999\n"}
+,{"stream_name":"stdout","time":1720.454086384,"data":"all curves shifted by 3 px in x                         0.9999\n"}
+,{"stream_name":"stdout","time":1754.165125394,"data":"all curves shifted by 4 px in x                         0.9644\n"}
+,{"stream_name":"stdout","time":1785.097949767,"data":"all curves shifted by 5 px in x                         0.5830\n"}
+,{"stream_name":"stdout","time":1817.946389822,"data":"all curves shifted by 6 px in x                         0.5009\n"}
+,{"stream_name":"stdout","time":1847.766586033,"data":"all curves shifted by 8 px in x                         0.4122\n"}
+,{"stream_name":"stdout","time":1993.460777624,"data":"gaussian x jitter sd=1 px (resampled 3 px)              0.9997\n"}
+,{"stream_name":"stdout","time":2149.918654298,"data":"gaussian x jitter sd=2 px (resampled 3 px)              0.9951\n"}
+,{"stream_name":"stdout","time":2301.795213396,"data":"gaussian x jitter sd=3 px (resampled 3 px)              0.9720\n"}
+,{"stream_name":"stdout","time":2404.315570771,"data":"fragmented: every curve cut every 200 rows              0.0214\n"}
+,{"stream_name":"stdout","time":2509.309374044,"data":"fragmented: every curve cut every 400 rows              0.0762\n"}
+,{"stream_name":"stdout","time":2625.130367471,"data":"fragmented: every curve cut every 800 rows              0.4476\n"}
+,{"stream_name":"stdout","time":2752.919880846,"data":"fragmented: every curve cut every 1600 rows             0.9235\n"}
+,{"stream_name":"stdout","time":2885.64027987,"data":"fragmented: every curve cut every 3200 rows             0.9907\n"}
+,{"stream_name":"stdout","time":3051.786304069,"data":"fragmented every 800 rows, offset 400 (cuts inside windows) 0.3233\n"}
+,{"stream_name":"stdout","time":3079.813153239,"data":"merged: neighbouring curves joined in pairs (null between) 0.7606\n"}
+,{"stream_name":"stdout","time":3107.723928656,"data":"merged: all curves of a well = one curve                0.4256\n"}
+,{"stream_name":"stdout","time":3133.075263571,"data":"missed: 10% of curves dropped                           0.9341\n"}
+,{"stream_name":"stdout","time":3162.336010378,"data":"duplicates: 10% curves duplicated (+2 px)               0.9691\n"}
+,{"stream_name":"stdout","time":3185.045785695,"data":"missed: 25% of curves dropped                           0.8109\n"}
+,{"stream_name":"stdout","time":3220.418666509,"data":"duplicates: 25% curves duplicated (+2 px)               0.9068\n"}
+,{"stream_name":"stdout","time":3234.592908215,"data":"missed: 50% of curves dropped                           0.6062\n"}
+,{"stream_name":"stdout","time":3277.656658742,"data":"duplicates: 50% curves duplicated (+2 px)               0.8194\n"}
+,{"stream_name":"stdout","time":3305.072938393,"data":"spurious: +1 random vertical 1600-row lines in zone     0.9837\n"}
+,{"stream_name":"stdout","time":3332.442690475,"data":"spurious: +5 random vertical 1600-row lines in zone     0.9273\n"}
+,{"stream_name":"stdout","time":3360.052710746,"data":"spurious: +20 random vertical 1600-row lines in zone    0.7981\n"}
+,{"stream_name":"stdout","time":3387.917466841,"data":"gaps bridged with straight lines (nulls removed)        0.9811\n"}
+,{"stream_name":"stdout","time":3387.971861897,"data":"\n"}
+,{"stream_name":"stdout","time":3387.971915796,"data":"## 8. Figures  (t=3374s)\n"}
+,{"stream_name":"stdout","time":3489.473030248,"data":"\n"}
+,{"stream_name":"stdout","time":3489.47311302,"data":"## done  (t=3476s)\n"}
+,{"stream_name":"stdout","time":3490.310524148,"data":"total time 3477 s\n"}
+,{"stream_name":"stderr","time":3496.936116419,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3496.936170762,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3497.173908236,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3497.173942147,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3498.160344449,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3498.275227273,"data":"[NbConvertApp] Writing 51864 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3501.685581779,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3502.599605696,"data":"[NbConvertApp] Writing 470630 bytes to __results__.html\n"}
+]

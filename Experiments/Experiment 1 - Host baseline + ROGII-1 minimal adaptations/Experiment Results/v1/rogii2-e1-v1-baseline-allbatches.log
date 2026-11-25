@@ -1,0 +1,13 @@
+[{"stream_name":"stderr","time":7.278569663,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.278604655,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.278608536,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.27861104,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.844784748,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.844813387,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.844817141,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.844819867,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.766501397999999,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":16.308501806,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":16.411108053,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":18.864872146,"data":"training wells per batch: {'b01': 46, 'b02': 46, 'b03': 46, 'b04': 46, 'b05': 46, 'b06': 46, 'b07': 46, 'b08': 46, 'b09': 46, 'b10': 46, 'b11': 40}\n"}
+]

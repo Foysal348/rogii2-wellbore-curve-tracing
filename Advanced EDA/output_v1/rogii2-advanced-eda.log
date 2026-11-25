@@ -1,0 +1,211 @@
+[{"stream_name":"stderr","time":7.460465471,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.46051148,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.460517011,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.4605208,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.047663361,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.047698631,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.047703801,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.047707771,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.507932838,"data":"['datasets', 'asimandia', 'rogii-wellbore-train', 'rogii-wellbore-test', 'train_images_b01', 'train_images_b02', 'train_images_b03', 'train_images_b04', 'train_images_b05', 'train_images_b06', 'train_images_b07', 'train_images_b08', 'train_images_b09', 'train_images_b10', 'train_images_b11', 'train_images_b12', 'train_masks_b01', 'train_masks_b02', 'train_masks_b03', 'train_masks_b04', 'train_masks_b05', 'train_masks_b06', 'train_masks_b07', 'train_masks_b08', 'train_masks_b09', 'train_masks_b10', 'train_masks_b11', 'train_masks_b12', 'train_curves_b01.csv', 'train_curves_b02.csv', 'train_curves_b03.csv', 'train_curves_b04.csv', 'train_curves_b05.csv', 'train_curves_b06.csv', 'train_curves_b07.csv', 'train_curves_b08.csv', 'train_curves_b09.csv', 'train_curves_b10.csv', 'train_curves_b11.csv', 'train_curves_b12.csv', 'train_manifest.csv', 'test_images_01', 'test_images_02', 'AGENTS.md', 'metric.py', 'metric_native.rs', 'sample_submission.csv']\n"}
+,{"stream_name":"stdout","time":11.529923069,"data":"\n"}
+,{"stream_name":"stdout","time":11.529951679,"data":"## 1. Inventory and image sizes  (t=1s)\n"}
+,{"stream_name":"stdout","time":11.652701613,"data":"train wells: 5913 {'b01': 500, 'b02': 500, 'b03': 500, 'b04': 500, 'b05': 500, 'b06': 500, 'b07': 500, 'b08': 499, 'b09': 500, 'b10': 499, 'b11': 500, 'b12': 415}\n"}
+,{"stream_name":"stdout","time":448.708046172,"data":"modes: {('test', 'RGB'): 569, ('test', '1'): 192, ('test', 'P'): 184, ('test', 'RGBA'): 51, ('test', 'L'): 4, ('train', 'RGB'): 4781, ('train', 'RGBA'): 537, ('train', '1'): 316, ('train', 'P'): 268, ('train', 'L'): 11}\n"}
+,{"stream_name":"stdout","time":448.740129599,"data":"            W                                                             H                                                              \n"}
+,{"stream_name":"stdout","time":448.740165979,"data":"        count    mean    std    min     25%     50%     75%     max   count     mean      std    min      25%      50%      75%       max\n"}
+,{"stream_name":"stdout","time":448.740171439,"data":"split                                                                                                                                    \n"}
+,{"stream_name":"stdout","time":448.740174659,"data":"test   1000.0  1494.0  449.0  385.0  1010.0  1700.0  1701.0  5100.0  1000.0  62024.0  45981.0  641.0  26341.0  47854.0  92442.0  207957.0\n"}
+,{"stream_name":"stdout","time":448.740177689,"data":"train  5913.0  1535.0  419.0  287.0  1275.0  1700.0  1700.0  7030.0  5913.0  66498.0  49492.0  717.0  25001.0  52256.0  98705.0  282834.0\n"}
+,{"stream_name":"stdout","time":448.755115967,"data":"                     W              H        \n"}
+,{"stream_name":"stdout","time":448.755146357,"data":"                median   max   median     max\n"}
+,{"stream_name":"stdout","time":448.755164847,"data":"part                                         \n"}
+,{"stream_name":"stdout","time":448.755167337,"data":"b01             1700.0  4800  50361.0  211925\n"}
+,{"stream_name":"stdout","time":448.755169367,"data":"b02             1700.0  3000  59880.5  223482\n"}
+,{"stream_name":"stdout","time":448.755171277,"data":"b03             1700.0  2933  50732.0  242504\n"}
+,{"stream_name":"stdout","time":448.755173117,"data":"b04             1700.0  6800  57670.5  227848\n"}
+,{"stream_name":"stdout","time":448.755174947,"data":"b05             1700.0  5398  55867.0  282834\n"}
+,{"stream_name":"stdout","time":448.755178097,"data":"b06             1700.0  4964  46837.0  240068\n"}
+,{"stream_name":"stdout","time":448.755181177,"data":"b07             1700.0  2835  55180.0  222828\n"}
+,{"stream_name":"stdout","time":448.755184137,"data":"b08             1700.0  4323  53203.0  226352\n"}
+,{"stream_name":"stdout","time":448.755187337,"data":"b09             1700.0  7030  50663.5  202396\n"}
+,{"stream_name":"stdout","time":448.755190517,"data":"b10             1700.0  4293  50260.0  227652\n"}
+,{"stream_name":"stdout","time":448.755193567,"data":"b11             1700.0  7030  52485.5  214831\n"}
+,{"stream_name":"stdout","time":448.755196917,"data":"b12             1700.0  3647  45386.0  224690\n"}
+,{"stream_name":"stdout","time":448.755200217,"data":"test_images_01  1700.0  5100  51241.5  206618\n"}
+,{"stream_name":"stdout","time":448.755203347,"data":"test_images_02  1695.0  2970  41921.0  207957\n"}
+,{"stream_name":"stdout","time":448.763387216,"data":"total pixels (Gpx): train 634.9  test 98.1\n"}
+,{"stream_name":"stdout","time":449.316273061,"data":"\n"}
+,{"stream_name":"stdout","time":449.316307601,"data":"## 2. Annotation statistics  (t=439s)\n"}
+,{"stream_name":"stdout","time":473.304654204,"data":"b01 24s\n"}
+,{"stream_name":"stdout","time":497.556478796,"data":"b02 24s\n"}
+,{"stream_name":"stdout","time":520.729317255,"data":"b03 23s\n"}
+,{"stream_name":"stdout","time":545.066944196,"data":"b04 24s\n"}
+,{"stream_name":"stdout","time":569.247104347,"data":"b05 24s\n"}
+,{"stream_name":"stdout","time":591.919037724,"data":"b06 23s\n"}
+,{"stream_name":"stdout","time":617.029727716,"data":"b07 25s\n"}
+,{"stream_name":"stdout","time":642.605037202,"data":"b08 26s\n"}
+,{"stream_name":"stdout","time":666.249559626,"data":"b09 24s\n"}
+,{"stream_name":"stdout","time":689.018079352,"data":"b10 23s\n"}
+,{"stream_name":"stdout","time":713.672236807,"data":"b11 25s\n"}
+,{"stream_name":"stdout","time":734.162138667,"data":"b12 20s\n"}
+,{"stream_name":"stdout","time":735.083533491,"data":"      n_curves  n_gaps  n_zone  zone_cover        H\n"}
+,{"stream_name":"stdout","time":735.083564551,"data":"part                                               \n"}
+,{"stream_name":"stdout","time":735.083569781,"data":"b01        4.0     7.0     3.0         1.0  50361.0\n"}
+,{"stream_name":"stdout","time":735.083574601,"data":"b02        5.0    12.0     3.0         1.0  59880.5\n"}
+,{"stream_name":"stdout","time":735.083579581,"data":"b03        4.0     9.5     2.0         1.0  50732.0\n"}
+,{"stream_name":"stdout","time":735.083584191,"data":"b04        4.0    10.0     3.0         1.0  57670.5\n"}
+,{"stream_name":"stdout","time":735.083589211,"data":"b05        4.0     8.0     3.0         1.0  55867.0\n"}
+,{"stream_name":"stdout","time":735.083593841,"data":"b06        4.0     7.0     2.0         1.0  46837.0\n"}
+,{"stream_name":"stdout","time":735.083598561,"data":"b07        4.0    10.0     2.5         1.0  55180.0\n"}
+,{"stream_name":"stdout","time":735.083620891,"data":"b08        5.0    13.0     3.0         1.0  53203.0\n"}
+,{"stream_name":"stdout","time":735.083624301,"data":"b09        4.0     8.0     3.0         1.0  50663.5\n"}
+,{"stream_name":"stdout","time":735.083627291,"data":"b10        4.0     8.0     3.0         1.0  50260.0\n"}
+,{"stream_name":"stdout","time":735.083630041,"data":"b11        4.0    10.0     2.5         1.0  52485.5\n"}
+,{"stream_name":"stdout","time":735.083654401,"data":"b12        4.0     5.0     3.0         1.0  45386.0\n"}
+,{"stream_name":"stdout","time":735.085055711,"data":"curves/well: {'count': 5913.0, 'mean': 7.6, 'std': 7.8, 'min': 1.0, '25%': 2.0, '50%': 4.0, '75%': 11.0, 'max': 95.0}\n"}
+,{"stream_name":"stdout","time":735.089360451,"data":"wells with 0 curves: 0 | with \u003e300 curves: 0\n"}
+,{"stream_name":"stdout","time":735.090346991,"data":"zone rects/well: {1: 1168, 2: 1700, 3: 787, 4: 613, 5: 259, 6: 1160, 7: 33, 8: 89, 9: 29, 10: 33, 11: 8, 12: 16, 13: 3, 14: 1, 15: 5}\n"}
+,{"stream_name":"stdout","time":735.094799192,"data":"zone height / image height: {'count': 5913.0, 'mean': 0.938, 'std': 0.163, 'min': 0.01, '25%': 0.998, '50%': 1.0, '75%': 1.0, 'max': 1.677}\n"}
+,{"stream_name":"stdout","time":735.099747582,"data":"curve y-extent: {'count': 44775.0, 'mean': 39568.0, 'std': 43374.0, 'min': 1.0, '5%': 1608.0, '25%': 3118.0, '50%': 20166.0, '75%': 81702.0, '95%': 110971.0, 'max': 282714.0}\n"}
+,{"stream_name":"stdout","time":735.103279422,"data":"curve x-width (x1-x0): {'count': 44775.0, 'mean': 266.0, 'std': 564.0, 'min': 0.0, '5%': 30.0, '50%': 211.0, '95%': 669.0, 'max': 70487.0}\n"}
+,{"stream_name":"stdout","time":735.107034332,"data":"curves with gaps: 0.463; gaps/curve mean 11.87; gap length median 62 p95 5382\n"}
+,{"stream_name":"stdout","time":735.107662473,"data":"backtracking (length fraction going up): share of curves with \u003e1%: 0.0000, \u003e10%: 0.0000\n"}
+,{"stream_name":"stdout","time":735.108485193,"data":"wrap-like jumps (|dx|\u003e40 within 3 rows): share of curves with \u003e=1: 0.449, mean per curve 71.35\n"}
+,{"stream_name":"stdout","time":735.109702853,"data":"annotated points outside zone (curve-level mean in_zone_frac): 0.9987\n"}
+,{"stream_name":"stdout","time":735.111865883,"data":"vertices per 1000 px of curve: median 109.1\n"}
+,{"stream_name":"stdout","time":735.132348304,"data":"\n"}
+,{"stream_name":"stdout","time":735.132382015,"data":"## 3. Metric windows  (t=725s)\n"}
+,{"stream_name":"stdout","time":735.159303866,"data":"windows/well (scored): {'count': 5913.0, 'mean': 38.6, 'std': 29.2, 'min': 1.0, '25%': 15.0, '50%': 29.0, '75%': 60.0, 'max': 177.0}\n"}
+,{"stream_name":"stdout","time":735.165237046,"data":"annotated curves per scored window: {'count': 228018.0, 'mean': 5.0, 'std': 3.9, 'min': 1.0, '10%': 1.0, '50%': 3.0, '90%': 11.0, '99%': 12.0, 'max': 31.0}\n"}
+,{"stream_name":"stdout","time":735.178174698,"data":"{'b01': 4.0, 'b02': 3.0, 'b03': 3.0, 'b04': 3.0, 'b05': 3.0, 'b06': 3.0, 'b07': 3.0, 'b08': 4.0, 'b09': 3.0, 'b10': 3.0, 'b11': 3.0, 'b12': 3.0}\n"}
+,{"stream_name":"stdout","time":735.179071578,"data":"share of windows with exactly 1 curve: 0.177\n"}
+,{"stream_name":"stdout","time":735.306823456,"data":"\n"}
+,{"stream_name":"stdout","time":735.306855756,"data":"## 4. Crossings  (t=725s)\n"}
+,{"stream_name":"stdout","time":743.007799045,"data":"crossings per well: {'count': 260.0, 'mean': 6321.2, 'std': 14555.4, 'min': 0.0, '50%': 287.5, '90%': 22926.0, 'max': 116991.0}\n"}
+,{"stream_name":"stdout","time":743.008602745,"data":"share of wells with \u003e=1 crossing: 0.688\n"}
+,{"stream_name":"stdout","time":743.012566875,"data":"rows where two curves are within 4 px, per well: median 2897, p90 878479\n"}
+,{"stream_name":"stdout","time":743.013230435,"data":"      crossings  touch_rows\n"}
+,{"stream_name":"stdout","time":743.013243405,"data":"part                       \n"}
+,{"stream_name":"stdout","time":743.013247265,"data":"b01       399.5      6559.0\n"}
+,{"stream_name":"stdout","time":743.013250835,"data":"b02        16.0       224.0\n"}
+,{"stream_name":"stdout","time":743.013253655,"data":"b03       528.0      2326.0\n"}
+,{"stream_name":"stdout","time":743.013256635,"data":"b04       202.5      2725.0\n"}
+,{"stream_name":"stdout","time":743.013259395,"data":"b05       413.0      5393.0\n"}
+,{"stream_name":"stdout","time":743.013261255,"data":"b06       157.5       681.0\n"}
+,{"stream_name":"stdout","time":743.013263065,"data":"b07       472.0      1142.0\n"}
+,{"stream_name":"stdout","time":743.013264895,"data":"b08       685.0      3660.0\n"}
+,{"stream_name":"stdout","time":743.013266805,"data":"b09       455.5      8720.0\n"}
+,{"stream_name":"stdout","time":743.013268605,"data":"b10       221.0      2651.0\n"}
+,{"stream_name":"stdout","time":743.013271105,"data":"b11      3699.0     20760.0\n"}
+,{"stream_name":"stdout","time":743.013274485,"data":"b12        41.0        70.0\n"}
+,{"stream_name":"stdout","time":743.039941797,"data":"\n"}
+,{"stream_name":"stdout","time":743.039974597,"data":"## 5. Colour and dash style  (t=733s)\n"}
+,{"stream_name":"stdout","time":1000.357140608,"data":"wells sampled: 72 curves: 522\n"}
+,{"stream_name":"stdout","time":1000.358214467,"data":"curve hue share: {'black': 0.483, 'red': 0.182, 'green': 0.167, 'blue': 0.138, 'orange/brown': 0.019, 'yellow': 0.006, 'purple/magenta': 0.004, 'grey': 0.002}\n"}
+,{"stream_name":"stdout","time":1000.366174844,"data":"hue share per batch:\n"}
+,{"stream_name":"stdout","time":1000.366218494,"data":"hue   black  blue  green  grey  orange/brown  purple/magenta   red  yellow\n"}
+,{"stream_name":"stdout","time":1000.366224394,"data":"part                                                                      \n"}
+,{"stream_name":"stdout","time":1000.366229014,"data":"b01    0.29  0.18   0.35  0.00          0.00            0.00  0.18    0.00\n"}
+,{"stream_name":"stdout","time":1000.366233444,"data":"b02    0.44  0.00   0.33  0.00          0.00            0.00  0.22    0.00\n"}
+,{"stream_name":"stdout","time":1000.366236294,"data":"b03    0.34  0.23   0.20  0.00          0.02            0.00  0.20    0.00\n"}
+,{"stream_name":"stdout","time":1000.366239084,"data":"b04    0.50  0.19   0.11  0.00          0.00            0.00  0.20    0.00\n"}
+,{"stream_name":"stdout","time":1000.366241854,"data":"b05    0.45  0.14   0.12  0.02          0.00            0.00  0.26    0.02\n"}
+,{"stream_name":"stdout","time":1000.366244824,"data":"b06    0.26  0.16   0.35  0.00          0.03            0.06  0.13    0.00\n"}
+,{"stream_name":"stdout","time":1000.366247584,"data":"b07    0.30  0.20   0.50  0.00          0.00            0.00  0.00    0.00\n"}
+,{"stream_name":"stdout","time":1000.366250414,"data":"b08    0.62  0.05   0.14  0.00          0.04            0.00  0.15    0.00\n"}
+,{"stream_name":"stdout","time":1000.366253224,"data":"b09    0.57  0.04   0.16  0.00          0.06            0.00  0.14    0.04\n"}
+,{"stream_name":"stdout","time":1000.366256004,"data":"b10    0.58  0.12   0.14  0.00          0.00            0.00  0.16    0.00\n"}
+,{"stream_name":"stdout","time":1000.366258774,"data":"b11    0.56  0.12   0.06  0.00          0.03            0.00  0.22    0.00\n"}
+,{"stream_name":"stdout","time":1000.366261584,"data":"b12    0.34  0.32   0.16  0.00          0.00            0.00  0.18    0.00\n"}
+,{"stream_name":"stdout","time":1000.370113582,"data":"distinct hues per well: median 2\n"}
+,{"stream_name":"stdout","time":1000.373536321,"data":"ink_frac (low = dashed/dotted/faint): {'count': 522.0, 'mean': 0.97, 'std': 0.09, 'min': 0.27, '10%': 0.93, '25%': 0.97, '50%': 1.0, 'max': 1.0}\n"}
+,{"stream_name":"stdout","time":1000.374504591,"data":"share of curves with ink_frac \u003c 0.7 (likely dashed/dotted): 0.025\n"}
+,{"stream_name":"stdout","time":1000.388231105,"data":"share of curves sharing a hue with another curve of the same well: 0.334\n"}
+,{"stream_name":"stderr","time":1000.389187904,"data":"/tmp/ipykernel_16/2883957751.py:40: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":1000.389227324,"data":"  same = col.groupby(\"id\").apply(lambda g: g.hue.duplicated().sum() / max(len(g), 1)); rep(\"share of curves sharing a hue with another curve of the same well: %.3f\" % same.mean())\n"}
+,{"stream_name":"stderr","time":1000.389232844,"data":"\n"}
+,{"stream_name":"stderr","time":1000.389236394,"data":"/tmp/ipykernel_16/2883957751.py:40: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.\n"}
+,{"stream_name":"stderr","time":1000.389241114,"data":"  same = col.groupby(\"id\").apply(lambda g: g.hue.duplicated().sum() / max(len(g), 1)); rep(\"share of curves sharing a hue with another curve of the same well: %.3f\" % same.mean())\n"}
+,{"stream_name":"stdout","time":1000.414149414,"data":"\n"}
+,{"stream_name":"stdout","time":1000.414186644,"data":"## 6. Masks  (t=990s)\n"}
+,{"stream_name":"stdout","time":1025.288087871,"data":"          id part           shape  mask_px  px_per_curve_px  mask_outside_zone  pos_frac\n"}
+,{"stream_name":"stdout","time":1025.288134031,"data":"0   01751196  b01    (30210, 868)   506815         2.148735       4.371141e-01  0.019328\n"}
+,{"stream_name":"stdout","time":1025.28813976,"data":"1   01f6d380  b01    (13669, 677)   384246         2.027962       5.556466e-01  0.041523\n"}
+,{"stream_name":"stdout","time":1025.2881436,"data":"2   18c9101e  b02   (74004, 2142)  1108137         2.287592       4.847144e-01  0.006991\n"}
+,{"stream_name":"stdout","time":1025.28814695,"data":"3   1988e8c9  b02   (15493, 1125)   244513         2.328978       5.706445e-01  0.014029\n"}
+,{"stream_name":"stdout","time":1025.28815023,"data":"4   2e5c8078  b03   (86065, 1700)  1865681         1.635696       5.359973e-07  0.012752\n"}
+,{"stream_name":"stdout","time":1025.28815341,"data":"5   2efd4fa2  b03     (8510, 818)    39811         2.650228       0.000000e+00  0.005719\n"}
+,{"stream_name":"stdout","time":1025.2881566,"data":"6   455348f7  b04  (112901, 1700)  1366651         2.515119       1.555093e-01  0.007121\n"}
+,{"stream_name":"stdout","time":1025.28815995,"data":"7   45e64048  b04   (22903, 1700)   624362         1.757333       0.000000e+00  0.016036\n"}
+,{"stream_name":"stdout","time":1025.28816322,"data":"8   5ba2e391  b05   (34133, 1701)  1012228         1.660199       1.000000e+00  0.017434\n"}
+,{"stream_name":"stdout","time":1025.28816705,"data":"9   5c0d52b3  b05  (204623, 1700)  5810202         1.902443       0.000000e+00  0.016703\n"}
+,{"stream_name":"stdout","time":1025.28817054,"data":"10  729eb149  b06   (65106, 1700)   615090         2.763505       0.000000e+00  0.005557\n"}
+,{"stream_name":"stdout","time":1025.28817393,"data":"11  7351493f  b06   (23835, 1125)   686934         2.036983       7.522222e-01  0.025618\n"}
+,{"stream_name":"stdout","time":1025.28819588,"data":"12  8880da77  b07   (57367, 1700)   617444         2.662379       0.000000e+00  0.006331\n"}
+,{"stream_name":"stdout","time":1025.28820035,"data":"13  895f7567  b07   (14898, 1125)   154845         2.204649       1.000000e+00  0.009239\n"}
+,{"stream_name":"stdout","time":1025.28820408,"data":"14  9e53811c  b08   (31465, 1650)   572867         2.062597       0.000000e+00  0.011034\n"}
+,{"stream_name":"stdout","time":1025.28820749,"data":"15  9ec9d9f2  b08   (89102, 1888)  1058861         2.318087       1.959370e-02  0.006294\n"}
+,{"stream_name":"stdout","time":1025.28821075,"data":"16  b2f3fecc  b09   (99200, 2154)  3656570         1.999512       5.733414e-01  0.017113\n"}
+,{"stream_name":"stdout","time":1025.288214,"data":"17  b35a5a8c  b09   (41302, 1700)   899929         1.751477       0.000000e+00  0.012817\n"}
+,{"stream_name":"stdout","time":1025.2882175,"data":"18  c86674fb  b10  (171456, 1700)   728781         2.540696       1.372154e-06  0.002500\n"}
+,{"stream_name":"stdout","time":1025.28822054,"data":"19  c9034234  b10  (225763, 2550)  2115876         2.662745       0.000000e+00  0.003675\n"}
+,{"stream_name":"stdout","time":1025.28822371,"data":"20  dccc26d1  b11  (128187, 1650)  3041674         2.791496       1.725606e-01  0.014381\n"}
+,{"stream_name":"stdout","time":1025.28822716,"data":"21  dd7692bf  b11  (124231, 1700)  1522208         2.344011       6.569404e-07  0.007208\n"}
+,{"stream_name":"stdout","time":1025.28823182,"data":"22  f0eadf41  b12   (91380, 1275)  1943113         2.351570       5.146381e-07  0.016678\n"}
+,{"stream_name":"stdout","time":1025.28823588,"data":"23  f17006da  b12   (91376, 1700)  2704407         2.072645       0.000000e+00  0.017410\n"}
+,{"stream_name":"stdout","time":1025.28889437,"data":"mask line width ~ px_per_curve_px median 2.25; positive pixel fraction median 0.01278\n"}
+,{"stream_name":"stdout","time":1025.322462636,"data":"\n"}
+,{"stream_name":"stdout","time":1025.322513016,"data":"## 7. Metric sensitivity (b12)  (t=1015s)\n"}
+,{"stream_name":"stderr","time":1046.689299152,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1046.690334292,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1046.690371482,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":1046.690380202,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1046.690407631,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":1046.690413722,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":1046.690418371,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1046.690422802,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":1046.690427562,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":1046.690431871,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":1046.690436402,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1046.690495111,"data":"Exception encountered at \"In [8]\":\n"}
+,{"stream_name":"stderr","time":1046.690500311,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1046.690503891,"data":"ParticipantVisibleError                   Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1046.690507211,"data":"/tmp/ipykernel_16/2634679162.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":1046.690510682,"data":"     30     return pieces\n"}
+,{"stream_name":"stderr","time":1046.690513911,"data":"     31 RES = {}\n"}
+,{"stream_name":"stderr","time":1046.690516971,"data":"---\u003e 32 RES[\"gt\"] = S(lambda i, cs: cs, \"ground truth\")\n"}
+,{"stream_name":"stderr","time":1046.690520542,"data":"     33 for dx in [1, 2, 3, 4, 5, 6, 8]:\n"}
+,{"stream_name":"stderr","time":1046.690523882,"data":"     34     RES[f\"shift{dx}\"] = S(lambda i, cs, dx=dx: [[None if q is None else [q[0] + dx, q[1]] for q in c] for c in cs], f\"all curves shifted by {dx} px in x\")\n"}
+,{"stream_name":"stderr","time":1046.690527682,"data":"\n"}
+,{"stream_name":"stderr","time":1046.690530682,"data":"/tmp/ipykernel_16/2634679162.py in S(fn, name)\n"}
+,{"stream_name":"stderr","time":1046.690533862,"data":"      9         out = sorted(out, key=lambda c: -sum(q is not None for q in c))[:300]\n"}
+,{"stream_name":"stderr","time":1046.690537222,"data":"     10         sub[i] = json.dumps([[None if q is None else [int(round(q[0])), int(round(q[1]))] for q in c] for c in out], separators=(\",\", \":\"))\n"}
+,{"stream_name":"stderr","time":1046.690541011,"data":"---\u003e 11     s = metric.score(sol, pd.DataFrame({\"id\": list(sub), \"curves\": list(sub.values())}), \"id\")\n"}
+,{"stream_name":"stderr","time":1046.690544711,"data":"     12     rep(f\"{name:55s} {s:.4f}\"); return s\n"}
+,{"stream_name":"stderr","time":1046.690548251,"data":"     13 def resample(c, step=1.0):\n"}
+,{"stream_name":"stderr","time":1046.690551302,"data":"\n"}
+,{"stream_name":"stderr","time":1046.690556571,"data":"/kaggle/input/datasets/asimandia/rogii-wellbore-test/metric.py in score(solution, submission, row_id_column_name, chunk, n_jobs, weighted)\n"}
+,{"stream_name":"stderr","time":1046.690558811,"data":"    585     \"\"\"Mean score over the wells that have at least one annotated curve in the evaluation zone.\n"}
+,{"stream_name":"stderr","time":1046.690562562,"data":"    586     Default: windows of WINDOW rows (chunk=0 scores every well as a whole; n_jobs=0 uses all cores).\"\"\"\n"}
+,{"stream_name":"stderr","time":1046.690566131,"data":"--\u003e 587     per_well = score_per_well(solution, submission, row_id_column_name, chunk=chunk, n_jobs=n_jobs, weighted=weighted)\n"}
+,{"stream_name":"stderr","time":1046.690569771,"data":"    588     values = [v for v in per_well.values() if v is not None]\n"}
+,{"stream_name":"stderr","time":1046.690573182,"data":"    589     if not values:\n"}
+,{"stream_name":"stderr","time":1046.690576642,"data":"\n"}
+,{"stream_name":"stderr","time":1046.690579682,"data":"/kaggle/input/datasets/asimandia/rogii-wellbore-test/metric.py in score_per_well(solution, submission, row_id_column_name, details, chunk, n_jobs, weighted)\n"}
+,{"stream_name":"stderr","time":1046.690583462,"data":"    559     errors = [out[i] for i in range(len(ids)) if isinstance(out[i], Exception)]\n"}
+,{"stream_name":"stderr","time":1046.690587122,"data":"    560     if errors:\n"}
+,{"stream_name":"stderr","time":1046.690590162,"data":"--\u003e 561         raise errors[0]            # the first failing well in file order, as in the serial run\n"}
+,{"stream_name":"stderr","time":1046.690593542,"data":"    562     return {ids[i]: out[i] for i in range(len(ids))}\n"}
+,{"stream_name":"stderr","time":1046.690612922,"data":"    563 \n"}
+,{"stream_name":"stderr","time":1046.690616171,"data":"\n"}
+,{"stream_name":"stderr","time":1046.690619122,"data":"ParticipantVisibleError: well fb39fad0: curve 1 is too long\n"}
+,{"stream_name":"stderr","time":1046.690622291,"data":"\n"}
+,{"stream_name":"stderr","time":1049.398663012,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1049.398700841,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1049.575235506,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1049.575266876,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1050.283630806,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1050.360342353,"data":"[NbConvertApp] Writing 58751 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1052.894754657,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1053.54605669,"data":"[NbConvertApp] Writing 474771 bytes to __results__.html\n"}
+]
