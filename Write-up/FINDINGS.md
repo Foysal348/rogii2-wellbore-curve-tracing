@@ -34,3 +34,13 @@ _none yet_
   - Missed curves: 10% missed 0.93, 50% missed 0.61. Duplicates: 10% duplicated 0.97.
   - Spurious: 5 random lines 0.93. Bridging gaps with straight lines: 0.98.
   - **Conclusion: avoiding fragmentation inside windows matters more than avoiding merges.**
+
+## Speed of the host baseline (E1 profiling run, 2026-11-26)
+- The host training step (1.6–1.7 s, batch 64, 2×T4) is GPU-compute bound (GPU util ~99 %/92 %); data loading is under 1 % of it. DataParallel gives 2.1× over one GPU.
+- Test inference: GPU predict (6.6–25.6 s per well) is larger than the CPU skeleton+link (4.3–18.3 s); decode is negligible.
+- Likely cause: autocast in bfloat16 on T4, which has no native bf16 (`torch.cuda.is_bf16_supported()` is True through emulation). Fixed in E1 v2 `[E1v2-speed]` (float16 on GPUs below compute capability 8); to be confirmed by the smoke run.
+- Smoke run confirmed float16 is active; it gave about 1.6× (epoch 807 s → ~480 s), not the ~10× hoped for, so bf16 was one cause, not the only one.
+
+## Memory of the fresh-wells-per-epoch training (E1 v2, 2026-11-26)
+- Keeping the crops of the current epoch and the prefetched next epoch in RAM costs ~16.8 GB (2 × 32,000 crops of 256 × 256 × 4 B). The first full v2 run died in epoch 11 with no Python error, most likely out of RAM (the smoke run had already peaked at 27.6 of 33.7 GB).
+- Fix `[E1v2-mem]`: crops in disk-backed memmap files (page cache, reclaimable), checkpoint after every epoch, RAM printed per epoch.
