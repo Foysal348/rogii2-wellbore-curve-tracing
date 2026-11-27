@@ -1,0 +1,37 @@
+[{"stream_name":"stderr","time":8.481870615,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.481921977,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.481929635,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.481934364,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.112065258,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.112108018,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.11211432,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.112119509,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.863733906,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":18.472631529,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":18.505402584,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":21.081420233,"data":"distinct wells seen over all epochs: 1500 of 5498\n"}
+,{"stream_name":"stdout","time":21.0814522,"data":"epoch-1 wells per batch: {'b01': 47, 'b02': 43, 'b03': 57, 'b04': 51, 'b05': 47, 'b06': 39, 'b07': 43, 'b08': 44, 'b09': 46, 'b10': 48, 'b11': 35}\n"}
+,{"stream_name":"stdout","time":480.708431249,"data":"32000 crops from 500 wells in 458 s | curve pixels: 0.036\n"}
+,{"stream_name":"stdout","time":481.052041293,"data":"[E1v2-speed] autocast dtype: torch.float16 | GPU compute capability: (7, 5)\n"}
+,{"stream_name":"stdout","time":487.651568067,"data":"GPUs: [0, 1]\n"}
+,{"stream_name":"stdout","time":984.62084758,"data":"epoch 1/3 loss~1.175  492 s\n"}
+,{"stream_name":"stdout","time":1101.245743702,"data":"  epoch 2: fresh crops from 500 wells (waited 117 s)\n"}
+,{"stream_name":"stdout","time":1592.181255724,"data":"epoch 2/3 loss~0.567  1099 s\n"}
+,{"stream_name":"stdout","time":1721.828052744,"data":"  epoch 3: fresh crops from 500 wells (waited 130 s)\n"}
+,{"stream_name":"stdout","time":2062.901598692,"data":"epoch 3/3 loss~0.539  1570 s\n"}
+,{"stream_name":"stdout","time":2119.531097845,"data":"  10 / 10\n"}
+,{"stream_name":"stdout","time":2152.248217293,"data":"10 validation wells traced in 85 s\n"}
+,{"stream_name":"stdout","time":2153.671572332,"data":"validation score (Curve-PQ, windows of 1600 rows): 0.4963\n"}
+,{"stream_name":"stdout","time":2196.404273931,"data":"  10 / 10\n"}
+,{"stream_name":"stdout","time":2231.061138321,"data":"10 test wells traced in 77 s\n"}
+,{"stream_name":"stdout","time":2231.617538752,"data":"submission.csv.zip: 2 MB, 1000 wells\n"}
+,{"stream_name":"stdout","time":2231.629740539,"data":"peak RAM used: 27.6 GB of 33.7 GB\n"}
+,{"stream_name":"stderr","time":2237.234133344,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2237.234169599,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2237.454374079,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2237.454404128,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2238.31725417,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2238.402744383,"data":"[NbConvertApp] Writing 38860 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2241.050939963,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2241.741053496,"data":"[NbConvertApp] Writing 424429 bytes to __results__.html\n"}
+]

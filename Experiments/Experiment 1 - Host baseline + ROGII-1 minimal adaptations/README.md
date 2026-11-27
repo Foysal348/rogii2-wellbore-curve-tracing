@@ -16,3 +16,40 @@ flip TTA (9th, 26th) → seed ensemble (4th, 26th) → pretrained encoder (1st C
 
 ## Folders
 Claude notebooks in `Experiment Notebooks/Claude Notebooks/`; GPT notebooks in `Experiment Notebooks/GPT Notebooks/`; Kaggle outputs in `Experiment Results/vN/`; GPT review zips in `Experiment Review/`.
+
+## Profiling run (2026-11-26, `hosen42/rogii2-e1-profile`, 7 min GPU, log in `Experiment Results/profile/`)
+Training step (batch 64, 60 wells of crops, 30 timed steps after 5 warm-up):
+
+| Setup | Step | index | h2d | aug | forward | backward+step | Epoch (500 steps) |
+|---|---|---|---|---|---|---|---|
+| Host: DataParallel 2×T4 | 1.61 s | 4 ms | 4 ms | 1 ms | 203 ms | 1,401 ms | ~807 s |
+| 1 GPU, no DataParallel | 3.39 s | 4 ms | 4 ms | 1 ms | 453 ms | 2,924 ms | ~1,693 s |
+| Host loop (util sampled) | 1.73 s | | | | 231 ms | 1,485 ms | ~863 s (host log: 864 s) |
+
+GPU utilisation during the host loop: 98.9 % / 92.1 %. Data handling is under 1 % of a step; DataParallel is a 2.1× speed-up (keep it).
+The step is GPU-compute bound and ~10× slower than expected for a 1.56M-parameter U-Net.
+
+Inference, host weights, 1 GPU: f0341602 26k rows: decode 0.6 s, GPU predict 6.6 s, CPU post 4.3 s; f0380104 57k rows: 0.9 / 14.0 / 8.4 s; f03a9c39 98k rows: 2.7 / 25.6 / 18.3 s. GPU predict is the larger part. 4 CPU cores.
+
+Diagnosis (hypothesis, to be confirmed by the smoke run): `amp = bfloat16 if torch.cuda.is_bf16_supported()`. A T4 (compute capability 7.5) has no native bf16, but `is_bf16_supported()` also returns True for emulation, so every conv runs on a slow path.
+Fix `[E1v2-speed]`: bfloat16 only when compute capability >= 8, otherwise float16 (+ the GradScaler that was already there). The dtype is printed in the log. Nothing else changed (model, loss, data, post-processing, DataParallel, workers). fp16 vs bf16 is a numeric-precision change: results should be close, not bit-identical.
+
+## GPU smoke run of optimised v2 (2026-11-26, `hosen42/rogii2-e1-v2-gpu-timing`, 37 min, outputs in `Experiment Results/v2-smoke/`)
+500 wells per epoch, 3 epochs, 10 val + 10 test wells. No errors.
+- `[E1v2-speed] autocast dtype: torch.float16 | GPU compute capability: (7, 5)`: the fix is active.
+- First crops: 458 s for 500 wells. Epoch 1 training 492 s (host 807 s, so about 1.6× faster, not the ~10× hoped for: bf16 was one cause, not the only one).
+- `epoch 2: fresh crops ... waited 117 s`, `epoch 3: ... waited 130 s`. Crop building (~458 s on 4 cores) is now about as long as training and competes with it for CPU.
+- Epoch wall times: 492 s, 607 s, 471 s. Peak RAM 27.6 GB of 33.7 GB (close to the ~28 GB budget).
+- 10 val wells: 85 s, score 0.4963 (3 epochs, 10 wells: not comparable with 0.4323). 10 test wells: 77 s.
+- Full-run estimate from this log: crops 8 min + 14 epochs ~2.2 h + 60 val ~9 min + 1000 test ~2.1 h ≈ 4.5–5 h on 2×T4 (host: 6.5 h).
+
+## Full run v2, version 1 (2026-11-26, `hosen42/rogii2-e1-v2-fresh-wells-per-epoch`, FAILED after 1 h 51 min; log in `Experiment Results/v2/`)
+- Pushed 07:59 UTC, status ERROR at 10:09 UTC. First crops 449 s; epochs 1–10 trained normally (481 s each, waits for fresh crops 79–149 s; loss 1.497 → 0.452).
+- During epoch 11: `DeadKernelError: Kernel died`, no Python traceback. No outputs (`unet.pt` was only saved after the last epoch).
+- Cause (most likely, from the code; RAM was not logged per epoch): out of RAM. The main process kept this epoch's crops (32,000 × 256 × 256 × 4 B = 8.4 GB) plus the prefetched next epoch (another 8.4 GB) as ordinary memory, on top of CUDA and 4 workers holding whole well images. The smoke run already peaked at 27.6 of 33.7 GB; a set of large wells is enough to cross the limit.
+- Fix `[E1v2-mem]` (data, order, model, loss and post-processing unchanged):
+  - the workers write each well's crops into two memmap files on disk (slots A/B, alternating per epoch; well k → rows k·64 …); training reads its batches from them. Checked locally with stand-in crops: the arrays are identical to the old `np.concatenate` for 4 epochs of A/B swapping, and the files are removed afterwards;
+  - `unet.pt` saved after every epoch, so a crash keeps the weights;
+  - RAM used/available printed after every epoch;
+  - the crop files go to the first non-tmpfs disk with room (`/kaggle/temp`, `/tmp/crops`, `/kaggle/working/crops`); the choice is printed.
+- `smoke_gpu/gpu_timing.ipynb` rebuilt from the patched v2 (identical apart from the setup and RAM cells).

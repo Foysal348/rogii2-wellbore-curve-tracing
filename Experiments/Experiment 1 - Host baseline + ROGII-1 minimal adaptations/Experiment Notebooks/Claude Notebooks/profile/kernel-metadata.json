@@ -1,5 +1,5 @@
 {
- "id": "foysalemonshanto/rogii2-e1-profile",
+ "id": "hosen42/rogii2-e1-profile",
  "title": "rogii2-e1-profile",
  "code_file": "profile.ipynb",
  "language": "python",
@@ -13,5 +13,7 @@
   "asimandia/rogii-wellbore-test"
  ],
  "competition_sources": [],
- "kernel_sources": []
+ "kernel_sources": [
+  "asimandia/rogii-baseline-unet-2gpu-local"
+ ]
 }

@@ -33,7 +33,7 @@ Public LB on 2026-11-21: #1 0.8942, #10 0.762
 ## Experiment log
 | # | Name | Date | Status | CV | LB | Key takeaway |
 |---|---|---|---|---|---|---|
-| 1 | Host baseline + ROGII-1 minimal adaptations | 2026-11-26 | v1 cancelled by user; v2 built, not pushed | — | — | — |
+| 1 | Host baseline + ROGII-1 minimal adaptations | 2026-11-26 | v1 cancelled by user; profile done (bf16 on T4 → fp16 fix, ~1.6×); v2 smoke OK; v2 full run 1 died in epoch 11 (out of RAM) → memmap fix `[E1v2-mem]`, not re-run yet | — | — | Crops of two epochs in RAM (16.8 GB) is too much on Kaggle |
 
 ## Known baselines (from AGENTS.md)
 - Official U-Net + skeleton linking baseline ≈ 0.42 public (one training batch). More batches help.
