@@ -1,0 +1,18 @@
+{
+ "id": "foysalemonshanto/rogii2-e2-linking-sweep",
+ "title": "rogii2-e2-linking-sweep",
+ "code_file": "e2-linking-sweep.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "asimandia/rogii-baseline-unet-2gpu-local"
+ ]
+}
