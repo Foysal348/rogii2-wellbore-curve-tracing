@@ -53,3 +53,11 @@ Fix `[E1v2-speed]`: bfloat16 only when compute capability >= 8, otherwise float1
   - RAM used/available printed after every epoch;
   - the crop files go to the first non-tmpfs disk with room (`/kaggle/temp`, `/tmp/crops`, `/kaggle/working/crops`); the choice is printed.
 - `smoke_gpu/gpu_timing.ipynb` rebuilt from the patched v2 (identical apart from the setup and RAM cells).
+
+## full_11h50 notebook (2026-11-27): v2 (teammate's fp16 + memmap) + time guard + data selection
+Path: `Experiment Notebooks/Claude Notebooks/full_11h50/` (own kernel-metadata, `foysalemonshanto/rogii2-e1-v2-full-11h50`).
+- `[E1v2-budget]` no early stops. Only guard: test inference starts no new wells after 11 h 30 min (the rest are written as `[]`, so the zip is always written). A failed well is written as `[]`.
+- `[E1v3-mode]` wells per epoch are drawn weighted by image mode so the training mix matches test: test is ~19% binary + ~18% palette vs ~5% + ~5% in train (EDA section 1).
+- `[E1v3-zone]` crops are centred inside the annotated zone only. Positives use mask pixels inside the zone; background uses a random point of a zone rectangle. Fallback to host behaviour if a well has no zone. Checked locally on a synthetic well: no crop touches a curve outside the zone.
+- Zones and image modes are read once at start in 4 processes (expected a few minutes; not yet timed on Kaggle).
+- EPOCHS is still 14. Set it to 45–50 for a ~10 h run (see the time table in the chat notes / HANDOFF).
