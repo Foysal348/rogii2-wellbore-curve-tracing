@@ -1,0 +1,17 @@
+{
+ "id": "foysalemonshanto/rogii2-e7-full",
+ "title": "rogii2-e7-full",
+ "code_file": "rogii2-e7-full.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

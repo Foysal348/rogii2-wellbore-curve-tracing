@@ -29,7 +29,11 @@ def find(name):
             if dirpath[len(root):].count(os.sep) > 3: dirnames[:] = []
     raise FileNotFoundError(name)
 sys.path.insert(0, os.path.dirname(find("metric.py"))); import metric
-print("cpu cores:", os.cpu_count(), "| unet.pt:", find("unet.pt"), flush=True)
+def _w():   # [E2] tune on the model we will submit: epoch 43 of the E1 full run, else the host unet.pt
+    try: return find("unet_ep43.pt")
+    except FileNotFoundError: return find("unet.pt")
+WEIGHTS = _w()
+print("cpu cores:", os.cpu_count(), "| weights:", WEIGHTS, flush=True)
 
 # %% [markdown]
 # ## 1. Validation wells: the host's 60 b12 wells + 30 b11 wells
@@ -83,7 +87,7 @@ def predict(image, net):                                 # host predict(), CPU f
             out[y:y + hh, x:x + ww] = p[j, oy:oy + hh, ox:ox + ww]
     return out
 torch.set_num_threads(PROCS)
-net = UNet(); net.load_state_dict(torch.load(find("unet.pt"), map_location="cpu")); net.eval()
+net = UNet(); net.load_state_dict(torch.load(WEIGHTS, map_location="cpu")); net.eval()
 t0 = time.time()
 for k, (wid, path) in enumerate(zip(VAL.id, VAL.path)):
     fp = f"{WORK}/prob_{wid}.npy"

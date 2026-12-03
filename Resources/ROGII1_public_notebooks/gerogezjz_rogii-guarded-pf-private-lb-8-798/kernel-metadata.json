@@ -1,0 +1,35 @@
+{
+  "id": "gerogezjz/rogii-guarded-pf-private-lb-8-798",
+  "id_no": 126343511,
+  "title": "ROGII Guarded PF | Private LB 8.798",
+  "code_file": "rogii-guarded-pf-private-lb-8-798.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "oil and gas",
+    "geology",
+    "signal processing",
+    "time series analysis",
+    "regression"
+  ],
+  "dataset_sources": [
+    "",
+    "",
+    "phongnguyn23021656/koolbox-offline",
+    "pilkwang/rogii-model-package",
+    "fleongg/rogii-claude-models-pub",
+    "sangrampatil5150/unet-rogii",
+    "ravaghi/wellbore-geology-prediction-artifacts"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,104 @@
+--- S0a
++++ S5
+@@ -2,3 +2,3 @@
+ # [E6] Experiment 6 training screen: run tag and seed (the only line that differs between S0a and S0b)
+-E6_RUN, E6_SEED = "S0a", 0
++E6_RUN, E6_SEED = "S5", 0
+ import json, os, sys, time, zipfile, zlib, subprocess
+@@ -169,2 +169,67 @@
+ 
++# [E6-S5] begin
++# GT polylines of every training well of the run, read once from the train CSVs (workers load them per well)
++def gt_rows(curves):
++    """GT polylines (list of [[x, y], ..., None, ...]) -> list of dict(ymin, x, pieces):
++    x = dense float32 array over rows ymin..ymax (x of the curve per row, NaN where the curve has a null gap),
++    pieces = the continuous point lists (float32 (n, 2) x, y) for rasterising."""
++    out = []
++    for c in curves:
++        pieces, cur = [], []
++        for q in c:
++            if q is None:
++                if cur: pieces.append(np.asarray(cur, np.float32))
++                cur = []
++            else: cur.append(q[:2])
++        if cur: pieces.append(np.asarray(cur, np.float32))
++        ys_all, xs_all = [], []
++        for P in pieces:
++            if len(P) == 1:
++                ys_all.append(np.rint(P[:, 1]).astype(np.int64)); xs_all.append(P[:, 0].astype(np.float64)); continue
++            y0s, y1s, x0s, x1s = P[:-1, 1].astype(np.float64), P[1:, 1].astype(np.float64), P[:-1, 0].astype(np.float64), P[1:, 0].astype(np.float64)
++            n = (np.abs(np.rint(y1s) - np.rint(y0s))).astype(np.int64) + 1
++            seg = np.repeat(np.arange(len(n)), n); k = np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n)
++            t = np.where(n[seg] > 1, k / np.maximum(n[seg] - 1, 1), 0.0)
++            ys_all.append(np.rint(y0s[seg] + (y1s[seg] - y0s[seg]) * t).astype(np.int64)); xs_all.append(x0s[seg] + (x1s[seg] - x0s[seg]) * t)
++        if not ys_all: continue
++        y = np.concatenate(ys_all); x = np.concatenate(xs_all)
++        uy, inv = np.unique(y, return_inverse=True); ux = np.bincount(inv, weights=x) / np.bincount(inv)
++        dense = np.full(int(uy[-1] - uy[0]) + 1, np.nan, np.float32); dense[uy - uy[0]] = ux
++        out.append(dict(ymin=int(uy[0]), x=dense, pieces=pieces))
++    return out
++import pickle, cv2
++from multiprocessing import Value
++E6_GT_DIR = "/kaggle/temp/e6_gt" if os.path.isdir("/kaggle") else "e6_gt"
++def _gt_cache(args):
++    """GT polylines of the given wells of one batch -> E6_GT_DIR/<id>.pkl (gt_rows)"""
++    p, want = args; want = set(want); os.makedirs(E6_GT_DIR, exist_ok=True); n = 0
++    for ch in pd.read_csv(find(f"train_curves_{p}.csv"), usecols=["id", "curves"], dtype={"id": str}, chunksize=100):
++        for i, s in zip(ch["id"], ch["curves"]):
++            if i not in want: continue
++            rows = gt_rows(json.loads(s)); hard = np.zeros((0, 2), np.float32)
++            pickle.dump(dict(rows=rows, hard=hard), open(f"{E6_GT_DIR}/{i}.pkl", "wb")); n += 1
++    return n
++def _gt_load(wid):
++    try: return pickle.load(open(f"{E6_GT_DIR}/{wid}.pkl", "rb"))
++    except (OSError, EOFError, pickle.UnpicklingError): return dict(rows=[], hard=np.zeros((0, 2), np.float32))
++# [E6-S5] end
++# [E6-S5] begin
++# thin GT (ECG 2nd/3rd/14th): 1-px line mask rasterised from the GT polylines
++def thin_mask(rows, y0, x0, h, w, thickness=1):
++    """[S5] 1-px line mask of the GT polylines in the crop (cv2.polylines, 8-connected), instead of the mask PNG"""
++    import cv2
++    out = np.zeros((h, w), np.uint8)
++    for r in rows:
++        if r["ymin"] > y0 + h + 2 or r["ymin"] + len(r["x"]) < y0 - 2: continue
++        for P in r["pieces"]:
++            m = (P[:, 1] >= y0 - 3) & (P[:, 1] <= y0 + h + 2)
++            if not m.any(): continue
++            m = m | np.r_[m[1:], False] | np.r_[False, m[:-1]]           # keep the segments that enter / leave the crop
++            idx = np.flatnonzero(m)
++            for run in np.split(idx, np.flatnonzero(np.diff(idx) > 1) + 1):
++                q = np.rint(P[run] - np.array([x0, y0], np.float32)).astype(np.int32).reshape(-1, 1, 2)
++                if len(q) == 1: q = np.concatenate([q, q])
++                cv2.polylines(out, [q], False, 1, thickness=thickness, lineType=cv2.LINE_8)
++    return out
++# [E6-S5] end
+ def crops_of(wid, ep=0):
+@@ -189,2 +254,3 @@
+     lo, hi = int(yy.min()), int(yy.max())
++    G = _gt_load(wid)["rows"]   # [E6-S5]
+     for t in range(CROPS):
+@@ -199,3 +265,3 @@
+         h, w_ = min(C, H - y0), min(C, W - x0)
+-        xs_[t, :h, :w_] = X[y0:y0 + h, x0:x0 + w_]; ys_[t, :h, :w_] = M[y0:y0 + h, x0:x0 + w_]
++        xs_[t, :h, :w_] = X[y0:y0 + h, x0:x0 + w_]; ys_[t, :h, :w_] = thin_mask(G, y0, x0, h, w_)   # [E6-S5] 1-px GT line instead of the mask PNG (crop positions unchanged)
+     return xs_, ys_
+@@ -310,2 +376,8 @@
+ print("distinct wells seen over all epochs:", len(set(sum(EPOCH_IDS, []))), "of", len(_all))
++# [E6-S5] begin
++_need = sorted(set(sum(EPOCH_IDS, []))); _t = time.time()
++with Pool(PROCS) as _p:
++    _n = sum(_p.map(_gt_cache, [(p, [i for i in _need if PART_OF[i] == p]) for p in sorted(set(PART_OF[i] for i in _need))]))
++print(f"[E6-S5] GT polylines of {_n} / {len(_need)} training wells cached in {time.time() - _t:.0f} s", flush=True)
++# [E6-S5] end
+ ids = EPOCH_IDS[0]
+@@ -362,3 +434,9 @@
+ scaler = torch.amp.GradScaler(enabled=(dev != "cpu" and amp == torch.float16))
+-pos_weight = torch.tensor(4.0, device=dev)
++# [E6-S5] begin
++# pos_weight for the thinner positives: keep the total positive weight of the base (4 x mask-PNG share 0.039 of the E4 crops),
++# i.e. 4 * 0.039 / (thin share of this run's epoch-1 crops), clipped to [4, 20]. Dice is unchanged.
++E6_THIN = float(np.mean(Ytr)); E6_PW = float(np.clip(4.0 * 0.039 / max(E6_THIN, 1e-4), 4.0, 20.0))
++print(f"[E6-S5] thin-GT positive share {E6_THIN:.4f} (mask PNG ~0.039) -> pos_weight {E6_PW:.2f}", flush=True)
++# [E6-S5] end
++pos_weight = torch.tensor(E6_PW, device=dev)   # [E6-S5]
+ 

@@ -1,0 +1,17 @@
+{
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_internet": false,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test",
+  "foysalemonshanto/rogii2-e1-checkpoints"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "id": "foysalemonshanto/rogii2-e1-infer-ep43-smoke",
+ "title": "rogii2-e1-infer-ep43-smoke",
+ "code_file": "e1-infer-ep43-smoke.ipynb",
+ "enable_gpu": false
+}

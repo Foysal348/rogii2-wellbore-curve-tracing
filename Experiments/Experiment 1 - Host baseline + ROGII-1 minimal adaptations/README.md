@@ -1,6 +1,6 @@
 # Experiment 1: Host baseline + ROGII-1 minimal adaptations
 
-**Status:** v1 cancelled by the user (no score); v2 built, waiting to be pushed. **Reference:** host baseline local 0.4323 / public LB 0.4161.
+**Status:** done. full_11h50 died of OOM at epoch 44/47 (6.9 h); the epoch-43 checkpoint scores b12 **0.4838** with host linking (host 0.4323). Not submitted. **Reference:** host baseline local 0.4323 / public LB 0.4161 (host run 6.5 h on 2×T4).
 
 ## Idea
 Start from the host notebook `asimandia/rogii-baseline-unet-2gpu-local` and add only minimal changes adapted from ROGII-1 top solutions, one change per version.
@@ -61,3 +61,15 @@ Path: `Experiment Notebooks/Claude Notebooks/full_11h50/` (own kernel-metadata, 
 - `[E1v3-zone]` crops are centred inside the annotated zone only. Positives use mask pixels inside the zone; background uses a random point of a zone rectangle. Fallback to host behaviour if a well has no zone. Checked locally on a synthetic well: no crop touches a curve outside the zone.
 - Zones and image modes are read once at start in 4 processes (expected a few minutes; not yet timed on Kaggle).
 - EPOCHS is still 14. Set it to 45–50 for a ~10 h run (see the time table in the chat notes / HANDOFF).
+
+## full_11h50 run (2026-11-27, `foysalemonshanto/rogii2-e1-v2-full-11h50`, EPOCHS 47, log + checkpoints in `Experiment Results/v2-full-11h50/`)
+- Setup: zones + modes 241 s; crop files in `/kaggle/temp`; epoch-1 mix colour 0.682 / binary 0.174 / palette 0.144 (train 0.904/0.052/0.044, test 0.624/0.192/0.184); 5,303 of 5,498 wells seen; first crops 396 s.
+- Training: epoch 519 s at first, ~575–600 s by epochs 30–43; prefetch wait 0–1 s every epoch; loss 1.556 → 0.418 (epoch 43).
+- RAM (psutil used) 4.3 GB after epoch 1 → 23.8 GB after epoch 43, about +0.47 GB per epoch, from the start. The kernel died in epoch 44: `DeadKernelError` in the log; the web Logs tab says "Your notebook tried to allocate more memory than is available". psutil still showed 9.4 GB available: the cgroup limit also counts memmap page cache and the long-lived Pool workers (likely leak: workers opening huge TIFFs). Fix carried to E4: `Pool(maxtasksperchild=50)`, cgroup RAM log, `posix_fadvise(DONTNEED)`.
+- Outcome: checkpoints `unet_ep01.pt` … `unet_ep43.pt` saved (uploaded as private dataset `foysalemonshanto/rogii2-e1-checkpoints`). Only ~15–20 min of GPU (epochs 44–47) plus the final inference was really lost.
+- ep43 + host linking: b12 0.4838 (E2 log, 60 b12 wells). +0.05 over the host from the training changes alone.
+- A CPU inference smoke with ep43 produced a submission with only 3 test wells (TEST_LIMIT). Never submit it. CPU inference is ~3–4 min per well.
+
+## Key lessons
+- Estimate runtime only from real logs; project RAM to the last epoch plus test; any monotonic RAM growth is a blocker.
+- Checkpoint every epoch.

@@ -1,0 +1,52 @@
+--- S0a
++++ S4
+@@ -2,3 +2,3 @@
+ # [E6] Experiment 6 training screen: run tag and seed (the only line that differs between S0a and S0b)
+-E6_RUN, E6_SEED = "S0a", 0
++E6_RUN, E6_SEED = "S4", 0
+ import json, os, sys, time, zipfile, zlib, subprocess
+@@ -26,3 +26,3 @@
+ # settings (the defaults reproduce the baseline; smaller values give a quick smoke test)
+-TRAIN_WELLS, CROPS, POSITIVE = int(os.environ.get("TRAIN_WELLS", 200)), 64, 46   # [E6] screen: 200 wells per epoch   # [E1v1] 500 wells drawn evenly from b01-b11 (was: batch 1 only)
++TRAIN_WELLS, CROPS, POSITIVE = int(os.environ.get("TRAIN_WELLS", 200)), 32, 23   # [E6] screen: 200 wells per epoch  [E6-S4] tall crops: half the crops per well   # [E1v1] 500 wells drawn evenly from b01-b11 (was: batch 1 only)
+ EPOCHS = int(os.environ.get("EPOCHS", 6))   # [E6] screen: 6 epochs, the final epoch is compared
+@@ -146,2 +146,3 @@
+ C = 256
++CH, CW = 512, 256   # [E6-S4] tall crops (H x W)
+ # [E1v1] batch of every training well (the workers are forked after this line, so they see it)
+@@ -175,3 +176,3 @@
+     H, W = M.shape
+-    xs_, ys_ = np.zeros((CROPS, C, C, 3), np.uint8) + 255, np.zeros((CROPS, C, C), np.uint8)
++    xs_, ys_ = np.zeros((CROPS, CH, CW, 3), np.uint8) + 255, np.zeros((CROPS, CH, CW), np.uint8)   # [E6-S4]
+     yy, xx = np.nonzero(M)
+@@ -191,10 +192,10 @@
+         if t < POSITIVE:
+-            j = rng.integers(len(yy)); y0 = int(yy[j]) - int(rng.integers(32, C - 32)); x0 = int(xx[j]) - int(rng.integers(32, C - 32))
++            j = rng.integers(len(yy)); y0 = int(yy[j]) - int(rng.integers(32, CH - 32)); x0 = int(xx[j]) - int(rng.integers(32, CW - 32))   # [E6-S4]
+         elif len(Z):
+             x0_, y0_, x1_, y1_ = Z[rng.choice(len(Z), p=area)]
+-            y0 = int(rng.uniform(y0_, y1_)) - C // 2; x0 = int(rng.uniform(x0_, x1_)) - C // 2
++            y0 = int(rng.uniform(y0_, y1_)) - CH // 2; x0 = int(rng.uniform(x0_, x1_)) - CW // 2   # [E6-S4]
+         else:
+-            y0 = int(rng.integers(lo, max(lo + 1, hi - C))); x0 = int(rng.integers(0, max(1, W - C + 1)))
+-        y0 = max(0, min(y0, H - C)) if H >= C else 0; x0 = max(0, min(x0, W - C)) if W >= C else 0
+-        h, w_ = min(C, H - y0), min(C, W - x0)
++            y0 = int(rng.integers(lo, max(lo + 1, hi - CH))); x0 = int(rng.integers(0, max(1, W - CW + 1)))   # [E6-S4]
++        y0 = max(0, min(y0, H - CH)) if H >= CH else 0; x0 = max(0, min(x0, W - CW)) if W >= CW else 0   # [E6-S4]
++        h, w_ = min(CH, H - y0), min(CW, W - x0)   # [E6-S4]
+         xs_[t, :h, :w_] = X[y0:y0 + h, x0:x0 + w_]; ys_[t, :h, :w_] = M[y0:y0 + h, x0:x0 + w_]
+@@ -229,3 +230,3 @@
+     fx, fy = CROP_FILES[slot]
+-    return np.memmap(fx, np.uint8, mode, shape=(n * CROPS, C, C, 3)), np.memmap(fy, np.uint8, mode, shape=(n * CROPS, C, C))
++    return np.memmap(fx, np.uint8, mode, shape=(n * CROPS, CH, CW, 3)), np.memmap(fy, np.uint8, mode, shape=(n * CROPS, CH, CW))   # [E6-S4]
+ def crops_into(job):
+@@ -235,3 +236,3 @@
+     except Exception as e:                                                # [E1v3-fix] a bad well gives blank crops instead of killing training
+-        print("  crop failed, blank crops:", wid, repr(e)[:100], flush=True); xs_, ys_ = np.full((CROPS, C, C, 3), 255, np.uint8), np.zeros((CROPS, C, C), np.uint8)
++        print("  crop failed, blank crops:", wid, repr(e)[:100], flush=True); xs_, ys_ = np.full((CROPS, CH, CW, 3), 255, np.uint8), np.zeros((CROPS, CH, CW), np.uint8)   # [E6-S4]
+     X, Y = crop_buffer(slot, n, "r+")
+@@ -357,3 +358,3 @@
+ print("GPUs:", GPUS if GPUS else "none (CPU)")
+-BS = int(os.environ.get("BS", 48)); steps = len(Xtr) // BS
++BS = int(os.environ.get("BS", 24)); steps = len(Xtr) // BS   # [E6-S4] half batch: same pixels per step
+ LR = float(os.environ.get("LR", 7e-4))   # [E4] BS 48 (24 per T4) and LR 7e-4 for the pretrained encoder (was 64, 2e-3)

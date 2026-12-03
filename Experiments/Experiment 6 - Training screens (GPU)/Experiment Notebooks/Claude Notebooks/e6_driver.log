@@ -1,0 +1,82 @@
+19:31:00 start: queue ['S1', 'S2', 'S3', 'S5', 'S4', 'S6', 'S7', 'S8', 'S12'] | watching ['S0b', 'S0a']
+19:31:14 S0b finished: COMPLETE 0.85 h since push
+19:39:29 start: queue ['S1', 'S2', 'S3', 'S5', 'S4', 'S6', 'S7', 'S8', 'S12'] | watching ['S0a']
+19:39:50 S1 push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s1
+19:57:32 S1 finished: CANCEL 0.29 h since push
+19:57:46 S1 download retry: 
+19:57:46 S2 push: Kernel push error: Maximum batch GPU session count of 2 reached.
+19:57:46 S2 PUSH FAILED, skipped
+19:57:53 S3 push: Kernel push error: Maximum batch GPU session count of 2 reached.
+19:57:53 S3 PUSH FAILED, skipped
+19:58:02 S5 push: Kernel push error: Maximum batch GPU session count of 2 reached.
+19:58:02 S5 PUSH FAILED, skipped
+19:58:14 S4 push: Kernel push error: Maximum batch GPU session count of 2 reached.
+19:58:14 S4 PUSH FAILED, skipped
+19:58:29 S6 push: Kernel push error: Maximum batch GPU session count of 2 reached.
+19:58:29 S6 PUSH FAILED, skipped
+19:58:37 S7 push: Kernel push error: Maximum batch GPU session count of 2 reached.
+19:58:37 S7 PUSH FAILED, skipped
+19:58:46 S8 push: Kernel push error: Maximum batch GPU session count of 2 reached.
+19:58:46 S8 PUSH FAILED, skipped
+19:58:55 S1 download retry: 
+19:58:58 S12 push: Kernel push error: Maximum batch GPU session count of 2 reached.
+19:58:58 S12 PUSH FAILED, skipped
+20:04:00 start: queue ['S2', 'S3', 'S5', 'S4', 'S6', 'S7', 'S8', 'S12'] | watching ['S0a', 'S1']
+20:22:21 S0a finished: COMPLETE 1.31 h since push
+20:22:44 start: queue ['S2', 'S3', 'S5', 'S4', 'S6', 'S7', 'S8', 'S12'] | watching ['S1']
+20:23:03 S2 push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s2
+20:33:50 S1 STILL QUEUED for 10 min
+20:34:03 start: queue ['S3', 'S5', 'S4', 'S6', 'S7', 'S8', 'S12'] | watching ['S1', 'S2']
+20:44:44 S1 finished: CANCEL 0.68 h since push
+20:44:44 S1 re-queued after CANCEL (retry 1 of 2)
+20:44:48 S1 download retry: 
+20:44:54 S1 push: Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s1
+20:45:58 S1 download retry: 
+20:47:19 S1 downloaded: [] | NO summary
+20:47:52 S1 maps downloaded in 0 min
+20:53:00 S1 STILL QUEUED for 18 min
+20:57:02 start: queue ['S3', 'S5', 'S4', 'S6', 'S7', 'S8', 'S12'] | watching ['S1', 'S2']
+20:57:33 start: queue ['S3', 'S5', 'S4', 'S6', 'S7', 'S8', 'S12'] | watching ['S1', 'S2']
+21:08:37 S1 STILL QUEUED for 10 min
+21:27:45 S2 finished: COMPLETE 1.08 h since push
+21:27:50 S3 push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s3
+21:27:54 S2 downloaded: ['e6_summary.json', 'rogii2-e6-s2.log', 'val_per_well_e3.csv', 'val_per_well_host.csv'] | summary
+21:38:18 S1 finished: CANCEL 0.89 h since push
+21:38:18 S1 re-queued after CANCEL (re-push 1 of 5)
+21:38:28 S1 push: Kernel version 5 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s1
+21:51:04 S1 STILL QUEUED for 10 min
+21:51:24 start: queue ['S5', 'S4', 'S6', 'S7', 'S8', 'S12'] | watching ['S1', 'S3']
+21:53:31 S1 started RUNNING after 2 min queued
+22:26:26 S3 finished: COMPLETE 0.98 h since push
+22:26:33 S5 push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s5
+22:26:36 S3 downloaded: ['e6_summary.json', 'rogii2-e6-s3.log', 'val_per_well_e3.csv', 'val_per_well_host.csv'] | summary
+22:39:47 S5 STILL QUEUED for 11 min
+22:42:08 S1 finished: COMPLETE 1.06 h since push
+22:42:44 S4 push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s4
+22:42:47 S1 downloaded: ['e6_summary.json', 'rogii2-e6-s1.log', 'val_per_well_e3.csv', 'val_per_well_host.csv'] | summary
+23:29:55 start: queue ['S6', 'S7', 'S8', 'S12'] | watching ['S4', 'S5']
+23:41:53 S5 STILL QUEUED for 11 min
+23:44:38 S4 finished: COMPLETE 1.03 h since push
+23:45:25 S4 downloaded: ['e6_summary.json'] | summary
+23:45:28 S6 push: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host'))
+23:45:28 S6 push refused, back in the queue
+23:48:21 S6 push: Expecting value: line 1 column 1 (char 0)
+23:48:21 S6 push refused, back in the queue
+23:50:31 S6 push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s6
+00:30:03 start: queue ['S7', 'S8', 'S1b'] | watching ['S5', 'S6']
+00:40:54 S5 STILL QUEUED for 10 min
+00:45:15 S6 finished: COMPLETE 0.91 h since push
+00:45:22 S7 push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s7
+00:45:25 S6 downloaded: ['e6_summary.json', 'rogii2-e6-s6.log', 'val_per_well_e3.csv', 'val_per_well_host.csv'] | summary
+00:47:26 S5 started RUNNING after 17 min queued
+09:05:59 start: queue ['S8', 'S1b'] | watching ['S5', 'S7']
+09:06:02 S5 finished: COMPLETE 10.66 h since push
+09:06:04 S7 finished: COMPLETE 8.35 h since push
+09:06:12 S8 push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s8
+09:06:15 S5 downloaded: ['e6_summary.json', 'rogii2-e6-s5.log', 'val_per_well_e3.csv', 'val_per_well_host.csv'] | summary
+09:06:16 S7 downloaded: ['e6_summary.json', 'rogii2-e6-s7.log', 'val_per_well_e3.csv', 'val_per_well_e3final.csv', 'val_per_well_host.csv'] | summary
+09:06:17 S1b push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/foysalemonshanto/rogii2-e6-s1b
+10:07:28 S8 finished: COMPLETE 1.02 h since push
+10:07:32 S1b finished: COMPLETE 1.02 h since push
+10:07:43 S8 downloaded: ['e6_summary.json', 'rogii2-e6-s8.log', 'val_per_well_e3.csv', 'val_per_well_e3final.csv', 'val_per_well_host.csv'] | summary
+10:07:44 S1b downloaded: ['e6_summary.json', 'rogii2-e6-s1b.log', 'val_per_well_e3.csv', 'val_per_well_e3final.csv', 'val_per_well_host.csv'] | summary

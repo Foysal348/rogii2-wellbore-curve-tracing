@@ -1,0 +1,167 @@
+[{"stream_name":"stderr","time":7.414783848,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.414831028,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.414835786,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.414838351,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.980993189,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.981023141,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.981027754,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.981031343,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.580917542,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":19.144791018,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":19.541977895,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":19.559588382,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":28.194657265,"data":"[E6] validation wells {('b11', 'CONFIRM'): 15, ('b11', 'DEV'): 15, ('b12', 'CONFIRM'): 30, ('b12', 'DEV'): 30} | training pool 5468 wells (30 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":189.208314257,"data":"[E1v3] zones of 5498 wells and modes of 5468 train + 1000 test images in 161 s\n"}
+,{"stream_name":"stdout","time":189.879849698,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":192.809181444,"data":"[E4b] E3 decoder ready (compile 1.9 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":193.017304718,"data":"[E1v3-mode] train mix: {'colour': 0.904, '1': 0.052, 'P': 0.044} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}\n"}
+,{"stream_name":"stdout","time":193.03003966,"data":"[E1v3-mode] epoch-1 mix: {'colour': 0.655, '1': 0.185, 'P': 0.16}\n"}
+,{"stream_name":"stdout","time":193.030829043,"data":"distinct wells seen over all epochs: 1030 of 5468\n"}
+,{"stream_name":"stdout","time":257.834935027,"data":"[E6-S1] GT polylines of 1030 / 1030 training wells cached in 65 s\n"}
+,{"stream_name":"stdout","time":258.027082764,"data":"epoch-1 wells per batch: {'b01': 13, 'b02': 15, 'b03': 21, 'b04': 20, 'b05': 25, 'b06': 19, 'b07': 15, 'b08': 17, 'b09': 21, 'b10': 18, 'b11': 16}\n"}
+,{"stream_name":"stdout","time":424.604715203,"data":"12800 crops from 200 wells in 166 s | curve pixels: 0.039\n"}
+,{"stream_name":"stdout","time":434.094612318,"data":"[E1v2-speed] autocast dtype: torch.float16 | GPU compute capability: (7, 5)\n"}
+,{"stream_name":"stderr","time":434.734359389,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":434.734386719,"data":"\n"}
+,{"stream_name":"stderr","time":434.73439525,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":437.445952463,"data":"Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.\n"}
+,{"stream_name":"stderr","time":437.446000904,"data":"\n"}
+,{"stream_name":"stderr","time":437.44600579,"data":"Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.\n"}
+,{"stream_name":"stdout","time":437.762054852,"data":"[E4] encoder tu-tf_efficientnetv2_s, 22.1 M parameters\n"}
+,{"stream_name":"stdout","time":442.935959592,"data":"GPUs: [0, 1]\n"}
+,{"stream_name":"stdout","time":700.026680657,"data":"epoch 1/6 loss~1.632  257 s\n"}
+,{"stream_name":"stdout","time":700.027647569,"data":"  [E4] epoch 1 time 257 s | cgroup RAM 25.60 GB\n"}
+,{"stream_name":"stdout","time":700.02847534,"data":"  [E6-S1] decoys applied 4805 of 6431 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":700.175994625,"data":"  [E1v2-mem] RAM used 5.2 GB, available 27.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":700.414141684,"data":"  epoch 2: fresh crops from 200 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":938.113707722,"data":"epoch 2/6 loss~0.723  495 s\n"}
+,{"stream_name":"stdout","time":938.114619157,"data":"  [E4] epoch 2 time 238 s | cgroup RAM 26.74 GB\n"}
+,{"stream_name":"stdout","time":938.115361276,"data":"  [E6-S1] decoys applied 7183 of 9698 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":938.290806958,"data":"  [E1v2-mem] RAM used 5.6 GB, available 27.6 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":938.595132896,"data":"  epoch 3: fresh crops from 200 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":1169.649489647,"data":"epoch 3/6 loss~0.695  727 s\n"}
+,{"stream_name":"stdout","time":1169.650546783,"data":"  [E4] epoch 3 time 231 s | cgroup RAM 27.56 GB\n"}
+,{"stream_name":"stdout","time":1169.651842105,"data":"  [E6-S1] decoys applied 9564 of 12872 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":1169.826946499,"data":"  [E1v2-mem] RAM used 6.8 GB, available 26.3 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":1170.154343185,"data":"  epoch 4: fresh crops from 200 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":1400.024571365,"data":"epoch 4/6 loss~0.673  957 s\n"}
+,{"stream_name":"stdout","time":1400.025449877,"data":"  [E4] epoch 4 time 230 s | cgroup RAM 29.10 GB\n"}
+,{"stream_name":"stdout","time":1400.026219554,"data":"  [E6-S1] decoys applied 11864 of 16023 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":1400.189780685,"data":"  [E1v2-mem] RAM used 10.7 GB, available 22.4 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":1400.514163216,"data":"  epoch 5: fresh crops from 200 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":1633.330440359,"data":"epoch 5/6 loss~0.652  1191 s\n"}
+,{"stream_name":"stdout","time":1633.331707598,"data":"  [E4] epoch 5 time 233 s | cgroup RAM 29.50 GB\n"}
+,{"stream_name":"stdout","time":1633.332384975,"data":"  [E6-S1] decoys applied 14358 of 19334 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":1633.501069452,"data":"  [E1v2-mem] RAM used 11.9 GB, available 21.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":1633.793311424,"data":"  epoch 6: fresh crops from 200 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":1764.1903325,"data":"epoch 6/6 loss~0.601  1321 s\n"}
+,{"stream_name":"stdout","time":1764.191225273,"data":"  [E4] epoch 6 time 131 s | cgroup RAM 29.37 GB\n"}
+,{"stream_name":"stdout","time":1764.19208617,"data":"  [E6-S1] decoys applied 14358 of 19334 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":1764.377371608,"data":"  [E1v2-mem] RAM used 12.6 GB, available 20.5 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":1764.378298585,"data":"[E6] cgroup RAM per epoch (GB): [25.6, 26.74, 27.56, 29.1, 29.5, 29.37] | slope +0.818 GB/epoch  \u003c-- RISING\n"}
+,{"stream_name":"stdout","time":1764.379101174,"data":"[E1v2-budget] training done at 0.49 h, 11.35 h left\n"}
+,{"stream_name":"stdout","time":2013.744884941,"data":"  16 / 90\n"}
+,{"stream_name":"stdout","time":2171.529671768,"data":"  32 / 90\n"}
+,{"stream_name":"stdout","time":2429.871656517,"data":"  48 / 90\n"}
+,{"stream_name":"stdout","time":2737.061496109,"data":"  64 / 90\n"}
+,{"stream_name":"stdout","time":3117.487137322,"data":"  80 / 90\n"}
+,{"stream_name":"stdout","time":3374.869469741,"data":"  90 / 90\n"}
+,{"stream_name":"stdout","time":3585.58988693,"data":"[E6] 90 validation wells traced in 1810 s (20.1 s/well)\n"}
+,{"stream_name":"stderr","time":3585.993437165,"data":"Exception in thread Thread-8 (_handle_workers):\n"}
+,{"stream_name":"stderr","time":3585.993472269,"data":"\n"}
+,{"stream_name":"stderr","time":3585.993478797,"data":"Exception in thread Thread-8 (_handle_workers):\n"}
+,{"stream_name":"stderr","time":3586.144982904,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":3586.145018272,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044, in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":3586.145050945,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":3586.145056124,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":3586.145060766,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995, in run\n"}
+,{"stream_name":"stderr","time":3586.145066486,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":3586.145071793,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145077216,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 516, in _handle_workers\n"}
+,{"stream_name":"stderr","time":3586.14508288,"data":"    cls._maintain_pool(ctx, Process, processes, pool, inqueue,\n"}
+,{"stream_name":"stderr","time":3586.145088713,"data":"    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145094874,"data":"                       outqueue, initializer, initargs,\n"}
+,{"stream_name":"stderr","time":3586.145100706,"data":"                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145106525,"data":"                       maxtasksperchild, wrap_exception)\n"}
+,{"stream_name":"stderr","time":3586.145112623,"data":"                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145117306,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 340, in _maintain_pool\n"}
+,{"stream_name":"stderr","time":3586.145122204,"data":"    Pool._repopulate_pool_static(ctx, Process, processes, pool,\n"}
+,{"stream_name":"stderr","time":3586.145127273,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145132958,"data":"                                 inqueue, outqueue, initializer,\n"}
+,{"stream_name":"stderr","time":3586.145138145,"data":"                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145143922,"data":"                                 initargs, maxtasksperchild,\n"}
+,{"stream_name":"stderr","time":3586.145148968,"data":"                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145168974,"data":"                                 wrap_exception)\n"}
+,{"stream_name":"stderr","time":3586.145173788,"data":"                                 ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145178185,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 329, in _repopulate_pool_static\n"}
+,{"stream_name":"stderr","time":3586.145182367,"data":"    w.start()\n"}
+,{"stream_name":"stderr","time":3586.145186093,"data":"    ~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":3586.145189689,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 121, in start\n"}
+,{"stream_name":"stderr","time":3586.145193868,"data":"    self._popen = self._Popen(self)\n"}
+,{"stream_name":"stderr","time":3586.1451985,"data":"                  ~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145202646,"data":"  File \"/usr/lib/python3.13/multiprocessing/context.py\", line 288, in _Popen\n"}
+,{"stream_name":"stderr","time":3586.145206433,"data":"    return Popen(process_obj)\n"}
+,{"stream_name":"stderr","time":3586.145212614,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20, in __init__\n"}
+,{"stream_name":"stderr","time":3586.145216723,"data":"    self._launch(process_obj)\n"}
+,{"stream_name":"stderr","time":3586.145220311,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.145224828,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 73, in _launch\n"}
+,{"stream_name":"stderr","time":3586.145228906,"data":"    self.pid = os.fork()\n"}
+,{"stream_name":"stderr","time":3586.145232429,"data":"               ~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":3586.145237121,"data":"  File \"/usr/local/lib/python3.13/dist-packages/filelock/_api.py\", line 2226, in _audit_fork_safety\n"}
+,{"stream_name":"stderr","time":3586.145242665,"data":"    raise RuntimeError(msg)\n"}
+,{"stream_name":"stderr","time":3586.145246701,"data":"RuntimeError: os.fork is unsafe while filelock is changing descriptor ownership\n"}
+,{"stream_name":"stderr","time":3586.145251081,"data":"\n"}
+,{"stream_name":"stderr","time":3586.146734624,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":3586.146757019,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044, in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":3586.146761128,"data":"    self.run()\n"}
+,{"stream_name":"stderr","time":3586.146764921,"data":"    ~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":3586.146768626,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995, in run\n"}
+,{"stream_name":"stderr","time":3586.146772513,"data":"    self._target(*self._args, **self._kwargs)\n"}
+,{"stream_name":"stderr","time":3586.146776106,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.14678028,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 516, in _handle_workers\n"}
+,{"stream_name":"stderr","time":3586.14678434,"data":"    cls._maintain_pool(ctx, Process, processes, pool, inqueue,\n"}
+,{"stream_name":"stderr","time":3586.146788629,"data":"    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146792432,"data":"                       outqueue, initializer, initargs,\n"}
+,{"stream_name":"stderr","time":3586.146796803,"data":"                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146801097,"data":"                       maxtasksperchild, wrap_exception)\n"}
+,{"stream_name":"stderr","time":3586.146804971,"data":"                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146808206,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 340, in _maintain_pool\n"}
+,{"stream_name":"stderr","time":3586.14681938,"data":"    Pool._repopulate_pool_static(ctx, Process, processes, pool,\n"}
+,{"stream_name":"stderr","time":3586.146823575,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146827459,"data":"                                 inqueue, outqueue, initializer,\n"}
+,{"stream_name":"stderr","time":3586.146830862,"data":"                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146834401,"data":"                                 initargs, maxtasksperchild,\n"}
+,{"stream_name":"stderr","time":3586.146838138,"data":"                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146841037,"data":"                                 wrap_exception)\n"}
+,{"stream_name":"stderr","time":3586.146844872,"data":"                                 ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146848567,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 329, in _repopulate_pool_static\n"}
+,{"stream_name":"stderr","time":3586.146852623,"data":"    w.start()\n"}
+,{"stream_name":"stderr","time":3586.146856813,"data":"    ~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":3586.146860558,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 121, in start\n"}
+,{"stream_name":"stderr","time":3586.146864537,"data":"    self._popen = self._Popen(self)\n"}
+,{"stream_name":"stderr","time":3586.146867911,"data":"                  ~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146871687,"data":"  File \"/usr/lib/python3.13/multiprocessing/context.py\", line 288, in _Popen\n"}
+,{"stream_name":"stderr","time":3586.146875517,"data":"    return Popen(process_obj)\n"}
+,{"stream_name":"stderr","time":3586.146879278,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20, in __init__\n"}
+,{"stream_name":"stderr","time":3586.146883482,"data":"    self._launch(process_obj)\n"}
+,{"stream_name":"stderr","time":3586.146887071,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3586.146890481,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 73, in _launch\n"}
+,{"stream_name":"stderr","time":3586.146894533,"data":"    self.pid = os.fork()\n"}
+,{"stream_name":"stderr","time":3586.146898321,"data":"               ~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":3586.146901882,"data":"  File \"/usr/local/lib/python3.13/dist-packages/filelock/_api.py\", line 2226, in _audit_fork_safety\n"}
+,{"stream_name":"stderr","time":3586.146906503,"data":"    raise RuntimeError(msg)\n"}
+,{"stream_name":"stderr","time":3586.146909962,"data":"RuntimeError: os.fork is unsafe while filelock is changing descriptor ownership\n"}
+,{"stream_name":"stdout","time":3590.198106082,"data":"[E6] S1b e3   | all 0.5180 (n 90) | DEV 0.5781 (n 45) | CONFIRM 0.4579 (n 45) | b12 0.5079 (n 60) | b11 0.5382 (n 30) | median 0.4712 | pairs 2.45 missed 1.94 spurious 3.00\n"}
+,{"stream_name":"stdout","time":3595.228146054,"data":"[E6] S1b e3final | all 0.6014 (n 90) | DEV 0.6474 (n 45) | CONFIRM 0.5553 (n 45) | b12 0.5972 (n 60) | b11 0.6097 (n 30) | median 0.5766 | pairs 2.60 missed 1.79 spurious 1.98\n"}
+,{"stream_name":"stdout","time":3600.455076119,"data":"[E6] S1b host | all 0.4862 (n 90) | DEV 0.5199 (n 45) | CONFIRM 0.4525 (n 45) | b12 0.4717 (n 60) | b11 0.5154 (n 30) | median 0.4000 | pairs 1.93 missed 2.46 spurious 1.73\n"}
+,{"stream_name":"stdout","time":3600.460102624,"data":"[E6] decode CPU s/well: E3 12.4, host 37.0 | failed wells 0 | val prob maps 669 MB in /kaggle/working/val_prob\n"}
+,{"stream_name":"stdout","time":3600.488884059,"data":"[E6] S1b done: train 0.49 h, validation 0.50 h, total 1.00 h\n"}
+,{"stream_name":"stderr","time":3607.388185593,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3607.388217741,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3607.616617802,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3607.616646529,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3608.812042764,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3608.903618315,"data":"[NbConvertApp] Writing 113058 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3611.504487541,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3612.488951094,"data":"[NbConvertApp] Writing 637594 bytes to __results__.html\n"}
+]

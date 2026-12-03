@@ -1,0 +1,277 @@
+[{"stream_name":"stderr","time":7.774656538,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.774716776,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.7747309510000004,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.774734918,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.355199722,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.355242442,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.355247658,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.355251263,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.245454146,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":19.746730564,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":20.257607649,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":20.257640095,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":29.789810991,"data":"[E6] validation wells {('b11', 'CONFIRM'): 15, ('b11', 'DEV'): 15, ('b12', 'CONFIRM'): 30, ('b12', 'DEV'): 30} | training pool 5468 wells (30 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":255.797314053,"data":"[E1v3] zones of 5498 wells and modes of 5468 train + 1000 test images in 226 s\n"}
+,{"stream_name":"stdout","time":256.504142846,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":259.659985518,"data":"[E4b] E3 decoder ready (compile 2.0 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":259.871719977,"data":"[E1v3-mode] train mix: {'colour': 0.904, '1': 0.052, 'P': 0.044} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}\n"}
+,{"stream_name":"stdout","time":259.92036653,"data":"[E1v3-mode] epoch-1 mix: {'colour': 0.634, 'P': 0.188, '1': 0.178}\n"}
+,{"stream_name":"stdout","time":259.921552419,"data":"distinct wells seen over all epochs: 4638 of 5468\n"}
+,{"stream_name":"stdout","time":474.20148679,"data":"[E6-S1] GT polylines of 4638 / 4638 training wells cached in 214 s\n"}
+,{"stream_name":"stdout","time":474.395949152,"data":"epoch-1 wells per batch: {'b01': 47, 'b02': 35, 'b03': 42, 'b04': 39, 'b05': 45, 'b06': 42, 'b07': 54, 'b08': 49, 'b09': 43, 'b10': 49, 'b11': 55}\n"}
+,{"stream_name":"stdout","time":919.87412419,"data":"32000 crops from 500 wells in 443 s | curve pixels: 0.015\n"}
+,{"stream_name":"stdout","time":930.582066694,"data":"[E1v2-speed] autocast dtype: torch.float16 | GPU compute capability: (7, 5)\n"}
+,{"stream_name":"stderr","time":931.436916459,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":931.436941411,"data":"\n"}
+,{"stream_name":"stderr","time":931.436946458,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":933.425144483,"data":"Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.\n"}
+,{"stream_name":"stderr","time":933.425182783,"data":"\n"}
+,{"stream_name":"stderr","time":933.425186556,"data":"Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.\n"}
+,{"stream_name":"stdout","time":933.754892321,"data":"[E4] encoder tu-tf_efficientnetv2_s, 22.1 M parameters\n"}
+,{"stream_name":"stdout","time":940.153479518,"data":"GPUs: [0, 1]\n"}
+,{"stream_name":"stdout","time":941.354012883,"data":"[E6-S5] thin-GT positive share 0.0155 (mask PNG ~0.039) -\u003e pos_weight 10.09\n"}
+,{"stream_name":"stdout","time":1393.484718364,"data":"epoch 1/26 loss~1.538  452 s\n"}
+,{"stream_name":"stdout","time":1393.488874693,"data":"  [E4] epoch 1 time 452 s | cgroup RAM 29.49 GB\n"}
+,{"stream_name":"stdout","time":1393.490194149,"data":"  [E6-S1] decoys applied 10684 of 14410 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":1393.664555549,"data":"  [E7-mem] epoch 1: cgroup 29.81 GB (anon 6.20, file 23.12, shmem 0.07) | main anon 1.97 GB | 4 workers anon 11.52 GB\n"}
+,{"stream_name":"stdout","time":1395.25237559,"data":"  [E1v2-mem] RAM used 8.1 GB, available 25.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":1504.298904373,"data":"  epoch 2: fresh crops from 500 wells (waited 109 s)\n"}
+,{"stream_name":"stdout","time":1963.230354146,"data":"epoch 2/26 loss~1.011  1022 s\n"}
+,{"stream_name":"stdout","time":1963.235693252,"data":"  [E4] epoch 2 time 568 s | cgroup RAM 29.84 GB\n"}
+,{"stream_name":"stdout","time":1963.573147226,"data":"  [E6-S1] decoys applied 16766 of 22604 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":1963.586181287,"data":"  [E7-mem] epoch 2: cgroup 30.46 GB (anon 5.36, file 24.64, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.69 GB\n"}
+,{"stream_name":"stdout","time":1965.137190875,"data":"  [E1v2-mem] RAM used 5.7 GB, available 27.4 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":2068.163971874,"data":"  epoch 3: fresh crops from 500 wells (waited 103 s)\n"}
+,{"stream_name":"stdout","time":2519.567296667,"data":"epoch 3/26 loss~0.880  1578 s\n"}
+,{"stream_name":"stdout","time":2519.568613935,"data":"  [E4] epoch 3 time 554 s | cgroup RAM 28.29 GB\n"}
+,{"stream_name":"stdout","time":2519.572845054,"data":"  [E6-S1] decoys applied 22741 of 30572 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":2519.732589039,"data":"  [E7-mem] epoch 3: cgroup 28.51 GB (anon 5.12, file 22.90, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.38 GB\n"}
+,{"stream_name":"stdout","time":2521.151100273,"data":"  [E1v2-mem] RAM used 7.0 GB, available 26.1 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":2624.194871099,"data":"  epoch 4: fresh crops from 500 wells (waited 103 s)\n"}
+,{"stream_name":"stdout","time":3079.158984397,"data":"epoch 4/26 loss~0.861  2138 s\n"}
+,{"stream_name":"stdout","time":3079.160410084,"data":"  [E4] epoch 4 time 558 s | cgroup RAM 27.99 GB\n"}
+,{"stream_name":"stdout","time":3079.368986217,"data":"  [E6-S1] decoys applied 29277 of 39316 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":3079.376480174,"data":"  [E7-mem] epoch 4: cgroup 28.42 GB (anon 5.18, file 22.75, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.44 GB\n"}
+,{"stream_name":"stdout","time":3080.730887595,"data":"  [E1v2-mem] RAM used 7.2 GB, available 25.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":3143.859506525,"data":"  epoch 5: fresh crops from 500 wells (waited 63 s)\n"}
+,{"stream_name":"stdout","time":3603.204561708,"data":"epoch 5/26 loss~0.890  2662 s\n"}
+,{"stream_name":"stdout","time":3603.209548654,"data":"  [E4] epoch 5 time 522 s | cgroup RAM 30.20 GB\n"}
+,{"stream_name":"stdout","time":3603.211199779,"data":"  [E6-S1] decoys applied 34973 of 47051 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":3603.497145347,"data":"  [E7-mem] epoch 5: cgroup 30.44 GB (anon 4.83, file 25.11, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.09 GB\n"}
+,{"stream_name":"stdout","time":3605.358313685,"data":"  [E1v2-mem] RAM used 7.4 GB, available 25.7 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":3701.486283098,"data":"  epoch 6: fresh crops from 500 wells (waited 96 s)\n"}
+,{"stream_name":"stdout","time":4154.0694293,"data":"epoch 6/26 loss~0.855  3213 s\n"}
+,{"stream_name":"stdout","time":4154.06998315,"data":"  [E4] epoch 6 time 549 s | cgroup RAM 31.41 GB\n"}
+,{"stream_name":"stdout","time":4154.205201393,"data":"  [E6-S1] decoys applied 40490 of 54579 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":4154.215433976,"data":"  [E7-mem] epoch 6: cgroup 31.44 GB (anon 7.46, file 23.48, shmem 0.07) | main anon 1.98 GB | 4 workers anon 12.72 GB\n"}
+,{"stream_name":"stdout","time":4156.037971999,"data":"  [E1v2-mem] RAM used 6.2 GB, available 26.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":4264.46040718,"data":"  epoch 7: fresh crops from 500 wells (waited 108 s)\n"}
+,{"stream_name":"stdout","time":4719.646226985,"data":"epoch 7/26 loss~0.825  3778 s\n"}
+,{"stream_name":"stdout","time":4719.651690753,"data":"  [E4] epoch 7 time 564 s | cgroup RAM 29.18 GB\n"}
+,{"stream_name":"stdout","time":4719.858517219,"data":"  [E6-S1] decoys applied 46548 of 62750 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":4719.869728549,"data":"  [E7-mem] epoch 7: cgroup 28.87 GB (anon 5.87, file 22.52, shmem 0.07) | main anon 1.98 GB | 4 workers anon 11.12 GB\n"}
+,{"stream_name":"stdout","time":4721.476204435,"data":"  [E1v2-mem] RAM used 6.9 GB, available 26.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":4812.188827996,"data":"  epoch 8: fresh crops from 500 wells (waited 91 s)\n"}
+,{"stream_name":"stdout","time":5265.947102239,"data":"epoch 8/26 loss~0.840  4325 s\n"}
+,{"stream_name":"stdout","time":5265.948724379,"data":"  [E4] epoch 8 time 544 s | cgroup RAM 30.86 GB\n"}
+,{"stream_name":"stdout","time":5266.123035535,"data":"  [E6-S1] decoys applied 52407 of 70632 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":5266.133240937,"data":"  [E7-mem] epoch 8: cgroup 31.17 GB (anon 6.66, file 24.01, shmem 0.07) | main anon 1.98 GB | 4 workers anon 11.92 GB\n"}
+,{"stream_name":"stdout","time":5267.619949702,"data":"  [E1v2-mem] RAM used 6.7 GB, available 26.4 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":5354.074844138,"data":"  epoch 9: fresh crops from 500 wells (waited 86 s)\n"}
+,{"stream_name":"stdout","time":5803.669643378,"data":"epoch 9/26 loss~0.833  4862 s\n"}
+,{"stream_name":"stdout","time":5803.671365662,"data":"  [E4] epoch 9 time 536 s | cgroup RAM 28.16 GB\n"}
+,{"stream_name":"stdout","time":5803.831852437,"data":"  [E6-S1] decoys applied 58039 of 78250 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":5803.839499004,"data":"  [E7-mem] epoch 9: cgroup 28.33 GB (anon 4.86, file 22.96, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.11 GB\n"}
+,{"stream_name":"stdout","time":5805.041756193,"data":"  [E1v2-mem] RAM used 6.2 GB, available 26.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":5916.255395114,"data":"  epoch 10: fresh crops from 500 wells (waited 111 s)\n"}
+,{"stream_name":"stdout","time":6367.144489165,"data":"epoch 10/26 loss~0.815  5426 s\n"}
+,{"stream_name":"stdout","time":6367.146797921,"data":"  [E4] epoch 10 time 562 s | cgroup RAM 27.53 GB\n"}
+,{"stream_name":"stdout","time":6367.310652387,"data":"  [E6-S1] decoys applied 64253 of 86718 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":6367.315485268,"data":"  [E7-mem] epoch 10: cgroup 27.49 GB (anon 4.13, file 22.83, shmem 0.07) | main anon 1.98 GB | 4 workers anon 9.38 GB\n"}
+,{"stream_name":"stdout","time":6368.705906938,"data":"  [E1v2-mem] RAM used 6.2 GB, available 26.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":6443.259871311,"data":"  epoch 11: fresh crops from 500 wells (waited 75 s)\n"}
+,{"stream_name":"stdout","time":6899.291865713,"data":"epoch 11/26 loss~0.816  5958 s\n"}
+,{"stream_name":"stdout","time":6899.293070122,"data":"  [E4] epoch 11 time 531 s | cgroup RAM 30.57 GB\n"}
+,{"stream_name":"stdout","time":6899.293988523,"data":"  [E6-S1] decoys applied 69949 of 94434 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":6899.499471311,"data":"  [E7-mem] epoch 11: cgroup 30.12 GB (anon 7.25, file 22.33, shmem 0.07) | main anon 1.98 GB | 4 workers anon 12.59 GB\n"}
+,{"stream_name":"stdout","time":6901.284957,"data":"  [E1v2-mem] RAM used 7.3 GB, available 25.8 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":7007.950893533,"data":"  epoch 12: fresh crops from 500 wells (waited 107 s)\n"}
+,{"stream_name":"stdout","time":7459.684335507,"data":"epoch 12/26 loss~0.883  6518 s\n"}
+,{"stream_name":"stdout","time":7459.685498891,"data":"  [E4] epoch 12 time 558 s | cgroup RAM 30.33 GB\n"}
+,{"stream_name":"stdout","time":7459.897319223,"data":"  [E6-S1] decoys applied 75572 of 102121 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":7459.901984713,"data":"  [E7-mem] epoch 12: cgroup 30.62 GB (anon 6.39, file 23.68, shmem 0.07) | main anon 1.98 GB | 4 workers anon 11.64 GB\n"}
+,{"stream_name":"stdout","time":7461.831640697,"data":"  [E1v2-mem] RAM used 8.0 GB, available 25.1 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":7583.79544958,"data":"  epoch 13: fresh crops from 500 wells (waited 122 s)\n"}
+,{"stream_name":"stdout","time":8038.986863825,"data":"epoch 13/26 loss~0.825  7098 s\n"}
+,{"stream_name":"stdout","time":8038.989246244,"data":"  [E4] epoch 13 time 577 s | cgroup RAM 28.19 GB\n"}
+,{"stream_name":"stdout","time":8038.992110158,"data":"  [E6-S1] decoys applied 81993 of 110739 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":8039.249920551,"data":"  [E7-mem] epoch 13: cgroup 28.70 GB (anon 7.26, file 20.88, shmem 0.07) | main anon 1.98 GB | 4 workers anon 12.59 GB\n"}
+,{"stream_name":"stdout","time":8041.019170017,"data":"  [E1v2-mem] RAM used 9.5 GB, available 23.6 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":8117.295778693,"data":"  epoch 14: fresh crops from 500 wells (waited 76 s)\n"}
+,{"stream_name":"stdout","time":8567.146134079,"data":"epoch 14/26 loss~0.832  7626 s\n"}
+,{"stream_name":"stdout","time":8567.147656691,"data":"  [E4] epoch 14 time 526 s | cgroup RAM 28.37 GB\n"}
+,{"stream_name":"stdout","time":8567.149758871,"data":"  [E6-S1] decoys applied 87646 of 118384 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":8567.320440356,"data":"  [E7-mem] epoch 14: cgroup 28.47 GB (anon 4.87, file 23.03, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.13 GB\n"}
+,{"stream_name":"stdout","time":8568.75729543,"data":"  [E1v2-mem] RAM used 7.4 GB, available 25.7 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":8678.103806297,"data":"  epoch 15: fresh crops from 500 wells (waited 109 s)\n"}
+,{"stream_name":"stdout","time":9123.793120263,"data":"epoch 15/26 loss~0.824  8182 s\n"}
+,{"stream_name":"stdout","time":9123.797858433,"data":"  [E4] epoch 15 time 555 s | cgroup RAM 30.06 GB\n"}
+,{"stream_name":"stdout","time":9123.959278607,"data":"  [E6-S1] decoys applied 93478 of 126286 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":9123.963842055,"data":"  [E7-mem] epoch 15: cgroup 30.29 GB (anon 6.44, file 23.25, shmem 0.07) | main anon 1.98 GB | 4 workers anon 11.69 GB\n"}
+,{"stream_name":"stdout","time":9125.559078535,"data":"  [E1v2-mem] RAM used 7.8 GB, available 25.3 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":9238.602713742,"data":"  epoch 16: fresh crops from 500 wells (waited 113 s)\n"}
+,{"stream_name":"stdout","time":9686.223948147,"data":"epoch 16/26 loss~0.867  8745 s\n"}
+,{"stream_name":"stdout","time":9686.228005435,"data":"  [E4] epoch 16 time 561 s | cgroup RAM 30.14 GB\n"}
+,{"stream_name":"stdout","time":9686.230485986,"data":"  [E6-S1] decoys applied 99284 of 134174 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":9686.39609597,"data":"  [E7-mem] epoch 16: cgroup 28.99 GB (anon 4.85, file 23.56, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.10 GB\n"}
+,{"stream_name":"stdout","time":9687.802909125,"data":"  [E1v2-mem] RAM used 6.3 GB, available 26.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":9799.867005764,"data":"  epoch 17: fresh crops from 500 wells (waited 112 s)\n"}
+,{"stream_name":"stdout","time":10243.914508338,"data":"epoch 17/26 loss~0.819  9303 s\n"}
+,{"stream_name":"stdout","time":10243.91496083,"data":"  [E4] epoch 17 time 556 s | cgroup RAM 28.99 GB\n"}
+,{"stream_name":"stdout","time":10244.162338094,"data":"  [E6-S1] decoys applied 105379 of 142380 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":10244.168576213,"data":"  [E7-mem] epoch 17: cgroup 29.06 GB (anon 3.46, file 25.00, shmem 0.07) | main anon 1.98 GB | 4 workers anon 8.73 GB\n"}
+,{"stream_name":"stdout","time":10245.511724989,"data":"  [E1v2-mem] RAM used 6.1 GB, available 27.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":10369.427963806,"data":"  epoch 18: fresh crops from 500 wells (waited 124 s)\n"}
+,{"stream_name":"stdout","time":10819.320231121,"data":"epoch 18/26 loss~0.769  9878 s\n"}
+,{"stream_name":"stdout","time":10819.325202117,"data":"  [E4] epoch 18 time 574 s | cgroup RAM 30.98 GB\n"}
+,{"stream_name":"stdout","time":10819.326642536,"data":"  [E6-S1] decoys applied 111220 of 150243 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":10819.537606304,"data":"  [E7-mem] epoch 18: cgroup 29.67 GB (anon 5.59, file 23.47, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.84 GB\n"}
+,{"stream_name":"stdout","time":10821.173683458,"data":"  [E1v2-mem] RAM used 7.4 GB, available 25.7 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":10928.763632004,"data":"  epoch 19: fresh crops from 500 wells (waited 108 s)\n"}
+,{"stream_name":"stdout","time":11373.764371362,"data":"epoch 19/26 loss~0.770  10432 s\n"}
+,{"stream_name":"stdout","time":11373.765937211,"data":"  [E4] epoch 19 time 553 s | cgroup RAM 28.28 GB\n"}
+,{"stream_name":"stdout","time":11373.771500177,"data":"  [E6-S1] decoys applied 117426 of 158661 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":11373.945647798,"data":"  [E7-mem] epoch 19: cgroup 28.53 GB (anon 5.24, file 22.68, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.50 GB\n"}
+,{"stream_name":"stdout","time":11375.35534476,"data":"  [E1v2-mem] RAM used 7.6 GB, available 25.5 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":11450.742183888,"data":"  epoch 20: fresh crops from 500 wells (waited 75 s)\n"}
+,{"stream_name":"stdout","time":11895.564231089,"data":"epoch 20/26 loss~0.821  10954 s\n"}
+,{"stream_name":"stdout","time":11895.565640322,"data":"  [E4] epoch 20 time 520 s | cgroup RAM 28.89 GB\n"}
+,{"stream_name":"stdout","time":11895.566827546,"data":"  [E6-S1] decoys applied 122829 of 166004 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":11895.74046196,"data":"  [E7-mem] epoch 20: cgroup 27.69 GB (anon 5.43, file 21.66, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.69 GB\n"}
+,{"stream_name":"stdout","time":11897.474196543,"data":"  [E1v2-mem] RAM used 7.9 GB, available 25.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":12026.143416116,"data":"  epoch 21: fresh crops from 500 wells (waited 129 s)\n"}
+,{"stream_name":"stdout","time":12475.994616939,"data":"epoch 21/26 loss~0.771  11535 s\n"}
+,{"stream_name":"stdout","time":12475.996528981,"data":"  [E4] epoch 21 time 578 s | cgroup RAM 30.20 GB\n"}
+,{"stream_name":"stdout","time":12476.299859024,"data":"  [E6-S1] decoys applied 129143 of 174626 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":12476.31504077,"data":"  [E7-mem] epoch 21: cgroup 30.91 GB (anon 7.19, file 23.10, shmem 0.07) | main anon 1.98 GB | 4 workers anon 12.46 GB\n"}
+,{"stream_name":"stdout","time":12477.815084832,"data":"  [E1v2-mem] RAM used 7.1 GB, available 26.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":12547.148253929,"data":"  epoch 22: fresh crops from 500 wells (waited 69 s)\n"}
+,{"stream_name":"stdout","time":12991.421298935,"data":"epoch 22/26 loss~0.755  12050 s\n"}
+,{"stream_name":"stdout","time":12991.423506626,"data":"  [E4] epoch 22 time 514 s | cgroup RAM 30.71 GB\n"}
+,{"stream_name":"stdout","time":12991.574138908,"data":"  [E6-S1] decoys applied 134920 of 182464 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":12991.582017833,"data":"  [E7-mem] epoch 22: cgroup 30.98 GB (anon 4.80, file 25.54, shmem 0.07) | main anon 1.98 GB | 4 workers anon 10.13 GB\n"}
+,{"stream_name":"stdout","time":12993.399027625,"data":"  [E1v2-mem] RAM used 7.5 GB, available 25.7 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":13077.057362096,"data":"  epoch 23: fresh crops from 500 wells (waited 84 s)\n"}
+,{"stream_name":"stdout","time":13523.33635462,"data":"epoch 23/26 loss~0.775  12582 s\n"}
+,{"stream_name":"stdout","time":13523.338565515,"data":"  [E4] epoch 23 time 530 s | cgroup RAM 30.25 GB\n"}
+,{"stream_name":"stdout","time":13523.484267406,"data":"  [E6-S1] decoys applied 140803 of 190325 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":13523.490265013,"data":"  [E7-mem] epoch 23: cgroup 30.12 GB (anon 4.12, file 25.33, shmem 0.07) | main anon 1.98 GB | 4 workers anon 9.44 GB\n"}
+,{"stream_name":"stdout","time":13524.805088413,"data":"  [E1v2-mem] RAM used 6.2 GB, available 26.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":13608.282147426,"data":"  epoch 24: fresh crops from 500 wells (waited 83 s)\n"}
+,{"stream_name":"stdout","time":14054.862078369,"data":"epoch 24/26 loss~0.799  13113 s\n"}
+,{"stream_name":"stdout","time":14054.866405864,"data":"  [E4] epoch 24 time 530 s | cgroup RAM 29.26 GB\n"}
+,{"stream_name":"stdout","time":14054.999649652,"data":"  [E6-S1] decoys applied 146641 of 198099 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":14055.006453269,"data":"  [E7-mem] epoch 24: cgroup 29.45 GB (anon 4.21, file 24.60, shmem 0.07) | main anon 1.98 GB | 4 workers anon 9.46 GB\n"}
+,{"stream_name":"stdout","time":14056.640476957,"data":"  [E1v2-mem] RAM used 5.8 GB, available 27.3 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":14164.381413909,"data":"  epoch 25: fresh crops from 500 wells (waited 108 s)\n"}
+,{"stream_name":"stdout","time":14622.630557177,"data":"epoch 25/26 loss~0.787  13681 s\n"}
+,{"stream_name":"stdout","time":14622.632754593,"data":"  [E4] epoch 25 time 566 s | cgroup RAM 29.96 GB\n"}
+,{"stream_name":"stdout","time":14622.635987396,"data":"  [E6-S1] decoys applied 152859 of 206547 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":14622.80218078,"data":"  [E7-mem] epoch 25: cgroup 30.32 GB (anon 5.97, file 23.72, shmem 0.07) | main anon 1.98 GB | 4 workers anon 11.23 GB\n"}
+,{"stream_name":"stdout","time":14624.421759607,"data":"  [E1v2-mem] RAM used 6.1 GB, available 27.1 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":14709.336576207,"data":"  epoch 26: fresh crops from 500 wells (waited 85 s)\n"}
+,{"stream_name":"stdout","time":14964.139258821,"data":"epoch 26/26 loss~0.789  14023 s\n"}
+,{"stream_name":"stdout","time":14964.140275675,"data":"  [E4] epoch 26 time 340 s | cgroup RAM 27.20 GB\n"}
+,{"stream_name":"stdout","time":14964.217851955,"data":"  [E6-S1] decoys applied 153887 of 207955 crops drawn for a decoy so far\n"}
+,{"stream_name":"stdout","time":14964.221590032,"data":"  [E7-mem] epoch 26: cgroup 27.20 GB (anon 2.57, file 24.04, shmem 0.07) | main anon 1.98 GB | 4 workers anon 7.92 GB\n"}
+,{"stream_name":"stdout","time":14964.994056611,"data":"  [E1v2-mem] RAM used 3.6 GB, available 29.5 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":14964.995191961,"data":"[E6] cgroup RAM per epoch (GB): [29.81, 30.47, 28.52, 28.42, 30.44, 31.44, 28.87, 31.17, 28.33, 27.49, 30.13, 30.62, 28.71, 28.48, 30.29, 28.99, 29.06, 29.67, 28.54, 27.71, 30.92, 30.99, 30.12, 29.45, 30.32, 27.2] | slope -0.015 GB/epoch\n"}
+,{"stream_name":"stdout","time":14964.997449953,"data":"[E7-mem] slopes GB/epoch (from epoch 2): cg -0.013, cg_anon -0.052, main_anon +0.000, workers_anon -0.051\n"}
+,{"stream_name":"stdout","time":14964.998433351,"data":"[E1v2-budget] training done at 4.15 h, 7.68 h left\n"}
+,{"stream_name":"stdout","time":15257.014192169,"data":"  16 / 90\n"}
+,{"stream_name":"stdout","time":15412.627769553,"data":"  32 / 90\n"}
+,{"stream_name":"stdout","time":15557.485002194,"data":"  48 / 90\n"}
+,{"stream_name":"stdout","time":15820.298997446,"data":"  64 / 90\n"}
+,{"stream_name":"stdout","time":16026.880028158,"data":"  80 / 90\n"}
+,{"stream_name":"stdout","time":16204.579540061,"data":"  90 / 90\n"}
+,{"stream_name":"stdout","time":16223.797139146,"data":"[E6] 90 validation wells traced in 1244 s (13.8 s/well)\n"}
+,{"stream_name":"stdout","time":16228.21326214,"data":"[E6] E7 e3   | all 0.5625 (n 90) | DEV 0.6241 (n 45) | CONFIRM 0.5009 (n 45) | b12 0.5561 (n 60) | b11 0.5753 (n 30) | median 0.5098 | pairs 2.66 missed 1.72 spurious 2.71\n"}
+,{"stream_name":"stdout","time":16232.817194731,"data":"[E6] E7 e3final | all 0.6464 (n 90) | DEV 0.7032 (n 45) | CONFIRM 0.5895 (n 45) | b12 0.6413 (n 60) | b11 0.6564 (n 30) | median 0.6349 | pairs 2.85 missed 1.54 spurious 1.77\n"}
+,{"stream_name":"stdout","time":16232.821197978,"data":"[E6] decode CPU s/well: E3 11.4, host 0.0 | failed wells 0 | val prob maps 522 MB in /kaggle/working/val_prob\n"}
+,{"stream_name":"stdout","time":16410.690402845,"data":"  16 / 1000\n"}
+,{"stream_name":"stdout","time":16716.126673805,"data":"  32 / 1000\n"}
+,{"stream_name":"stdout","time":16810.379898115,"data":"  48 / 1000\n"}
+,{"stream_name":"stdout","time":16994.344883839,"data":"  64 / 1000\n"}
+,{"stream_name":"stdout","time":17133.251240535,"data":"  80 / 1000\n"}
+,{"stream_name":"stdout","time":17338.96354906,"data":"  96 / 1000\n"}
+,{"stream_name":"stdout","time":17458.495597856,"data":"  112 / 1000\n"}
+,{"stream_name":"stdout","time":17590.037948085,"data":"  128 / 1000\n"}
+,{"stream_name":"stdout","time":17737.089515353,"data":"  144 / 1000\n"}
+,{"stream_name":"stdout","time":17909.638452706,"data":"  160 / 1000\n"}
+,{"stream_name":"stdout","time":18127.323423791,"data":"  176 / 1000\n"}
+,{"stream_name":"stdout","time":18279.835363171,"data":"  192 / 1000\n"}
+,{"stream_name":"stdout","time":18520.006008004,"data":"  208 / 1000\n"}
+,{"stream_name":"stdout","time":18725.657234704,"data":"  224 / 1000\n"}
+,{"stream_name":"stdout","time":18972.290601351,"data":"  240 / 1000\n"}
+,{"stream_name":"stdout","time":19210.383484202,"data":"  256 / 1000\n"}
+,{"stream_name":"stdout","time":19330.708978646,"data":"  272 / 1000\n"}
+,{"stream_name":"stdout","time":19478.142294132,"data":"  288 / 1000\n"}
+,{"stream_name":"stdout","time":19669.361377321,"data":"  304 / 1000\n"}
+,{"stream_name":"stdout","time":19811.503885067,"data":"  320 / 1000\n"}
+,{"stream_name":"stdout","time":19993.964328409,"data":"  336 / 1000\n"}
+,{"stream_name":"stdout","time":20180.466659928,"data":"  352 / 1000\n"}
+,{"stream_name":"stdout","time":20329.690533974,"data":"  368 / 1000\n"}
+,{"stream_name":"stdout","time":20502.62602864,"data":"  384 / 1000\n"}
+,{"stream_name":"stdout","time":20656.146513035,"data":"  400 / 1000\n"}
+,{"stream_name":"stdout","time":20778.059193456,"data":"  416 / 1000\n"}
+,{"stream_name":"stdout","time":20942.694977688,"data":"  432 / 1000\n"}
+,{"stream_name":"stdout","time":21136.002644338,"data":"  448 / 1000\n"}
+,{"stream_name":"stdout","time":21298.628489193,"data":"  464 / 1000\n"}
+,{"stream_name":"stdout","time":21491.187195972,"data":"  480 / 1000\n"}
+,{"stream_name":"stdout","time":21605.973823752,"data":"  496 / 1000\n"}
+,{"stream_name":"stdout","time":21753.576957082,"data":"  512 / 1000\n"}
+,{"stream_name":"stdout","time":21950.90786352,"data":"  528 / 1000\n"}
+,{"stream_name":"stdout","time":22079.583571663,"data":"  544 / 1000\n"}
+,{"stream_name":"stdout","time":22241.327788427,"data":"  560 / 1000\n"}
+,{"stream_name":"stdout","time":22465.657564584,"data":"  576 / 1000\n"}
+,{"stream_name":"stdout","time":22676.170276107,"data":"  592 / 1000\n"}
+,{"stream_name":"stdout","time":22852.855749164,"data":"  608 / 1000\n"}
+,{"stream_name":"stdout","time":23108.690836513,"data":"  624 / 1000\n"}
+,{"stream_name":"stdout","time":23326.348928812,"data":"  640 / 1000\n"}
+,{"stream_name":"stdout","time":23470.831567512,"data":"  656 / 1000\n"}
+,{"stream_name":"stdout","time":23693.56649096,"data":"  672 / 1000\n"}
+,{"stream_name":"stdout","time":23873.942770564,"data":"  688 / 1000\n"}
+,{"stream_name":"stdout","time":24050.692021477,"data":"  704 / 1000\n"}
+,{"stream_name":"stdout","time":24201.073579244,"data":"  720 / 1000\n"}
+,{"stream_name":"stdout","time":24327.247277096,"data":"  736 / 1000\n"}
+,{"stream_name":"stdout","time":24542.760133535,"data":"  752 / 1000\n"}
+,{"stream_name":"stdout","time":24647.939452405,"data":"  768 / 1000\n"}
+,{"stream_name":"stdout","time":24875.986434097,"data":"  784 / 1000\n"}
+,{"stream_name":"stdout","time":25043.152131409,"data":"  800 / 1000\n"}
+,{"stream_name":"stdout","time":25253.050576171,"data":"  816 / 1000\n"}
+,{"stream_name":"stdout","time":25374.324165355,"data":"  832 / 1000\n"}
+,{"stream_name":"stdout","time":25595.122149149,"data":"  848 / 1000\n"}
+,{"stream_name":"stdout","time":25832.000183365,"data":"  864 / 1000\n"}
+,{"stream_name":"stdout","time":26064.347456256,"data":"  880 / 1000\n"}
+,{"stream_name":"stdout","time":26245.122379883,"data":"  896 / 1000\n"}
+,{"stream_name":"stdout","time":26386.984769906,"data":"  912 / 1000\n"}
+,{"stream_name":"stdout","time":26538.396129636,"data":"  928 / 1000\n"}
+,{"stream_name":"stdout","time":26656.904719729,"data":"  944 / 1000\n"}
+,{"stream_name":"stdout","time":26816.64760541,"data":"  960 / 1000\n"}
+,{"stream_name":"stdout","time":26916.763271582,"data":"  976 / 1000\n"}
+,{"stream_name":"stdout","time":27048.485121889,"data":"  992 / 1000\n"}
+,{"stream_name":"stdout","time":27138.658791094,"data":"  1000 / 1000\n"}
+,{"stream_name":"stdout","time":27150.80222749,"data":"1000 test wells traced in 10918 s ([E4] 10.9 s/well with flip TTA, [E4b] E3 decoder)\n"}
+,{"stream_name":"stdout","time":27150.802265166,"data":"[E4] cgroup RAM 25.06 GB\n"}
+,{"stream_name":"stdout","time":27187.318372221,"data":"submission.csv.zip: 116 MB, 1000 wells\n"}
+,{"stream_name":"stdout","time":27187.318409371,"data":"[E1v2-budget] total 7.55 h, 257 min of the 11 h 50 min budget left\n"}
+,{"stream_name":"stdout","time":27187.319289729,"data":"[E7] done: train 4.15 h, validation 0.35 h, test 3.04 h, total 7.55 h | end memory {'cg': 23.261536256, 'cg_anon': 11.317280768, 'cg_file': 11.515609088, 'cg_shmem': 0.068026368, 'main_anon': 4.661817344, 'workers_anon': 21.380923392, 'n_workers': 4}\n"}
+,{"stream_name":"stderr","time":27193.591268712,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27193.591298805,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27193.888590734,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27193.888620898,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27195.679748429,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27195.793128644,"data":"[NbConvertApp] Writing 138771 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":27198.276674262,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27199.41508638,"data":"[NbConvertApp] Writing 721570 bytes to __results__.html\n"}
+]

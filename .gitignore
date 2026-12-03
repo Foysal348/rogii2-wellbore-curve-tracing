@@ -8,3 +8,23 @@ kaggle.json
 .kaggle/
 __pycache__/
 *.pyc
+# heavy run artifacts (kept on Kaggle / datasets): weights, prob maps, submissions, shards
+*.pt
+*.npz
+*.csv.zip
+**/shard_*.csv
+**/val_prob/
+**/test_prob/
+**/val_views/
+# teammate repo (separate private GitHub repo, re-clone)
+Resources/teammate_repo/
+# local Claude settings
+.claude/settings.local.json
+# third-party ECG clones (nested .git): re-clone
+Resources/ECG_digitization_code/Kaggle-2025-PhysioNet/
+Resources/ECG_digitization_code/PhysioNet-Competition/
+Resources/ECG_digitization_code/PhysioNet_Digitization_of_ECG_Images/
+Resources/ECG_digitization_code/kaggle_ecg_digitization/
+Resources/ECG_digitization_code/physionet-ecg-image-digitization-3rd-place/
+Resources/ECG_digitization_code/physionet-image-digitization/
+Resources/ECG_digitization_code/physionet_4th_place/

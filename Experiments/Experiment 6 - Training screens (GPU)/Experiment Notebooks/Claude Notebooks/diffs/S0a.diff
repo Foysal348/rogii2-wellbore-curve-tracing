@@ -1,0 +1,68 @@
+--- S0a
++++ S0a
+@@ -529,2 +529,65 @@
+       f"val prob maps {SUMMARY['val_prob_mb']:.0f} MB in {VAL_PROB_DIR}", flush=True)
++# [E6-E5maps] begin
++# Experiment 5 uses these maps instead of its own CPU maps. 30 wells = E5's 'all views' set (20 DEV + 10 CONFIRM):
++# b12 ranks 0-14 and 30-34, b11 ranks 0-4 and 15-19. Saved to /kaggle/working/val_views/<id>_v<k>.npz (key "p", uint8 full map), manifest.csv/json.
++# All single passes (no flip averaging): v0 original | v1 h-flip, flipped back | v2 binary input (gray, Otsu, black on white) |
++# v3..v6 mask views: 2 horizontal bands of height U[8,32] rows blanked ONCE per image to the image median,
++# seed = int(id, 16) ^ (0x9E3779B9 * (v + 1)) & 0xFFFFFFFF (Python precedence: & before ^), v = view number.
++# val_prob/<id>.npz (flip average, all 90 wells) is kept unchanged.
++def _otsu(gray):
++    h = np.bincount(gray.ravel(), minlength=256).astype(np.float64); p = h / h.sum(); w = np.cumsum(p); mu = np.cumsum(p * np.arange(256))
++    with np.errstate(divide="ignore", invalid="ignore"): s_ = (mu[-1] * w - mu) ** 2 / (w * (1 - w))
++    return int(np.nanargmax(s_))
++def _id_hash(wid):
++    try: return int(wid, 16)
++    except ValueError: return zlib.crc32(wid.encode())
++def _view_image(img, wid, v):
++    if v == 2:
++        g = (0.299 * img[..., 0] + 0.587 * img[..., 1] + 0.114 * img[..., 2]).astype(np.uint8); t = _otsu(g)
++        return np.repeat(np.where(g <= t, 0, 255).astype(np.uint8)[..., None], 3, 2)
++    r_ = np.random.default_rng(_id_hash(wid) ^ (0x9E3779B9 * (v + 1)) & 0xFFFFFFFF)
++    med = np.median(img[::7, ::7].reshape(-1, 3), 0).astype(np.uint8); out = img.copy(); H = img.shape[0]
++    for _ in range(2):
++        h = int(r_.integers(8, 33)); a = int(r_.integers(0, H)); out[a:min(H, a + h)] = med
++    return out
++@torch.no_grad()
++def _predict1(image, k):
++    # single pass (no flip TTA), same tiling as predict()
++    d, m = devices[k], nets[k]; H, W, _ = image.shape; out = np.zeros((H, W), np.uint8); side = TILE + 2 * OVERLAP
++    tiles = [(y, x) for y in range(0, H, TILE) for x in range(0, W, TILE)]
++    for b in range(0, len(tiles), 4):
++        sel = tiles[b:b + 4]; batch = np.full((len(sel), side, side, 3), 255, np.uint8); origin = []
++        for j, (y, x) in enumerate(sel):
++            y0, x0 = max(0, y - OVERLAP), max(0, x - OVERLAP); crop = image[y0:min(H, y + TILE + OVERLAP), x0:min(W, x + TILE + OVERLAP)]
++            batch[j, :crop.shape[0], :crop.shape[1]] = crop; origin.append((y - y0, x - x0))
++        t = torch.from_numpy(batch).to(d).permute(0, 3, 1, 2).float().contiguous() / 255
++        with torch.autocast("cuda", dtype=amp, enabled=(d != "cpu")):
++            p = (torch.sigmoid(m(t).float()) * 255).round().byte().cpu().numpy()[:, 0]
++        for j, (y, x) in enumerate(sel):
++            hh, ww = min(TILE, H - y), min(TILE, W - x); oy, ox = origin[j]; out[y:y + hh, x:x + ww] = p[j, oy:oy + hh, ox:ox + ww]
++    return out
++def _e5_well(args):
++    k, wid, part, split, rank = args; t = time.time()
++    img = np.asarray(Image.open(f"{find('train_images_' + part)}/{wid}.tif").convert("RGB")); rows = []
++    for v in range(7):
++        if v == 0: p = _predict1(img, k)
++        elif v == 1: p = np.ascontiguousarray(_predict1(np.ascontiguousarray(img[:, ::-1]), k)[:, ::-1])
++        else: p = _predict1(_view_image(img, wid, v), k)
++        np.savez_compressed(f"{E5_MAPS}/{wid}_v{v}.npz", p=p)
++        rows.append(dict(id=wid, part=part, split=split, rank=rank, view=v, H=p.shape[0], W=p.shape[1], mean=float(p.mean())))
++    return rows, time.time() - t
++E5_MAPS = "/kaggle/working/val_views"; os.makedirs(E5_MAPS, exist_ok=True); _t = time.time()
++_rk = np.arange(len(val)) - np.where(val["part"] == "b12", 0, 60)
++_sel = val[((val["part"] == "b12") & ((_rk < 15) | ((_rk >= 30) & (_rk < 35)))) | ((val["part"] == "b11") & ((_rk < 5) | ((_rk >= 15) & (_rk < 20))))]
++assert len(_sel) == 30 and (_sel["split"] == "DEV").sum() == 20
++_man = []
++_futs = [GPU_THREADS[n % len(devices)].submit(_e5_well, (n % len(devices), r_["id"], r_["part"], r_["split"], int(_rk[i]))) for n, (i, r_) in enumerate(_sel.iterrows())]
++for f in _futs:
++    try: rows_, sec = f.result(); _man += rows_
++    except Exception as e: print("[E6-E5maps] well failed:", repr(e)[:200], flush=True)
++pd.DataFrame(_man).to_csv("manifest.csv", index=False)
++json.dump(dict(source="rogii2-e6-s0a final epoch", v0="single pass original (no flip averaging)", val_prob="flip-TTA mean, all 90 wells",
++               views_wells=list(_sel["id"]), hours=(time.time() - _t) / 3600), open("manifest.json", "w"), indent=1)
++print(f"[E6-E5maps] {len(_man)} maps in {E5_MAPS}, {(time.time() - _t) / 60:.1f} min", flush=True)
++# [E6-E5maps] end
+ 

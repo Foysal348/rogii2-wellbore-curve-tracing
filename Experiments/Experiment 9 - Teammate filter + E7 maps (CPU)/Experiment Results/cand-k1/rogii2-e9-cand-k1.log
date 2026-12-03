@@ -1,0 +1,54 @@
+[{"stream_name":"stderr","time":8.97763815,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.977709965,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.977717462,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.977722737,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.766936876,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.766976936,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.766982862999999,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.766987789,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.117863679,"data":"Writing e5_decoder.py\n"}
+,{"stream_name":"stdout","time":11.147814086,"data":"Writing colour_rows.py\n"}
+,{"stream_name":"stdout","time":11.172955814,"data":"Writing curve_feats.py\n"}
+,{"stream_name":"stdout","time":11.442022495,"data":"Writing filter_c5.txt\n"}
+,{"stream_name":"stdout","time":22.675664679,"data":"shard 0 of 3 | E7 maps: 90 | cpu 4\n"}
+,{"stream_name":"stdout","time":35.838388073,"data":"{('b11', 'CONFIRM'): 5, ('b11', 'DEV'): 5, ('b12', 'CONFIRM'): 10, ('b12', 'DEV'): 10} | with map: 30\n"}
+,{"stream_name":"stdout","time":151.89404578,"data":"  1/30 faa07c27 b12 DEV {'CR': (117, 53), 'FIN': (24, 13), 'LOOSE': (29, 15), 'UNI': (141, 33)} 113s  | 2 min\n"}
+,{"stream_name":"stdout","time":212.033375622,"data":"  2/30 e8981ddb b11 CONFIRM {'CR': (163, 62), 'FIN': (44, 21), 'LOOSE': (59, 23), 'UNI': (207, 51)} 173s  | 3 min\n"}
+,{"stream_name":"stdout","time":323.666118641,"data":"  3/30 f9ef7e29 b12 CONFIRM {'CR': (98, 30), 'FIN': (45, 25), 'LOOSE': (57, 29), 'UNI': (143, 36)} 285s  | 5 min\n"}
+,{"stream_name":"stdout","time":332.411113928,"data":"  4/30 fbb70b9d b12 CONFIRM {'CR': (88, 8), 'FIN': (31, 6), 'LOOSE': (35, 6), 'UNI': (119, 9)} 120s  | 5 min\n"}
+,{"stream_name":"stdout","time":366.805083365,"data":"  5/30 dd6cd18c b11 CONFIRM {'CR': (125, 43), 'FIN': (60, 33), 'LOOSE': (75, 36), 'UNI': (185, 35)} 215s  | 5 min\n"}
+,{"stream_name":"stdout","time":417.603665615,"data":"  6/30 e1579cdf b11 CONFIRM {'CR': (95, 39), 'FIN': (34, 17), 'LOOSE': (46, 18), 'UNI': (129, 27)} 85s  | 6 min\n"}
+,{"stream_name":"stdout","time":467.425739428,"data":"  7/30 f602e615 b12 CONFIRM {'CR': (163, 52), 'FIN': (41, 20), 'LOOSE': (48, 23), 'UNI': (204, 54)} 144s  | 7 min\n"}
+,{"stream_name":"stdout","time":484.143973662,"data":"  8/30 e81b71dc b11 DEV {'CR': (36, 12), 'FIN': (15, 15), 'LOOSE': (28, 17), 'UNI': (51, 12)} 66s  | 7 min\n"}
+,{"stream_name":"stdout","time":508.171856884,"data":"  9/30 f33e487b b12 DEV {'CR': (30, 5), 'FIN': (20, 12), 'LOOSE': (24, 12), 'UNI': (50, 7)} 41s  | 8 min\n"}
+,{"stream_name":"stdout","time":531.10473649,"data":"  10/30 f505f7ee b12 CONFIRM {'CR': (140, 50), 'FIN': (49, 24), 'LOOSE': (58, 26), 'UNI': (189, 42)} 164s  | 8 min\n"}
+,{"stream_name":"stdout","time":538.671520012,"data":"  11/30 ea04597b b11 CONFIRM {'CR': (115, 87), 'FIN': (42, 32), 'LOOSE': (58, 42), 'UNI': (157, 61)} 54s  | 8 min\n"}
+,{"stream_name":"stdout","time":555.394541724,"data":"  12/30 f5f09b2c b12 DEV {'CR': (28, 2), 'FIN': (5, 3), 'LOOSE': (5, 3), 'UNI': (33, 2)} 24s  | 9 min\n"}
+,{"stream_name":"stdout","time":573.177087981,"data":"  13/30 fce59a97 b12 DEV {'CR': (116, 19), 'FIN': (65, 15), 'LOOSE': (85, 15), 'UNI': (181, 15)} 65s  | 9 min\n"}
+,{"stream_name":"stdout","time":598.92001537,"data":"  14/30 fb286385 b12 CONFIRM {'CR': (77, 32), 'FIN': (33, 15), 'LOOSE': (60, 18), 'UNI': (110, 20)} 60s  | 9 min\n"}
+,{"stream_name":"stdout","time":608.390733675,"data":"  15/30 f0c0bbef b12 DEV {'CR': (63, 18), 'FIN': (26, 14), 'LOOSE': (34, 14), 'UNI': (89, 10)} 53s  | 9 min\n"}
+,{"stream_name":"stdout","time":615.107669651,"data":"  16/30 f58bfa9d b12 DEV {'CR': (32, 1), 'FIN': (9, 1), 'LOOSE': (19, 1), 'UNI': (41, 1)} 42s  | 10 min\n"}
+,{"stream_name":"stdout","time":636.812480423,"data":"  17/30 ea00d42c b11 CONFIRM {'CR': (35, 1), 'FIN': (20, 2), 'LOOSE': (52, 2), 'UNI': (55, 2)} 38s  | 10 min\n"}
+,{"stream_name":"stdout","time":638.959736136,"data":"  18/30 f0dcd3eb b12 CONFIRM {'CR': (32, 18), 'FIN': (12, 10), 'LOOSE': (13, 11), 'UNI': (44, 11)} 24s  | 10 min\n"}
+,{"stream_name":"stdout","time":655.082038003,"data":"  19/30 f573ee9e b12 CONFIRM {'CR': (14, 1), 'FIN': (5, 1), 'LOOSE': (9, 1), 'UNI': (19, 1)} 16s  | 10 min\n"}
+,{"stream_name":"stdout","time":688.941824935,"data":"  20/30 df26f6f8 b11 DEV {'CR': (27, 2), 'FIN': (8, 4), 'LOOSE': (27, 7), 'UNI': (35, 2)} 34s  | 11 min\n"}
+,{"stream_name":"stdout","time":689.062574022,"data":"  21/30 ff949511 b12 DEV {'CR': (36, 9), 'FIN': (31, 25), 'LOOSE': (45, 31), 'UNI': (67, 9)} 81s  | 11 min\n"}
+,{"stream_name":"stdout","time":695.730451109,"data":"  22/30 f2c15f2a b12 CONFIRM {'CR': (63, 4), 'FIN': (31, 6), 'LOOSE': (43, 6), 'UNI': (94, 4)} 59s  | 11 min\n"}
+,{"stream_name":"stdout","time":700.701653513,"data":"  23/30 f06260f9 b12 CONFIRM {'CR': (300, 97), 'FIN': (126, 38), 'LOOSE': (166, 40), 'UNI': (426, 75)} 662s  | 11 min\n"}
+,{"stream_name":"stdout","time":709.512451511,"data":"  24/30 eb260add b11 DEV {'CR': (12, 2), 'FIN': (4, 3), 'LOOSE': (6, 4), 'UNI': (16, 2)} 9s  | 11 min\n"}
+,{"stream_name":"stdout","time":716.001303787,"data":"  25/30 e14827d9 b11 DEV {'CR': (3, 2), 'FIN': (3, 2), 'LOOSE': (4, 2), 'UNI': (6, 2)} 6s  | 11 min\n"}
+,{"stream_name":"stdout","time":719.583456526,"data":"  26/30 f1bc2c1e b12 DEV {'CR': (20, 4), 'FIN': (22, 12), 'LOOSE': (31, 15), 'UNI': (42, 6)} 30s  | 11 min\n"}
+,{"stream_name":"stdout","time":722.911750555,"data":"  27/30 feb023d6 b12 CONFIRM {'CR': (6, 5), 'FIN': (3, 3), 'LOOSE': (4, 3), 'UNI': (9, 6)} 3s  | 11 min\n"}
+,{"stream_name":"stdout","time":727.378594235,"data":"  28/30 fde67e61 b12 DEV {'CR': (21, 6), 'FIN': (11, 5), 'LOOSE': (18, 8), 'UNI': (32, 10)} 11s  | 11 min\n"}
+,{"stream_name":"stdout","time":741.369916963,"data":"  29/30 edef9196 b11 DEV {'CR': (80, 9), 'FIN': (43, 25), 'LOOSE': (65, 28), 'UNI': (123, 13)} 52s  | 12 min\n"}
+,{"stream_name":"stdout","time":753.572845304,"data":"  30/30 fa702ab9 b12 DEV {'CR': (92, 5), 'FIN': (35, 6), 'LOOSE': (86, 6), 'UNI': (127, 10)} 58s  | 12 min\n"}
+,{"stream_name":"stdout","time":753.651907818,"data":"failed: 0 | total 0.21 h\n"}
+,{"stream_name":"stderr","time":758.030390621,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":758.030435751,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":758.2196348,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":758.219665653,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":759.142399609,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":759.259589031,"data":"[NbConvertApp] Writing 634620 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":762.755558252,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":765.232866993,"data":"[NbConvertApp] Writing 2807946 bytes to __results__.html\n"}
+]

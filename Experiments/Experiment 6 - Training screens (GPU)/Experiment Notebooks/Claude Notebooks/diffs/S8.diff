@@ -1,0 +1,21 @@
+--- S0a
++++ S8
+@@ -2,3 +2,3 @@
+ # [E6] Experiment 6 training screen: run tag and seed (the only line that differs between S0a and S0b)
+-E6_RUN, E6_SEED = "S0a", 0
++E6_RUN, E6_SEED = "S8", 0
+ import json, os, sys, time, zipfile, zlib, subprocess
+@@ -343,2 +343,8 @@
+ net = SegNet().to(dev)   # [E4]
++# [E6-S8] begin
++# zero-init segmentation head: weight 0, bias = logit of the foreground prior (share of label pixels in the epoch-1 crops)
++_prior = float(np.clip(np.mean(Ytr), 1e-3, 0.5)); _head = net.m.segmentation_head[0]
++with torch.no_grad(): _head.weight.zero_(); _head.bias.fill_(float(np.log(_prior / (1 - _prior))))
++print(f"[E6-S8] head {tuple(_head.weight.shape)} zero-initialised, bias {float(_head.bias[0]):.3f} (prior {_prior:.4f}); grad clip 5", flush=True)
++# [E6-S8] end
+ print(f"[E4] encoder {net.encoder}, {sum(p.numel() for p in net.parameters()) / 1e6:.1f} M parameters", flush=True)
+@@ -402,3 +408,3 @@
+         loss = loss_fn(logits, y)
+-        opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()
++        opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(net.parameters(), 5.0); scaler.step(opt); scaler.update(); sched.step()   # [E6-S8] clip 5 (unscaled)
+         total += loss.item() if b % 50 == 0 else 0

@@ -1,0 +1,117 @@
+[
+ [
+  "MIN_TRACK=800,ACCEPT=12.0,DX_BASE=40.0",
+  {
+   "MIN_TRACK": 800,
+   "ACCEPT": 12.0,
+   "DX_BASE": 40.0
+  },
+  {}
+ ],
+ [
+  "MIN_TRACK=800,ACCEPT=12.0,DX_BASE=60.0",
+  {
+   "MIN_TRACK": 800,
+   "ACCEPT": 12.0,
+   "DX_BASE": 60.0
+  },
+  {}
+ ],
+ [
+  "MIN_TRACK=800,ACCEPT=12.0,DX_BASE=90.0",
+  {
+   "MIN_TRACK": 800,
+   "ACCEPT": 12.0,
+   "DX_BASE": 90.0
+  },
+  {}
+ ],
+ [
+  "MIN_TRACK=1200,ACCEPT=12.0,DX_BASE=40.0",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 40.0
+  },
+  {}
+ ],
+ [
+  "MIN_TRACK=1200,ACCEPT=12.0,DX_BASE=60.0",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 60.0
+  },
+  {}
+ ],
+ [
+  "MIN_TRACK=1200,ACCEPT=12.0,DX_BASE=90.0",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 90.0
+  },
+  {}
+ ],
+ [
+  "MIN_TRACK=800,ACCEPT=8.0,DX_BASE=60.0",
+  {
+   "MIN_TRACK": 800,
+   "ACCEPT": 8.0,
+   "DX_BASE": 60.0
+  },
+  {}
+ ],
+ [
+  "combo MT800 DX40.0 +EMIT5.6+WIDTHgray2+INKE1",
+  {
+   "MIN_TRACK": 800,
+   "ACCEPT": 12.0,
+   "DX_BASE": 40.0,
+   "EMIT_CAP": 5.6,
+   "W_WIDTH": 2.0,
+   "WIDTH_GRAY_ONLY": true,
+   "W_INKE": 1.0
+  },
+  {}
+ ],
+ [
+  "combo MT800 DX60.0 +EMIT5.6+WIDTHgray2+INKE1",
+  {
+   "MIN_TRACK": 800,
+   "ACCEPT": 12.0,
+   "DX_BASE": 60.0,
+   "EMIT_CAP": 5.6,
+   "W_WIDTH": 2.0,
+   "WIDTH_GRAY_ONLY": true,
+   "W_INKE": 1.0
+  },
+  {}
+ ],
+ [
+  "combo MT1200 DX40.0 +EMIT5.6+WIDTHgray2+INKE1",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 40.0,
+   "EMIT_CAP": 5.6,
+   "W_WIDTH": 2.0,
+   "WIDTH_GRAY_ONLY": true,
+   "W_INKE": 1.0
+  },
+  {}
+ ],
+ [
+  "combo MT1200 DX60.0 +EMIT5.6+WIDTHgray2+INKE1",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 60.0,
+   "EMIT_CAP": 5.6,
+   "W_WIDTH": 2.0,
+   "WIDTH_GRAY_ONLY": true,
+   "W_INKE": 1.0
+  },
+  {}
+ ]
+]

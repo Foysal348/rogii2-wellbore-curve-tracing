@@ -9,7 +9,8 @@
  "enable_internet": false,
  "dataset_sources": [
   "asimandia/rogii-wellbore-train",
-  "asimandia/rogii-wellbore-test"
+  "asimandia/rogii-wellbore-test",
+  "foysalemonshanto/rogii2-e1-checkpoints"
  ],
  "competition_sources": [],
  "kernel_sources": [

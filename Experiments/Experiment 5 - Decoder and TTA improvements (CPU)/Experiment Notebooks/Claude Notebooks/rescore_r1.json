@@ -1,0 +1,57 @@
+[
+ [
+  "s0a final",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 90.0
+  },
+  {
+   "run": "s0a"
+  }
+ ],
+ [
+  "s0b final",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 90.0
+  },
+  {
+   "run": "s0b"
+  }
+ ],
+ [
+  "s1 final",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 90.0
+  },
+  {
+   "run": "s1"
+  }
+ ],
+ [
+  "s2 final",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 90.0
+  },
+  {
+   "run": "s2"
+  }
+ ],
+ [
+  "s3 final",
+  {
+   "MIN_TRACK": 1200,
+   "ACCEPT": 12.0,
+   "DX_BASE": 90.0
+  },
+  {
+   "run": "s3"
+  }
+ ]
+]

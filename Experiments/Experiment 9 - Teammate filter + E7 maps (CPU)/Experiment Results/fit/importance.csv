@@ -1,0 +1,9 @@
+cfg,train,n,pos,top
+B_CR,DEV,3130,0.24121405750798722,"p_mean, jag, npts, rows, H, row_cover, p50, a"
+B_CR,CONFIRM,4236,0.2504721435316336,"npts, x_rel, H, dup5, x_min, row_cover, x_max, rank_len"
+C1_FIN,DEV,1013,0.46791707798617965,"npts, row_cover, H, p_mean, x_min, x_rel, frac_rows_well, rows"
+C1_FIN,CONFIRM,1497,0.4228456913827655,"row_cover, x_rel, npts, rows, n_curves, x_max, dup5, p_mean"
+C2_LOOSE,DEV,1550,0.3496774193548387,"npts, frac_rows_well, n_curves, row_cover, rows, x_min, p_mean, H"
+C2_LOOSE,CONFIRM,2134,0.34208059981255856,"npts, x_rel, row_cover, rows, n_curves, dup5, x_min, p_mean"
+D_UNI,DEV,4143,0.1428916244267439,"rows, dup10, x_rel, jag, dup_de, npts, frac_rows_well, row_cover"
+D_UNI,CONFIRM,5733,0.15855572998430142,"npts, dup5, x_rel, rows, row_cover, jag, dup10, x_max"

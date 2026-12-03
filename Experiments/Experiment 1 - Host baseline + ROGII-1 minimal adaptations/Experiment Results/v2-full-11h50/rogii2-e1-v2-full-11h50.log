@@ -1,0 +1,212 @@
+[{"stream_name":"stderr","time":7.190472444,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.190528382,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.190534615,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.190538816,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.738984276,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.739009726,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.73901441,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.739018122,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.969865482,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":15.248566426,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":15.248594721,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":258.497246699,"data":"[E1v3] zones of 5498 wells and modes of 5498 train + 1000 test images in 241 s\n"}
+,{"stream_name":"stdout","time":258.498450063,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":258.689453246,"data":"[E1v3-mode] train mix: {'colour': 0.904, '1': 0.052, 'P': 0.044} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}\n"}
+,{"stream_name":"stdout","time":258.761117731,"data":"[E1v3-mode] epoch-1 mix: {'colour': 0.682, '1': 0.174, 'P': 0.144}\n"}
+,{"stream_name":"stdout","time":258.891084418,"data":"distinct wells seen over all epochs: 5303 of 5498\n"}
+,{"stream_name":"stdout","time":258.891143953,"data":"epoch-1 wells per batch: {'b01': 45, 'b02': 37, 'b03': 41, 'b04': 37, 'b05': 43, 'b06': 44, 'b07': 55, 'b08': 48, 'b09': 41, 'b10': 54, 'b11': 55}\n"}
+,{"stream_name":"stdout","time":656.642914237,"data":"32000 crops from 500 wells in 396 s | curve pixels: 0.038\n"}
+,{"stream_name":"stdout","time":656.973321368,"data":"[E1v2-speed] autocast dtype: torch.float16 | GPU compute capability: (7, 5)\n"}
+,{"stream_name":"stdout","time":661.96436106,"data":"GPUs: [0, 1]\n"}
+,{"stream_name":"stdout","time":1185.90059707,"data":"epoch 1/47 loss~1.556  519 s\n"}
+,{"stream_name":"stdout","time":1185.943559681,"data":"  [E1v2-mem] RAM used 4.3 GB, available 28.8 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":1186.615792597,"data":"  epoch 2: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":1721.277425152,"data":"epoch 2/47 loss~1.331  1055 s\n"}
+,{"stream_name":"stdout","time":1721.30912066,"data":"  [E1v2-mem] RAM used 4.9 GB, available 28.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":1722.073518268,"data":"  epoch 3: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":2264.626340592,"data":"epoch 3/47 loss~0.954  1598 s\n"}
+,{"stream_name":"stdout","time":2264.654719217,"data":"  [E1v2-mem] RAM used 5.3 GB, available 27.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":2265.460736567,"data":"  epoch 4: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":2800.94688376,"data":"epoch 4/47 loss~0.587  2134 s\n"}
+,{"stream_name":"stdout","time":2800.974957173,"data":"  [E1v2-mem] RAM used 6.2 GB, available 27.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":2801.808949075,"data":"  epoch 5: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":3350.223485213,"data":"epoch 5/47 loss~0.495  2684 s\n"}
+,{"stream_name":"stdout","time":3350.251709106,"data":"  [E1v2-mem] RAM used 7.1 GB, available 26.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":3351.036342335,"data":"  epoch 6: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":3892.166717782,"data":"epoch 6/47 loss~0.526  3226 s\n"}
+,{"stream_name":"stdout","time":3892.197044014,"data":"  [E1v2-mem] RAM used 6.9 GB, available 26.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":3893.003531115,"data":"  epoch 7: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":4428.115087334,"data":"epoch 7/47 loss~0.511  3762 s\n"}
+,{"stream_name":"stdout","time":4428.144472793,"data":"  [E1v2-mem] RAM used 6.9 GB, available 26.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":4429.005857434,"data":"  epoch 8: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":4967.461737533,"data":"epoch 8/47 loss~0.486  4301 s\n"}
+,{"stream_name":"stdout","time":4967.490166245,"data":"  [E1v2-mem] RAM used 7.3 GB, available 25.8 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":4968.333848668,"data":"  epoch 9: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":5515.529590412,"data":"epoch 9/47 loss~0.497  4849 s\n"}
+,{"stream_name":"stdout","time":5515.559257139,"data":"  [E1v2-mem] RAM used 8.5 GB, available 24.6 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":5516.365366944,"data":"  epoch 10: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":6061.112571294,"data":"epoch 10/47 loss~0.477  5395 s\n"}
+,{"stream_name":"stdout","time":6061.143563308,"data":"  [E1v2-mem] RAM used 8.2 GB, available 24.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":6061.935118797,"data":"  epoch 11: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":6603.597306005,"data":"epoch 11/47 loss~0.505  5937 s\n"}
+,{"stream_name":"stdout","time":6603.629760055,"data":"  [E1v2-mem] RAM used 9.0 GB, available 24.1 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":6604.454259639,"data":"  epoch 12: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":7147.512323357,"data":"epoch 12/47 loss~0.471  6481 s\n"}
+,{"stream_name":"stdout","time":7147.545905552,"data":"  [E1v2-mem] RAM used 9.1 GB, available 24.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":7148.358130247,"data":"  epoch 13: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":7701.94644709,"data":"epoch 13/47 loss~0.468  7035 s\n"}
+,{"stream_name":"stdout","time":7701.977816811,"data":"  [E1v2-mem] RAM used 10.4 GB, available 22.7 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":7702.765956939,"data":"  epoch 14: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":8250.544798522,"data":"epoch 14/47 loss~0.503  7584 s\n"}
+,{"stream_name":"stdout","time":8250.57719924,"data":"  [E1v2-mem] RAM used 10.1 GB, available 23.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":8251.333949331,"data":"  epoch 15: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":8797.821157288,"data":"epoch 15/47 loss~0.469  8131 s\n"}
+,{"stream_name":"stdout","time":8797.85099744,"data":"  [E1v2-mem] RAM used 10.7 GB, available 22.4 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":8798.691167615,"data":"  epoch 16: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":9344.53223097,"data":"epoch 16/47 loss~0.462  8678 s\n"}
+,{"stream_name":"stdout","time":9344.56239519,"data":"  [E1v2-mem] RAM used 11.1 GB, available 22.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":9345.324237578,"data":"  epoch 17: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":9905.153315052,"data":"epoch 17/47 loss~0.459  9239 s\n"}
+,{"stream_name":"stdout","time":9905.184294471,"data":"  [E1v2-mem] RAM used 11.7 GB, available 21.4 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":9905.869589054,"data":"  epoch 18: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":10458.8697645,"data":"epoch 18/47 loss~0.462  9792 s\n"}
+,{"stream_name":"stdout","time":10458.900649931,"data":"  [E1v2-mem] RAM used 12.0 GB, available 21.1 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":10459.634454996,"data":"  epoch 19: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":11008.94152019,"data":"epoch 19/47 loss~0.460  10342 s\n"}
+,{"stream_name":"stdout","time":11008.972550904,"data":"  [E1v2-mem] RAM used 12.5 GB, available 20.6 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":11009.716121308,"data":"  epoch 20: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":11575.391478017,"data":"epoch 20/47 loss~0.490  10909 s\n"}
+,{"stream_name":"stdout","time":11575.419942214,"data":"  [E1v2-mem] RAM used 13.2 GB, available 19.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":11576.114724156,"data":"  epoch 21: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":12136.15810409,"data":"epoch 21/47 loss~0.457  11470 s\n"}
+,{"stream_name":"stdout","time":12136.189110673,"data":"  [E1v2-mem] RAM used 13.4 GB, available 19.8 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":12136.89530094,"data":"  epoch 22: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":12695.306296808,"data":"epoch 22/47 loss~0.430  12029 s\n"}
+,{"stream_name":"stdout","time":12695.336938762,"data":"  [E1v2-mem] RAM used 13.9 GB, available 19.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":12696.055834988,"data":"  epoch 23: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":13256.046450753,"data":"epoch 23/47 loss~0.437  12589 s\n"}
+,{"stream_name":"stdout","time":13256.076781136,"data":"  [E1v2-mem] RAM used 14.3 GB, available 18.8 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":13256.727535436,"data":"  epoch 24: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":13813.638396407,"data":"epoch 24/47 loss~0.451  13147 s\n"}
+,{"stream_name":"stdout","time":13813.67078921,"data":"  [E1v2-mem] RAM used 14.8 GB, available 18.3 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":13814.328534507,"data":"  epoch 25: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":14373.050890941,"data":"epoch 25/47 loss~0.474  13706 s\n"}
+,{"stream_name":"stdout","time":14373.081452418,"data":"  [E1v2-mem] RAM used 15.3 GB, available 17.8 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":14373.788660069,"data":"  epoch 26: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":14942.707465926,"data":"epoch 26/47 loss~0.438  14276 s\n"}
+,{"stream_name":"stdout","time":14942.738401958,"data":"  [E1v2-mem] RAM used 15.7 GB, available 17.4 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":14943.398903089,"data":"  epoch 27: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":15502.352523592,"data":"epoch 27/47 loss~0.426  14836 s\n"}
+,{"stream_name":"stdout","time":15502.382112797,"data":"  [E1v2-mem] RAM used 16.2 GB, available 16.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":15503.067157269,"data":"  epoch 28: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":16073.117155047,"data":"epoch 28/47 loss~0.448  15407 s\n"}
+,{"stream_name":"stdout","time":16073.146503329,"data":"  [E1v2-mem] RAM used 16.7 GB, available 16.4 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":16073.770078225,"data":"  epoch 29: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":16639.81449696,"data":"epoch 29/47 loss~0.445  15973 s\n"}
+,{"stream_name":"stdout","time":16639.843862356,"data":"  [E1v2-mem] RAM used 17.2 GB, available 15.9 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":16640.449793657,"data":"  epoch 30: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":17214.014345794,"data":"epoch 30/47 loss~0.437  16547 s\n"}
+,{"stream_name":"stdout","time":17214.03739682,"data":"  [E1v2-mem] RAM used 17.6 GB, available 15.5 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":17214.618321947,"data":"  epoch 31: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":17780.73697876,"data":"epoch 31/47 loss~0.450  17114 s\n"}
+,{"stream_name":"stdout","time":17780.766874603,"data":"  [E1v2-mem] RAM used 18.1 GB, available 15.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":17781.359322553,"data":"  epoch 32: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":18362.503424126,"data":"epoch 32/47 loss~0.454  17696 s\n"}
+,{"stream_name":"stdout","time":18362.532901774,"data":"  [E1v2-mem] RAM used 18.6 GB, available 14.5 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":18363.123114248,"data":"  epoch 33: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":18947.426047185,"data":"epoch 33/47 loss~0.468  18281 s\n"}
+,{"stream_name":"stdout","time":18947.455247619,"data":"  [E1v2-mem] RAM used 19.1 GB, available 14.0 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":18947.981804209,"data":"  epoch 34: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":19525.745888966,"data":"epoch 34/47 loss~0.449  18859 s\n"}
+,{"stream_name":"stdout","time":19525.786590489,"data":"  [E1v2-mem] RAM used 19.5 GB, available 13.6 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":19526.322647155,"data":"  epoch 35: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":20101.912704261,"data":"epoch 35/47 loss~0.423  19435 s\n"}
+,{"stream_name":"stdout","time":20101.96109912,"data":"  [E1v2-mem] RAM used 20.0 GB, available 13.1 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":20102.497937092,"data":"  epoch 36: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":20689.799165849,"data":"epoch 36/47 loss~0.411  20023 s\n"}
+,{"stream_name":"stdout","time":20689.831220303,"data":"  [E1v2-mem] RAM used 20.5 GB, available 12.6 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":20690.338598495,"data":"  epoch 37: fresh crops from 500 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":21270.115365271,"data":"epoch 37/47 loss~0.456  20604 s\n"}
+,{"stream_name":"stdout","time":21270.154057575,"data":"  [E1v2-mem] RAM used 20.9 GB, available 12.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":21270.672182384,"data":"  epoch 38: fresh crops from 500 wells (waited 1 s)\n"}
+,{"stream_name":"stdout","time":21856.018959424,"data":"epoch 38/47 loss~0.461  21189 s\n"}
+,{"stream_name":"stdout","time":21856.062840944,"data":"  [E1v2-mem] RAM used 21.4 GB, available 11.7 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":21856.570178812,"data":"  epoch 39: fresh crops from 500 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":22439.90605852,"data":"epoch 39/47 loss~0.433  21773 s\n"}
+,{"stream_name":"stdout","time":22439.952626176,"data":"  [E1v2-mem] RAM used 21.9 GB, available 11.2 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":22440.456667112,"data":"  epoch 40: fresh crops from 500 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":23036.7574644,"data":"epoch 40/47 loss~0.442  22370 s\n"}
+,{"stream_name":"stdout","time":23036.800653307,"data":"  [E1v2-mem] RAM used 22.4 GB, available 10.7 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":23037.266313534,"data":"  epoch 41: fresh crops from 500 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":23621.170556127,"data":"epoch 41/47 loss~0.443  22955 s\n"}
+,{"stream_name":"stdout","time":23621.213034956,"data":"  [E1v2-mem] RAM used 22.8 GB, available 10.3 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":23621.670667053,"data":"  epoch 42: fresh crops from 500 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":24217.264523952,"data":"epoch 42/47 loss~0.414  23551 s\n"}
+,{"stream_name":"stdout","time":24217.308289783,"data":"  [E1v2-mem] RAM used 23.3 GB, available 9.8 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":24217.736090116,"data":"  epoch 43: fresh crops from 500 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":24817.535613769,"data":"epoch 43/47 loss~0.418  24151 s\n"}
+,{"stream_name":"stdout","time":24817.575213767,"data":"  [E1v2-mem] RAM used 23.8 GB, available 9.4 GB of 33.7 GB\n"}
+,{"stream_name":"stdout","time":24818.015222513,"data":"  epoch 44: fresh crops from 500 wells (waited 0 s)\n"}
+,{"stream_name":"stderr","time":24956.042598262,"data":"Kernel died while waiting for execute reply.\n"}
+,{"stream_name":"stderr","time":24957.102870802,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":24957.10648785,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 949, in async_execute_cell\n"}
+,{"stream_name":"stderr","time":24957.106521231,"data":"    exec_reply = await self.task_poll_for_reply\n"}
+,{"stream_name":"stderr","time":24957.106526398,"data":"                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.106530902,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 730, in _async_poll_for_reply\n"}
+,{"stream_name":"stderr","time":24957.106535513,"data":"    msg = await ensure_async(self.kc.shell_channel.get_msg(timeout=new_timeout))\n"}
+,{"stream_name":"stderr","time":24957.106539796,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.106543931,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 96, in ensure_async\n"}
+,{"stream_name":"stderr","time":24957.106548788,"data":"    result = await obj\n"}
+,{"stream_name":"stderr","time":24957.106553712,"data":"             ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.106558694,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jupyter_client/channels.py\", line 224, in get_msg\n"}
+,{"stream_name":"stderr","time":24957.106563992,"data":"    ready = await self.socket.poll(timeout)\n"}
+,{"stream_name":"stderr","time":24957.106568176,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.106572184,"data":"asyncio.exceptions.CancelledError\n"}
+,{"stream_name":"stderr","time":24957.107218388,"data":"\n"}
+,{"stream_name":"stderr","time":24957.107235052,"data":"During handling of the above exception, another exception occurred:\n"}
+,{"stream_name":"stderr","time":24957.107471996,"data":"\n"}
+,{"stream_name":"stderr","time":24957.107479907,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":24957.110943525,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":24957.110980754,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":24957.110987554,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.111049585,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 116, in execute_notebook\n"}
+,{"stream_name":"stderr","time":24957.111059567,"data":"    nb = papermill_engines.execute_notebook_with_engine(\n"}
+,{"stream_name":"stderr","time":24957.11106341,"data":"        engine_name,\n"}
+,{"stream_name":"stderr","time":24957.111067053,"data":"    ...\u003c9 lines\u003e...\n"}
+,{"stream_name":"stderr","time":24957.111071063,"data":"        **engine_kwargs,\n"}
+,{"stream_name":"stderr","time":24957.111074577,"data":"    )\n"}
+,{"stream_name":"stderr","time":24957.111077709,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 49, in execute_notebook_with_engine\n"}
+,{"stream_name":"stderr","time":24957.111081627,"data":"    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)\n"}
+,{"stream_name":"stderr","time":24957.111085441,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.111089102,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 371, in execute_notebook\n"}
+,{"stream_name":"stderr","time":24957.111094412,"data":"    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)\n"}
+,{"stream_name":"stderr","time":24957.111098438,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.111162333,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 443, in execute_managed_notebook\n"}
+,{"stream_name":"stderr","time":24957.111214476,"data":"    return PapermillNotebookClient(nb_man, **final_kwargs).execute()\n"}
+,{"stream_name":"stderr","time":24957.111219691,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":24957.111504,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/clientwrap.py\", line 45, in execute\n"}
+,{"stream_name":"stderr","time":24957.111514028,"data":"    self.papermill_execute_cells()\n"}
+,{"stream_name":"stderr","time":24957.111518117,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":24957.111568592,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/clientwrap.py\", line 72, in papermill_execute_cells\n"}
+,{"stream_name":"stderr","time":24957.111576424,"data":"    self.execute_cell(cell, index)\n"}
+,{"stream_name":"stderr","time":24957.111580169,"data":"    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.111645203,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 84, in wrapped\n"}
+,{"stream_name":"stderr","time":24957.111651483,"data":"    return just_run(coro(*args, **kwargs))\n"}
+,{"stream_name":"stderr","time":24957.111680702,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 62, in just_run\n"}
+,{"stream_name":"stderr","time":24957.111686834,"data":"    return loop.run_until_complete(coro)\n"}
+,{"stream_name":"stderr","time":24957.111690514,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":24957.111809693,"data":"  File \"/usr/lib/python3.13/asyncio/base_events.py\", line 726, in run_until_complete\n"}
+,{"stream_name":"stderr","time":24957.111820096,"data":"    return future.result()\n"}
+,{"stream_name":"stderr","time":24957.111824281,"data":"           ~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":24957.111830861,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 953, in async_execute_cell\n"}
+,{"stream_name":"stderr","time":24957.111835347,"data":"    raise DeadKernelError(\"Kernel died\")\n"}
+,{"stream_name":"stderr","time":24957.111951388,"data":"nbclient.exceptions.DeadKernelError: Kernel died\n"}
+,{"stream_name":"stderr","time":24960.737307437,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":24960.737352753,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":24960.967642906,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":24960.967675704,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":24962.291363544,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":24962.383677177,"data":"[NbConvertApp] Writing 52790 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":24965.044417397,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":24965.341646912,"data":"[NbConvertApp] Writing 473812 bytes to __results__.html\n"}
+]

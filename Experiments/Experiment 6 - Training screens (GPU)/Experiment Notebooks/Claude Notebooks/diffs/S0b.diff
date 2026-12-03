@@ -1,0 +1,7 @@
+--- S0a
++++ S0b
+@@ -2,3 +2,3 @@
+ # [E6] Experiment 6 training screen: run tag and seed (the only line that differs between S0a and S0b)
+-E6_RUN, E6_SEED = "S0a", 0
++E6_RUN, E6_SEED = "S0b", 1
+ import json, os, sys, time, zipfile, zlib, subprocess

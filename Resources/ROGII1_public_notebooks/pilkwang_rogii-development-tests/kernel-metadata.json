@@ -1,0 +1,30 @@
+{
+  "id": "pilkwang/rogii-development-tests",
+  "id_no": 129521361,
+  "title": "ROGII Development Tests",
+  "code_file": "rogii-development-tests.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "",
+    "",
+    "pilkwang/rogii-final-runtime-overlays-20260802",
+    "pilkwang/rogii-query-temporal-graph-tcn-20260803",
+    "pilkwang/rogii-low5-source-complete-experts-20260802",
+    "pilkwang/rogii-structural-dip-formation-runtime-20260804"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,115 @@
+[{"stream_name":"stderr","time":9.455481121,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.455533034,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.455537417,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.455540188,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.234433674,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.234478835,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.23448493,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.234489314,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.628512502,"data":"Writing e3_decoder.py\n"}
+,{"stream_name":"stdout","time":11.649833015,"data":"Writing e5_decoder.py\n"}
+,{"stream_name":"stdout","time":18.010137204,"data":"runs: ['s5'] | group R4 | cpu 4 | maps found: 90 | native metric: True\n"}
+,{"stream_name":"stdout","time":29.161022727,"data":"{('b11', 'CONFIRM'): 15, ('b11', 'DEV'): 15, ('b12', 'CONFIRM'): 30, ('b12', 'DEV'): 30} | wells with base: 90 | with v0: 0 | with v1: 0 | with all 7 views: 0\n"}
+,{"stream_name":"stdout","time":29.187731765,"data":"  config: s5 final {'MIN_TRACK': 1200, 'ACCEPT': 12.0, 'DX_BASE': 90.0} {'run': 's5'} e5\n"}
+,{"stream_name":"stdout","time":56.099861442,"data":"  1/90 f2c09b3b b12 DEV 1 configs  | 0 min\n"}
+,{"stream_name":"stdout","time":69.658665998,"data":"  2/90 f9b67403 b12 CONFIRM 1 configs  | 1 min\n"}
+,{"stream_name":"stdout","time":74.785454998,"data":"  3/90 f9ef7e29 b12 CONFIRM 1 configs  | 1 min\n"}
+,{"stream_name":"stdout","time":84.225235686,"data":"  4/90 df5abba7 b11 CONFIRM 1 configs  | 1 min\n"}
+,{"stream_name":"stdout","time":91.761815526,"data":"  5/90 e38920ff b11 CONFIRM 1 configs  | 1 min\n"}
+,{"stream_name":"stdout","time":91.836877843,"data":"  6/90 f06260f9 b12 CONFIRM 1 configs  | 1 min\n"}
+,{"stream_name":"stdout","time":108.462993251,"data":"  7/90 e8981ddb b11 CONFIRM 1 configs  | 1 min\n"}
+,{"stream_name":"stdout","time":112.536292966,"data":"  8/90 faa07c27 b12 DEV 1 configs  | 1 min\n"}
+,{"stream_name":"stdout","time":128.314751296,"data":"  9/90 f3420edc b12 CONFIRM 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":135.092482022,"data":"  10/90 dd6cd18c b11 CONFIRM 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":138.757509248,"data":"  11/90 fbb70b9d b12 CONFIRM 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":139.836308042,"data":"  12/90 f08db1c4 b12 DEV 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":149.616587548,"data":"  13/90 e48c7035 b11 CONFIRM 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":160.036830752,"data":"  14/90 e9b9e0ae b11 CONFIRM 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":170.693469523,"data":"  15/90 e1579cdf b11 CONFIRM 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":174.670071744,"data":"  16/90 f602e615 b12 CONFIRM 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":176.648607578,"data":"  17/90 f807a29d b12 DEV 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":177.936653157,"data":"  18/90 f7056751 b12 DEV 1 configs  | 2 min\n"}
+,{"stream_name":"stdout","time":194.874433982,"data":"  19/90 f97d1706 b12 CONFIRM 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":197.71697446,"data":"  20/90 dd3f5448 b11 CONFIRM 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":203.480441159,"data":"  21/90 dc303317 b11 CONFIRM 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":203.910199192,"data":"  22/90 f505f7ee b12 CONFIRM 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":207.723621684,"data":"  23/90 fd7e327a b12 DEV 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":218.575995052,"data":"  24/90 e81b71dc b11 DEV 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":222.344628049,"data":"  25/90 fdcfaa0f b12 DEV 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":227.021105494,"data":"  26/90 e227c639 b11 DEV 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":237.2614489,"data":"  27/90 dbf347c3 b11 DEV 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":237.610599016,"data":"  28/90 f33e487b b12 DEV 1 configs  | 3 min\n"}
+,{"stream_name":"stdout","time":251.749156337,"data":"  29/90 f3367d36 b12 CONFIRM 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":255.901052066,"data":"  30/90 fc2b5099 b12 CONFIRM 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":267.189284921,"data":"  31/90 fcacf1a3 b12 CONFIRM 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":267.789143175,"data":"  32/90 edae4d05 b11 CONFIRM 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":271.556497052,"data":"  33/90 ea04597b b11 CONFIRM 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":282.450438082,"data":"  34/90 fe2dbcbc b12 CONFIRM 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":283.244103944,"data":"  35/90 e4ea48f6 b11 DEV 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":283.550288052,"data":"  36/90 fd72976d b12 DEV 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":285.352508738,"data":"  37/90 fffda170 b12 CONFIRM 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":297.626045098,"data":"  38/90 f8020715 b12 DEV 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":297.846435518,"data":"  39/90 dfc48f47 b11 CONFIRM 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":298.994093934,"data":"  40/90 f286a821 b12 DEV 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":301.064407435,"data":"  41/90 fce59a97 b12 DEV 1 configs  | 4 min\n"}
+,{"stream_name":"stdout","time":307.471983878,"data":"  42/90 f5f09b2c b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":308.899006406,"data":"  43/90 fed320d2 b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":309.169931894,"data":"  44/90 f107033c b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":316.181406876,"data":"  45/90 e557874c b11 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":321.785802103,"data":"  46/90 fc041068 b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":322.2795501,"data":"  47/90 fb286385 b12 CONFIRM 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":324.238923894,"data":"  48/90 faebf28d b12 CONFIRM 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":328.97717389,"data":"  49/90 fef976a7 b12 CONFIRM 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":334.776864173,"data":"  50/90 f0c0bbef b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":335.881304748,"data":"  51/90 e6d63126 b11 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":338.405224577,"data":"  52/90 f58bfa9d b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":341.626169744,"data":"  53/90 feba2a60 b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":341.959124674,"data":"  54/90 f79429e8 b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":345.164051796,"data":"  55/90 fc0579f5 b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":345.707008394,"data":"  56/90 ea00d42c b11 CONFIRM 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":352.396757102,"data":"  57/90 f69a67e5 b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":352.790904082,"data":"  58/90 f0380104 b12 CONFIRM 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":353.019352866,"data":"  59/90 eec132a9 b11 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":358.132870538,"data":"  60/90 f0dcd3eb b12 CONFIRM 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":359.101368513,"data":"  61/90 eef19d08 b11 CONFIRM 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":359.102986202,"data":"  62/90 ff949511 b12 DEV 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":362.621438732,"data":"  63/90 f573ee9e b12 CONFIRM 1 configs  | 5 min\n"}
+,{"stream_name":"stdout","time":364.306768645,"data":"  64/90 f8e9202e b12 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":367.176230127,"data":"  65/90 fecd1620 b12 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":369.138791268,"data":"  66/90 df26f6f8 b11 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":369.849180908,"data":"  67/90 fd500561 b12 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":370.575412753,"data":"  68/90 f2c15f2a b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":372.727931104,"data":"  69/90 fbad7388 b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":373.58039396,"data":"  70/90 fc15a24b b12 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":375.046875007,"data":"  71/90 f53c803f b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":375.521186416,"data":"  72/90 faf0abab b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":376.736843355,"data":"  73/90 f3934b03 b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":380.707085309,"data":"  74/90 f8bc98e8 b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":382.556891639,"data":"  75/90 f1bc2c1e b12 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":383.060488036,"data":"  76/90 e6812ab2 b11 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":383.453710486,"data":"  77/90 edef9196 b11 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":383.828163886,"data":"  78/90 efd5b1a3 b11 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":384.734453815,"data":"  79/90 fbaf8c72 b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":384.739703099,"data":"  80/90 fd0c5c9c b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":384.857998681,"data":"  81/90 e52cd537 b11 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":385.995764542,"data":"  82/90 eb260add b11 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":386.137897882,"data":"  83/90 e1916a48 b11 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":389.797963875,"data":"  84/90 fb02dad8 b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":389.934032432,"data":"  85/90 fdeb4262 b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":391.290977057,"data":"  86/90 e14827d9 b11 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":392.09055985,"data":"  87/90 fde67e61 b12 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":392.107608757,"data":"  88/90 feb023d6 b12 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":392.843613238,"data":"  89/90 e4e0663f b11 CONFIRM 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":395.227171362,"data":"  90/90 fa702ab9 b12 DEV 1 configs  | 6 min\n"}
+,{"stream_name":"stdout","time":395.337963426,"data":"  config  n      all  dev_all  conf_all  dev_median  dev_p10    pairs  missed  spurious  sec_per_well\n"}
+,{"stream_name":"stdout","time":395.337994297,"data":"s5 final 90 0.605099 0.663693  0.546505    0.680306 0.331256 2.646328 1.73843  2.023146     12.474031\n"}
+,{"stream_name":"stdout","time":395.338000205,"data":"total 0.11 h\n"}
+,{"stream_name":"stderr","time":399.012754808,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":399.012794315,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":399.185064419,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":399.185092396,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":400.022415558,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":400.126048139,"data":"[NbConvertApp] Writing 66689 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":403.111312502,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":403.965251076,"data":"[NbConvertApp] Writing 611890 bytes to __results__.html\n"}
+]

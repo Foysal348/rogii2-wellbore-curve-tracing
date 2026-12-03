@@ -1,0 +1,13 @@
+{
+ "THRESHOLD": 0.35,
+ "MIN_LINK": 20,
+ "GAP_MAX": 1500,
+ "COL_MAX": 110,
+ "DX_BASE": 60,
+ "DX_SLOPE": 0.06,
+ "ABOVE": 15,
+ "W_GAP": 0.05,
+ "W_COL": 0.3,
+ "MIN_TRACK": 100,
+ "MAX_CURVES": 300
+}

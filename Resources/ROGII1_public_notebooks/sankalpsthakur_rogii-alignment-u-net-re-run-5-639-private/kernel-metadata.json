@@ -1,0 +1,34 @@
+{
+  "id": "sankalpsthakur/rogii-alignment-u-net-re-run-5-639-private",
+  "id_no": 139649566,
+  "title": "ROGII Alignment U-Net Re-run: 5.639 Private",
+  "code_file": "rogii-alignment-u-net-re-run-5-639-private.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu",
+    "energy",
+    "deep learning",
+    "regression"
+  ],
+  "dataset_sources": [
+    "w5833946/rogii-0719-v1-cv509",
+    "w5833946/rogii-0724-v1-cv486",
+    "w5833946/rogii-0729-v3-cv553",
+    "w5833946/rogii-0801-v1-cv516",
+    "w5833946/rogii-0801-v2-cv480",
+    "w5833946/rogii-0802-v2-cv513",
+    "w5833946/rogii-0803-v2-cv500"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:57e612b484cf3df5026ee4dcc3cb176974b22b2bc0937fb1e16132a8be4cb13c",
+  "machine_shape": "NvidiaTeslaT4"
+}

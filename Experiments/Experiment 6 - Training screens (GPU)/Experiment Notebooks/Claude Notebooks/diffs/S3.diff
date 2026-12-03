@@ -1,0 +1,30 @@
+--- S0a
++++ S3
+@@ -2,3 +2,3 @@
+ # [E6] Experiment 6 training screen: run tag and seed (the only line that differs between S0a and S0b)
+-E6_RUN, E6_SEED = "S0a", 0
++E6_RUN, E6_SEED = "S3", 0
+ import json, os, sys, time, zipfile, zlib, subprocess
+@@ -382,2 +382,18 @@
+ 
++# [E6-S3] begin
++# row blanking with labels kept (23rd place); own RNG so the base randomness is unchanged
++def row_blank(x, arng, p=0.5):
++    """[S3] row blanking with labels kept (23rd place): with prob p per crop, 1-3 horizontal bands of height 6..H/12 rows
++    set to the crop's background colour (per-channel median). x (N, 3, H, W) float 0..1; arng: numpy Generator."""
++    N, _, H, W = x.shape
++    rows = np.zeros((N, 1, H, 1), bool)
++    for n in range(N):
++        if arng.random() >= p: continue
++        for _ in range(int(arng.integers(1, 4))):
++            hb = int(arng.integers(6, max(7, H // 12 + 1))); st = int(arng.integers(0, H - hb + 1)); rows[n, 0, st:st + hb] = True
++    if not rows.any(): return x
++    med = x.flatten(2).median(dim=2).values.view(N, 3, 1, 1)
++    return torch.where(torch.from_numpy(rows).to(x.device), med, x)
++E6_ARNG = np.random.default_rng(SEED + 303)
++# [E6-S3] end
+ rng = np.random.default_rng(SEED); t0 = time.time()
+@@ -399,2 +415,3 @@
+         x = (x * (0.85 + 0.3 * torch.rand(len(x), 1, 1, 1, device=dev))).clamp_(0, 1)
++        x = row_blank(x, E6_ARNG)                                                         # [E6-S3] p 0.5: 1-3 row bands -> crop median colour, label kept
+         x = scan_aug(x).contiguous()                                                      # [E4] binary / palette / grayscale

@@ -1,0 +1,51 @@
+--- S0a
++++ S7
+@@ -2,3 +2,3 @@
+ # [E6] Experiment 6 training screen: run tag and seed (the only line that differs between S0a and S0b)
+-E6_RUN, E6_SEED = "S0a", 0
++E6_RUN, E6_SEED = "S7", 0
+ import json, os, sys, time, zipfile, zlib, subprocess
+@@ -320,2 +320,30 @@
+ ENCODERS = [os.environ.get("ENCODER", "tu-tf_efficientnetv2_s"), "efficientnet-b3", "resnet34"]
++# [E6-S7] begin
++# photometric augmentation (23rd/8th place) and per-image robust median/MAD normalisation (in the model: train and inference)
++def photometric(x, gen, p=0.5):
++    """[S7] 23rd/8th-place photometric augmentation, each part with prob p per crop: smooth multiplicative gain drift
++    exp(U(.08,.25) * smooth field); correlated noise (0.82 smooth + 0.35 white) * U(2,5)/255; gain U(.65,1.45).
++    x (N, 3, H, W) float 0..1; gen: torch.Generator on x's device."""
++    N, _, H, W = x.shape; dv = x.device
++    def u(a, b): return a + (b - a) * torch.rand(N, 1, 1, 1, generator=gen, device=dv)
++    def on(): return (torch.rand(N, 1, 1, 1, generator=gen, device=dv) < p).float()
++    def smooth(k):
++        f = F.interpolate(torch.randn(N, 1, k, k, generator=gen, device=dv), size=(H, W), mode="bicubic", align_corners=False)
++        f = f - f.mean((2, 3), keepdim=True); return f / (f.std((2, 3), keepdim=True) + 1e-6)
++    x = x * torch.exp(on() * u(0.08, 0.25) * smooth(4))
++    noise = (0.82 * smooth(max(2, H // 8)) + 0.35 * torch.randn(N, 1, H, W, generator=gen, device=dv)) * u(2, 5) / 255
++    x = x + on() * noise
++    g = u(0.65, 1.45); m = on()
++    x = x * (m * g + (1 - m))
++    return x.clamp(0, 1)
++
++def robust_norm(x):
++    """[S7] per-image, per-channel robust median/MAD normalisation (before the imagenet normalisation):
++    z = (x - median) / max(1.4826 MAD, 0.1), clipped to +-10, mapped to 0.5 + z / 20 (background ~0.5)."""
++    f = x.float().flatten(2)
++    med = f.median(dim=2, keepdim=True).values
++    mad = (f - med).abs().median(dim=2, keepdim=True).values
++    z = ((f - med) / (1.4826 * mad).clamp_min(0.1)).clamp(-10, 10)
++    return (0.5 + z / 20).view_as(x)
++# [E6-S7] end
+ class SegNet(nn.Module):
+@@ -331,3 +359,3 @@
+         s.register_buffer("std", torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1))
+-    def forward(s, x): return s.m(((x - s.mean) / s.std).contiguous())   # [E4] contiguous NCHW (permuted input gave CUDA misaligned address)
++    def forward(s, x): return s.m(((robust_norm(x) - s.mean) / s.std).contiguous())   # [E6-S7] robust median/MAD normalisation first   # [E4] contiguous NCHW (permuted input gave CUDA misaligned address)
+ 
+@@ -382,2 +410,3 @@
+ 
++E6_GEN = torch.Generator(device=dev); E6_GEN.manual_seed(SEED + 707)   # [E6-S7] own RNG
+ rng = np.random.default_rng(SEED); t0 = time.time()
+@@ -399,2 +428,3 @@
+         x = (x * (0.85 + 0.3 * torch.rand(len(x), 1, 1, 1, device=dev))).clamp_(0, 1)
++        x = photometric(x, E6_GEN)                                                        # [E6-S7] gain drift, correlated noise, gain
+         x = scan_aug(x).contiguous()                                                      # [E4] binary / palette / grayscale

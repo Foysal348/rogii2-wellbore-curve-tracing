@@ -15,8 +15,11 @@ Running log of findings for the final write-up. Updated after every experiment.
 - **Rules:** external data and pretrained models are allowed (public or reasonable). Submissions are CSV or zip uploads.
 - Public LB on 2026-11-21: top 0.894 vs baseline about 0.42.
 
-## What worked / what didn't
-_none yet_
+## What worked / what didn't (updated 2026-11-30)
+- Worked: fp16 + GradScaler on T4 (epoch 864 s → ~480 s); memmap crop slots (prefetch wait 79–149 s → 0–1 s); a checkpoint every epoch (saved ep43 of a run that died); mode-weighted sampling + zone-centred crops + fresh wells (ep43 b12 0.4838 vs host 0.4323 with host linking, +0.05 from training alone).
+- Worked a little: host linking tuning (E2, 0.4953 → 0.5106 on 90 wells; only THRESHOLD 0.35 and DX_BASE 60 matter, missed 2.48 → 2.46).
+- Worked: E3 decoder (0.5597 → 0.5945 on 50 wells, same ep43 maps; missed 2.06 → 1.51 but spurious 1.17 → 2.31). Best of 14 configs on the same wells, so selection bias; default config was worse (0.4986).
+- Didn't: two crop pools in RAM (E1 v2 run 1 died, epoch 11); trusting psutil RAM (full_11h50 OOM at epoch 44/47); not saving prob maps (E3 had to recompute them, ~4 CPU h).
 
 ## Advanced EDA (v3 run, 2026-11-26), report in `Advanced EDA/EDA_v1_report.md`
 - Train: 5,913 wells (b12 = 415). Test: 1,000. Width median 1700 px, height median ~50k px, max 283k px.
@@ -44,3 +47,98 @@ _none yet_
 ## Memory of the fresh-wells-per-epoch training (E1 v2, 2026-11-26)
 - Keeping the crops of the current epoch and the prefetched next epoch in RAM costs ~16.8 GB (2 × 32,000 crops of 256 × 256 × 4 B). The first full v2 run died in epoch 11 with no Python error, most likely out of RAM (the smoke run had already peaked at 27.6 of 33.7 GB).
 - Fix `[E1v2-mem]`: crops in disk-backed memmap files (page cache, reclaimable), checkpoint after every epoch, RAM printed per epoch.
+
+## Full run full_11h50 (2026-11-27): OOM at epoch 44/47
+- 47 epochs planned, mode-weighted (epoch-1 mix colour 68 % / binary 17 % / palette 14 %; test 62/19/18), zone-centred crops, 5,303 of 5,498 wells seen. Prefetch wait 0–1 s; epoch ~520–600 s.
+- psutil RAM used grew ~0.47 GB per epoch from epoch 1 (4.3 → 23.8 GB at epoch 43). Died in epoch 44 after 6.9 h: "Your notebook tried to allocate more memory than is available" (shown only in the web Logs tab). The cgroup limit counts memmap page cache and long-lived Pool workers; psutil still showed 9.4 GB available.
+- Likely leak: long-lived Pool workers opening huge TIFFs. Fix (in E4): `maxtasksperchild`, cgroup RAM log, `posix_fadvise(DONTNEED)`.
+- Every-epoch checkpoints saved the work: epoch 43 is usable (b12 0.4838 with host linking). Checkpoints uploaded as private dataset `foysalemonshanto/rogii2-e1-checkpoints`.
+
+## E2 / E3 / E4 (2026-11-28 to 11-30)
+- E2 (CPU, ep43): see above. 7.76 h, of which the probability maps took 23,805 s. Maps were not saved.
+- E3 (CPU, ep43, maps recomputed for 30 b12 + 20 b11): E3 0.5945 (b12 0.6273, b11 0.5454) vs host E2-tuned 0.5597; decode 11 s/well vs host 31 s. Synthetic test 0.900 vs 0.469 (README).
+- E4 smoke (100 wells × 3 epochs): timm EfficientNetV2-S under DataParallel + fp16 crashed with "CUDA error: misaligned address"; fixed by contiguous inputs + `cudnn.benchmark=False`. Val 0.4612 on 5 wells; cgroup RAM 18–22 GB, flat over 3 epochs (too short to be sure).
+
+## Process and Kaggle lessons (2026-11-30)
+- Estimate runtimes only from real logs (the host baseline is 6.5 h, not "~1 h").
+- Project RAM to the last epoch plus the test phase; any monotonic growth is a blocker.
+- The Kaggle API gives no output or log while RUNNING; kagglesdk `get_kernel_session_logs_stream` (SSE) gives a live log. Errored kernel output cannot be used as `kernel_sources`: upload it as a dataset. `kaggle datasets create -p` needs a relative path on Windows.
+- Always save probability maps from GPU inference runs; CPU maps cost ~3–4 min per well.
+- A smoke submission with TEST_LIMIT (3 wells) must never be submitted.
+- Full lessons in Bengali: `Write-up/ROGII2_consolidated_research.html` §10.
+
+## E5: final decoder (2026-12-01, E6 S0a maps, 90 wells, DEV/CONFIRM)
+- **Final decoder = E3 + MIN_TRACK 1200, ACCEPT 12, DX_BASE 90**: DEV 0.6572 / CONFIRM 0.5522 / all 0.6047 vs E3 default 0.5812 / 0.4597 / 0.5204 (+0.076 / +0.093). Gain = fewer spurious (−0.9/window) and fewer missed (−0.18). DX_BASE 60–90 is a plateau.
+- ROGII-1 decoder tricks did not transfer: robust emission, stiffer prior, two-witness, temperature, ink/width all ≈ 0 or negative. Probability-level TTA (flip, binary, mask) gave no reliable gain.
+- Window oracle (best of 70 variants per window): 0.679. So decoder tuning alone is nearly exhausted.
+
+## E6: training screens (2026-12-01, 11 GPU runs, 10.5 GPU h)
+200 wells × 6 epochs on E4b (EfficientNetV2-S U-Net), final decoder, 85 common wells. Baseline mean(S0a, S0b): DEV 0.6528, CONFIRM 0.5429. **Seed noise: DEV 0.016, CONFIRM 0.018.**
+
+| run | change | ΔDEV | ΔCONFIRM | Δmedian |
+|---|---|---|---|---|
+| S1 | parallel decoy | +0.010 | +0.025 | −0.001 |
+| S1b | S1, seed 1 | −0.009 | +0.012 | −0.001 |
+| S2 | hard-well oversampling | −0.016 | −0.004 | −0.032 |
+| S3 | row blanking | −0.005 | +0.005 | +0.005 |
+| S4 | tall crops 512×256 | +0.001 | +0.001 | −0.018 |
+| S5 | thin 1-px GT | +0.006 | +0.004 | +0.008 |
+| S6 | crossing-weighted BCE | −0.006 | +0.002 | −0.018 |
+| S7 | photometric aug + robust norm | +0.003 | +0.015 | −0.006 |
+| S8 | zero-init head + grad clip | −0.001 | +0.011 | +0.005 |
+
+- **Conclusion: every effect is within seed noise; nothing passes the strict rule.** S1 (CONFIRM positive with both seeds), S5 (positive on every metric) and S7 (CONFIRM +0.015) were kept for the full run. S2, S3, S4, S6 rejected.
+- cgroup RAM rose in every run (+0.3 to +1.1 GB/epoch) → blocker for long runs (fixed in E7).
+
+## E7: full run S1+S5+S7 with the RAM leak fixed (2026-12-01)
+- **RAM leak cause:** not Python objects (tracemalloc flat) but native heap: glibc malloc retention/fragmentation. Big per-step numpy buffers fell under a raised dynamic mmap threshold, `nn.DataParallel` spawned 2 new threads per step (many arenas), long-lived Pool workers kept heaps of huge decoded TIFFs. Same leak killed E1 at epoch 44.
+- **Fix `[E7-mem]`:** `mallopt` (M_MMAP_THRESHOLD 1 MB, M_ARENA_MAX 2, M_TRIM_THRESHOLD 1 MB) + `MALLOC_ARENA_MAX=2`; `malloc_trim` every epoch (main) and every well (workers); DataParallel replicas on 2 persistent threads (`DPPool`); workers recycled every 20 tasks with `gc.freeze()` before fork; per-epoch memory line.
+- **Run:** 500 wells/epoch × 26 epochs, all b01–b11. Total 7.55 h (train 4.15 h, val 0.35 h, test 3.04 h), **RAM slope −0.01 GB/epoch (flat)**, cgroup 23.3 GB at end, 0 failed wells.
+- **Score: local 0.646 (90 wells, final decoder) → public LB 0.6463.** Local ≈ LB for the decoder pipeline.
+
+## E8: representation ceilings on GT input (2026-12-01, CPU, 90 wells)
+| input | all | >8-curve windows |
+|---|---|---|
+| GT mask, E3 default decoder | 0.772 | 0.446 |
+| GT mask, final decoder | **0.811** | 0.486 |
+| thin 1-px GT, final decoder | **0.851** | 0.588 |
+| thin GT + true slope + crossing cut (C2 ceiling) | 0.814 | 0.445 |
+| geometric per-curve tracer, GT seeds (C1 stand-in) | 0.485 | 0.475 |
+| S0a maps, final decoder (reference) | 0.605 | 0.416 |
+
+- Thin target is +0.040 over the mask ceiling, mostly in dense windows; below the 0.88 bar for an S5-only full run.
+- **C2 (direction/crossing head) rejected:** +0.003 over the mask ceiling.
+- **C1 (learned per-curve tracer) undecided:** the hand-set geometric stand-in scores only 0.67 even on 1-curve windows, so it fails on real curve shape, not identity. Needs a learned tracer to test. Tracer robust to ±3 px guide shifts and 5 % swaps.
+- Dense (>8 curves) windows stay at 0.45–0.59 in every linking variant: identity in dense tracks is the open problem.
+
+## E9: teammate colour_rows + LightGBM curve filter on E7 maps (2026-12-02/03, CPU)
+| config | local (90 wells) | DEV | CONF | Public LB |
+|---|---|---|---|---|
+| E7 final decoder (baseline) | 0.646 | 0.703 | 0.590 | 0.6463 |
+| colour_rows, unfiltered | 0.689 | 0.735 | 0.642 | — |
+| **A1** colour_rows + teammate c5 filter, keep 0.15 | 0.741 | 0.774 | 0.707 | 0.6830 |
+| **B** colour_rows + filter retrained on our wells, keep 0.15 | 0.732 | 0.768 | 0.697 | **0.6942 (best)** |
+| filtering our own decoder's curves (C1/C2) | 0.645–0.649 | | | — |
+| union FIN ∪ CR + filter (D) | 0.681 | | | — |
+
+- colour_rows splits touching curves by ink better than our Viterbi linking (missed 1.30 vs 1.54). The filter is the main gain: spurious 2.55 → 0.88.
+- **On the LB, B beats A1** although A1 was higher locally: a filter must be trained on our own maps. A1's local score was likely inflated (possible b12 overlap with the teammate's training wells).
+- **Filter local overestimates LB by ~0.04–0.06** (A1 −0.058, B −0.038), unlike the decoder (E7 local ≈ LB).
+- **Test v1 deadlock:** the parent trained LightGBM (OpenMP thread pool) and then forked Pool workers, which hung in `predict`. v2: filter trained in a subprocess, 900 s per-well cap with decoder fallback, per-well `partial.jsonl`. 5 shards × 200 wells, 0.43–0.59 h each, 0 failures.
+
+## Leaderboard history
+| Date | Submission | Local | Public LB |
+|---|---|---|---|
+| 2026-11-21 | Host baseline | 0.4323 (b12) | 0.4161 |
+| 2026-12-03 | E7 full run + final decoder | 0.646 | 0.6463 |
+| 2026-12-03 | E9 A1 (teammate c5 filter) | 0.741 | 0.6830 |
+| 2026-12-03 | E9 B (filter retrained on our wells) | 0.732 | **0.6942** |
+
+## Lessons (E5–E9, 2026-12-03)
+- Save probability maps from every GPU run (val and test): E8, E9 and the E6 re-scoring were only possible because of them.
+- Print a progress line per well/epoch in long kernels; it is the only way to see a hang.
+- **Never fork after OpenMP** (LightGBM, torch threads) in the parent: train in a subprocess or before any thread pool starts.
+- A learned filter must be trained on the same maps/pipeline it filters.
+- Local ≈ LB for decoder changes; filter gains are overestimated locally by ~0.04–0.06.
+- Native-heap leaks need allocator control (mallopt/malloc_trim) and no per-step thread creation; tracemalloc alone won't show them.
+- 6-epoch screens on 200 wells have seed noise (~0.016) as large as most training effects: run two seeds before believing a screen.

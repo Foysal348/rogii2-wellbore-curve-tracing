@@ -1,0 +1,30 @@
+{
+  "id": "keithtyser/private-14th-rogii-construction-a-v1-submit",
+  "id_no": 129748727,
+  "title": "[Private 14th] ROGII Construction A V1 Submit",
+  "code_file": "private-14th-rogii-construction-a-v1-submit.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "keithtyser/rogii-abs-frame-row-xgb-v1-artifacts",
+    "keithtyser/rogii-current-best-6405197-kh-checkpoints",
+    "keithtyser/rogii-deployable-6564842-checkpoints",
+    "keithtyser/rogii-hierarchical-d96-v1-artifacts",
+    "keithtyser/rogii-unet-scale-d96-v1-checkpoints",
+    "keithtyser/rogii-w64-seed-checkpoints-v1"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "rogii-wellbore-geology-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "machine_shape": "NvidiaTeslaT4"
+}

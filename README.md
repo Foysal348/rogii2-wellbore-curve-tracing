@@ -19,9 +19,17 @@ Competition data cannot be attached to notebooks. Add the datasets `asimandia/ro
 - [x] Research 0: ROGII-1 vs ROGII-2 comparison → `Resources/ROGII1_vs_ROGII2_comparison.md`
 - [x] ROGII-2 Rules and pages, official baseline, and ROGII-1 top writeups fetched via kagglesdk (`Resources/`)
 - [x] Advanced EDA (Kaggle `foysalemonshanto/rogii2-advanced-eda` v3) → `Advanced EDA/`. Key point: fragmentation inside windows is far costlier than merging.
-- [ ] Experiment 1: host baseline plus minimal ROGII-1 adaptations (v1 all batches; v2 fresh wells every epoch)
+- [x] Experiment 1: host baseline plus minimal ROGII-1 adaptations. full_11h50 died of OOM at epoch 44/47; ep43 checkpoint b12 0.4838
+- [x] Experiment 2: linking sweep on ep43 maps (0.4953 → 0.5106)
+- [x] Experiment 3: Viterbi/Hungarian decoder (0.5597 → 0.5945 on 50 wells)
+- [x] Experiment 4: pretrained EfficientNetV2-S U-Net (smoke OK; became the E6/E7 base, "E4b")
+- [x] Experiment 5: decoder/TTA tuning. Final decoder = E3 + MIN_TRACK 1200, ACCEPT 12, DX_BASE 90 (+0.08–0.09)
+- [x] Experiment 6: 11 GPU training screens. All within seed noise (DEV ~0.016); S1/S5/S7 kept for the full run
+- [x] Experiment 7: full run S1+S5+S7 with the RAM leak fixed. Local 0.646, **LB 0.6463**, 7.55 h, RAM flat
+- [x] Experiment 8: representation ceilings on GT input (mask 0.811, thin GT 0.851; C2 rejected, C1 undecided)
+- [x] Experiment 9: teammate colour_rows + LightGBM filter on E7 maps. A1 LB 0.6830; **B (filter retrained on our wells) LB 0.6942 = best**
+- [ ] Experiment 10: colour_rows tuning + miss analysis (in progress)
 - [ ] Research (papers: curve/line tracing, digitising well logs, skeleton linking)
-- [ ] Experiment 1 — baseline U-Net (all batches except b12, validate on b12)
 
 ## Best scores
 Public LB on 2026-11-21: #1 0.8942, #10 0.762
@@ -29,11 +37,38 @@ Public LB on 2026-11-21: #1 0.8942, #10 0.762
 | Experiment | CV (b12) | Public LB |
 |---|---|---|
 | Host baseline (asimandia/rogii-baseline-unet-2gpu-local, unchanged output) | 0.4323 | **0.4161** |
+| E1 full_11h50 ep43 + host linking | 0.4838 | — |
+| E1 ep43 + E2-tuned linking (60 b12 + 30 b11) | b12 0.4958 (all 0.5106) | — |
+| E1 ep43 + E3 decoder (30 b12 + 20 b11; host E2-tuned 0.5597 on same wells) | b12 0.6273 (all 0.5945) | — |
+| E7 full run (S1+S5+S7) + E5 final decoder (90 wells) | 0.646 | 0.6463 |
+| E9 A1: colour_rows + teammate c5 filter, keep 0.15, E7 maps | 0.741 | 0.6830 |
+| **E9 B: colour_rows + filter retrained on our 90 wells, keep 0.15, E7 maps** | 0.732 | **0.6942** |
+
+Local CV from E7 on = 90 E5 val wells (60 b12 + 30 b11), well mean.
+
+## Leaderboard history
+| Date | Submission | Local | Public LB |
+|---|---|---|---|
+| 2026-11-21 | Host baseline (unchanged output) | 0.4323 (b12) | 0.4161 |
+| 2026-12-03 | E7 full run + final decoder | 0.646 | 0.6463 |
+| 2026-12-03 | E9 A1 (teammate c5 filter) | 0.741 | 0.6830 |
+| 2026-12-03 | E9 B (filter retrained on our wells) | 0.732 | **0.6942** |
+
+Decoder changes: local ≈ LB. Filter: local overestimates LB by ~0.04–0.06.
 
 ## Experiment log
 | # | Name | Date | Status | CV | LB | Key takeaway |
 |---|---|---|---|---|---|---|
-| 1 | Host baseline + ROGII-1 minimal adaptations | 2026-11-26 | v1 cancelled by user; profile done (bf16 on T4 → fp16 fix, ~1.6×); v2 smoke OK; v2 full run 1 died in epoch 11 (out of RAM) → memmap fix `[E1v2-mem]`, not re-run yet | — | — | Crops of two epochs in RAM (16.8 GB) is too much on Kaggle |
+| 1 | Host baseline + ROGII-1 minimal adaptations | 2026-11-26/27 | v1 cancelled; profile (bf16 on T4 → fp16, ~1.6×); v2 smoke OK; v2 run 1 died epoch 11 (two crop pools in RAM) → memmap; full_11h50 (47 epochs, mode-weighted, zone crops) died of OOM at epoch 44 after 6.9 h (RAM +0.47 GB/epoch) | b12 0.4838 (ep43) | — | Project RAM to the end of the run; cgroup, not psutil; checkpoint every epoch |
+| 2 | Linking parameter tuning (CPU, ep43 weights) | 2026-11-28 | done, 7.8 CPU h | 0.4953 → 0.5106 (90 wells) | — | Only THRESHOLD 0.35 + DX_BASE 60 help; missed unchanged; maps not saved |
+| 3 | Viterbi curve decoder (CPU, ep43) | 2026-11-29 | done (v1) | 0.5945 vs 0.5597 (50 wells) | — | Missed 2.06 → 1.51, spurious 1.17 → 2.31; best of 14 configs (selection bias) |
+| 4 | Pretrained encoder U-Net | 2026-11-30 | smoke OK (v1 misaligned-address crash fixed) | val 0.4612 (5 wells, 3 epochs) | — | Full run: add E3 decoder + save prob maps |
+| 5 | Decoder and TTA improvements (CPU) | 2026-11-30/12-01 | done (on E6 S0a maps, DEV/CONFIRM split) | E3 default 0.5204 → final 0.6047 | — | Only #15 (MIN_TRACK 1200, ACCEPT 12, DX_BASE 90) helps; ROGII-1 decoder tricks and TTA don't; oracle 0.679 |
+| 6 | Training screens (GPU) | 2026-12-01 | done, 11 runs, 10.5 GPU h | all within seed noise (DEV 0.016) | — | Nothing passes; keep S1 decoy, S5 thin GT, S7 photometric; RAM +0.3–1.1 GB/epoch in every run |
+| 7 | Full run S1+S5+S7 + final decoder | 2026-12-01 | done, 7.55 h (train 4.15 h, test 3.04 h), RAM slope −0.01 GB/epoch | 0.646 (90 wells) | 0.6463 | Leak = glibc malloc retention; fixed by mallopt/malloc_trim/persistent DP threads/worker recycling. Local ≈ LB |
+| 8 | Representation ceiling test (CPU) | 2026-12-01 | done, 3 kernels | GT mask 0.811, thin GT 0.851 | — | >8-curve windows stay 0.45–0.59; C2 (slope/crossing head) rejected; C1 tracer undecided (geometric stand-in too weak) |
+| 9 | Teammate colour_rows + LightGBM filter on E7 maps (CPU) | 2026-12-02/03 | done; test v1 deadlocked (fork after OpenMP), v2 OK | A1 0.741, B 0.732 | A1 0.6830, **B 0.6942** | Filter is the gain; it must be trained on our own maps; filter local overestimates LB by ~0.04–0.06 |
+| 10 | colour_rows tuning + miss analysis (CPU) | 2026-12-03 | in progress | — | — | — |
 
 ## Known baselines (from AGENTS.md)
 - Official U-Net + skeleton linking baseline ≈ 0.42 public (one training batch). More batches help.

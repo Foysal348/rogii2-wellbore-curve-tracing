@@ -1,0 +1,104 @@
+--- S0a
++++ S2
+@@ -2,3 +2,3 @@
+ # [E6] Experiment 6 training screen: run tag and seed (the only line that differs between S0a and S0b)
+-E6_RUN, E6_SEED = "S0a", 0
++E6_RUN, E6_SEED = "S2", 0
+ import json, os, sys, time, zipfile, zlib, subprocess
+@@ -169,2 +169,77 @@
+ 
++# [E6-S2] begin
++# hard-well oversampling (23rd place): hardness = GT crossings + near-parallel pairs, from the train CSV curves
++def gt_rows(curves):
++    """GT polylines (list of [[x, y], ..., None, ...]) -> list of dict(ymin, x, pieces):
++    x = dense float32 array over rows ymin..ymax (x of the curve per row, NaN where the curve has a null gap),
++    pieces = the continuous point lists (float32 (n, 2) x, y) for rasterising."""
++    out = []
++    for c in curves:
++        pieces, cur = [], []
++        for q in c:
++            if q is None:
++                if cur: pieces.append(np.asarray(cur, np.float32))
++                cur = []
++            else: cur.append(q[:2])
++        if cur: pieces.append(np.asarray(cur, np.float32))
++        ys_all, xs_all = [], []
++        for P in pieces:
++            if len(P) == 1:
++                ys_all.append(np.rint(P[:, 1]).astype(np.int64)); xs_all.append(P[:, 0].astype(np.float64)); continue
++            y0s, y1s, x0s, x1s = P[:-1, 1].astype(np.float64), P[1:, 1].astype(np.float64), P[:-1, 0].astype(np.float64), P[1:, 0].astype(np.float64)
++            n = (np.abs(np.rint(y1s) - np.rint(y0s))).astype(np.int64) + 1
++            seg = np.repeat(np.arange(len(n)), n); k = np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n)
++            t = np.where(n[seg] > 1, k / np.maximum(n[seg] - 1, 1), 0.0)
++            ys_all.append(np.rint(y0s[seg] + (y1s[seg] - y0s[seg]) * t).astype(np.int64)); xs_all.append(x0s[seg] + (x1s[seg] - x0s[seg]) * t)
++        if not ys_all: continue
++        y = np.concatenate(ys_all); x = np.concatenate(xs_all)
++        uy, inv = np.unique(y, return_inverse=True); ux = np.bincount(inv, weights=x) / np.bincount(inv)
++        dense = np.full(int(uy[-1] - uy[0]) + 1, np.nan, np.float32); dense[uy - uy[0]] = ux
++        out.append(dict(ymin=int(uy[0]), x=dense, pieces=pieces))
++    return out
++
++def pair_stats(rows, near=15.0, run=200, stride=1, side_min=2.0, max_step=20, want_pts=False):
++    """Crossings and near-parallel pairs of a well's GT curves (gt_rows output).
++    crossing = the side of curve a vs curve b (|dx| >= side_min) changes between two rows <= max_step apart;
++    near-parallel pair = a pair with a run of >= run consecutive rows with |dx| < near.
++    Returns (n_crossings, n_near_parallel_pairs, points (k, 2) float32 [y, x]) - points of the crossings and of both
++    curves along the near-parallel runs (every 2nd row), only if want_pts."""
++    nc, npar, pts = 0, 0, []
++    for i in range(len(rows)):
++        a = rows[i]; ya0, ya1 = a["ymin"], a["ymin"] + len(a["x"]) - 1
++        for j in range(i + 1, len(rows)):
++            b = rows[j]; yb0, yb1 = b["ymin"], b["ymin"] + len(b["x"]) - 1
++            lo, hi = max(ya0, yb0), min(ya1, yb1)
++            if hi - lo < 2: continue
++            xa = a["x"][lo - ya0:hi - ya0 + 1:stride]; xb = b["x"][lo - yb0:hi - yb0 + 1:stride]
++            d = xa - xb; ok = ~np.isnan(d); yy = lo + stride * np.arange(len(d))
++            v = np.flatnonzero(ok & (np.abs(np.nan_to_num(d)) >= side_min))
++            if len(v) > 1:
++                sd = np.sign(d[v]); ch = np.flatnonzero((sd[1:] != sd[:-1]) & ((v[1:] - v[:-1]) * stride <= max_step))
++                nc += len(ch)
++                if want_pts:
++                    for k in ch:
++                        m = (v[k] + v[k + 1]) // 2
++                        xm = np.nanmean([xa[v[k]], xa[v[k + 1]], xb[v[k]], xb[v[k + 1]]])
++                        pts.append((yy[m], xm))
++            close = np.flatnonzero(ok & (np.abs(np.nan_to_num(d, nan=1e9)) < near))
++            if len(close):
++                found = False
++                for r in np.split(close, np.flatnonzero(np.diff(close) > 1) + 1):
++                    if (r[-1] - r[0] + 1) * stride >= run:
++                        found = True
++                        if want_pts:
++                            s = r[::max(1, 2 // stride)]
++                            pts += list(zip(yy[s], xa[s])) + list(zip(yy[s], xb[s]))
++                if found: npar += 1
++    P = np.asarray(pts, np.float32).reshape(-1, 2) if want_pts else np.zeros((0, 2), np.float32)
++    return nc, npar, P
++def _hardness(p):
++    out = {}
++    for ch in pd.read_csv(find(f"train_curves_{p}.csv"), usecols=["id", "curves"], dtype={"id": str}, chunksize=100):
++        for i, s in zip(ch["id"], ch["curves"]):
++            if i in PART_OF:
++                nc, npar, _ = pair_stats(gt_rows(json.loads(s)), stride=2); out[i] = nc + npar
++    return out
++# [E6-S2] end
+ def crops_of(wid, ep=0):
+@@ -307,3 +382,17 @@
+ print("[E1v3-mode] train mix:", _trs.round(3).to_dict(), "| test mix:", _tes.round(3).to_dict(), flush=True)
+-EPOCH_IDS = [list(_r.choice(_all, TRAIN_WELLS, replace=False, p=_w)) for e in range(EPOCHS)]
++# [E6-S2] begin
++_t = time.time()
++with Pool(PROCS) as _p: E6_HARD = {k: v for d in _p.map(_hardness, sorted(set(PART_OF.values()))) for k, v in d.items()}
++_h = np.array([E6_HARD.get(i, 0) for i in _all], float); _thr = np.quantile(_h, 0.8)
++_wh = _w * np.where(_h >= _thr, 2.0, 1.0); _wh = _wh / _wh.sum()      # factor 2 above the q0.8 threshold, times the mode weights
++print(f"[E6-S2] hardness of {len(E6_HARD)} wells in {time.time() - _t:.0f} s | mean {_h.mean():.2f}, q0.5 {np.quantile(_h, 0.5):.0f}, q0.8 {_thr:.0f}, max {_h.max():.0f} | "
++      f"{int((_h >= _thr).sum())} hard wells", flush=True)
++def _draw():
++    """1/3 of the epoch's wells plain mode-weighted, 2/3 with the hardness factor (without replacement over both parts)"""
++    a = list(_r.choice(_all, TRAIN_WELLS // 3, replace=False, p=_w))
++    p2 = _wh * ~np.isin(_all, a); p2 = p2 / p2.sum()
++    return a + list(_r.choice(_all, TRAIN_WELLS - len(a), replace=False, p=p2))
++EPOCH_IDS = [_draw() for e in range(EPOCHS)]
++print(f"[E6-S2] epoch-1 share of hard wells: {np.mean([E6_HARD.get(i, 0) >= _thr for i in EPOCH_IDS[0]]):.3f} (pool {np.mean(_h >= _thr):.3f})", flush=True)
++# [E6-S2] end
+ print("[E1v3-mode] epoch-1 mix:", pd.Series([_grp(MODE_OF[i]) for i in EPOCH_IDS[0]]).value_counts(normalize=True).round(3).to_dict(), flush=True)

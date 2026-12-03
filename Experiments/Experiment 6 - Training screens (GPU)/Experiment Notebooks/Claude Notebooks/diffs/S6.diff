@@ -1,0 +1,155 @@
+--- S0a
++++ S6
+@@ -2,3 +2,3 @@
+ # [E6] Experiment 6 training screen: run tag and seed (the only line that differs between S0a and S0b)
+-E6_RUN, E6_SEED = "S0a", 0
++E6_RUN, E6_SEED = "S6", 0
+ import json, os, sys, time, zipfile, zlib, subprocess
+@@ -169,2 +169,101 @@
+ 
++# [E6-S6] begin
++# GT polylines of every training well of the run, read once from the train CSVs (workers load them per well)
++def gt_rows(curves):
++    """GT polylines (list of [[x, y], ..., None, ...]) -> list of dict(ymin, x, pieces):
++    x = dense float32 array over rows ymin..ymax (x of the curve per row, NaN where the curve has a null gap),
++    pieces = the continuous point lists (float32 (n, 2) x, y) for rasterising."""
++    out = []
++    for c in curves:
++        pieces, cur = [], []
++        for q in c:
++            if q is None:
++                if cur: pieces.append(np.asarray(cur, np.float32))
++                cur = []
++            else: cur.append(q[:2])
++        if cur: pieces.append(np.asarray(cur, np.float32))
++        ys_all, xs_all = [], []
++        for P in pieces:
++            if len(P) == 1:
++                ys_all.append(np.rint(P[:, 1]).astype(np.int64)); xs_all.append(P[:, 0].astype(np.float64)); continue
++            y0s, y1s, x0s, x1s = P[:-1, 1].astype(np.float64), P[1:, 1].astype(np.float64), P[:-1, 0].astype(np.float64), P[1:, 0].astype(np.float64)
++            n = (np.abs(np.rint(y1s) - np.rint(y0s))).astype(np.int64) + 1
++            seg = np.repeat(np.arange(len(n)), n); k = np.arange(n.sum()) - np.repeat(np.cumsum(n) - n, n)
++            t = np.where(n[seg] > 1, k / np.maximum(n[seg] - 1, 1), 0.0)
++            ys_all.append(np.rint(y0s[seg] + (y1s[seg] - y0s[seg]) * t).astype(np.int64)); xs_all.append(x0s[seg] + (x1s[seg] - x0s[seg]) * t)
++        if not ys_all: continue
++        y = np.concatenate(ys_all); x = np.concatenate(xs_all)
++        uy, inv = np.unique(y, return_inverse=True); ux = np.bincount(inv, weights=x) / np.bincount(inv)
++        dense = np.full(int(uy[-1] - uy[0]) + 1, np.nan, np.float32); dense[uy - uy[0]] = ux
++        out.append(dict(ymin=int(uy[0]), x=dense, pieces=pieces))
++    return out
++
++def pair_stats(rows, near=15.0, run=200, stride=1, side_min=2.0, max_step=20, want_pts=False):
++    """Crossings and near-parallel pairs of a well's GT curves (gt_rows output).
++    crossing = the side of curve a vs curve b (|dx| >= side_min) changes between two rows <= max_step apart;
++    near-parallel pair = a pair with a run of >= run consecutive rows with |dx| < near.
++    Returns (n_crossings, n_near_parallel_pairs, points (k, 2) float32 [y, x]) - points of the crossings and of both
++    curves along the near-parallel runs (every 2nd row), only if want_pts."""
++    nc, npar, pts = 0, 0, []
++    for i in range(len(rows)):
++        a = rows[i]; ya0, ya1 = a["ymin"], a["ymin"] + len(a["x"]) - 1
++        for j in range(i + 1, len(rows)):
++            b = rows[j]; yb0, yb1 = b["ymin"], b["ymin"] + len(b["x"]) - 1
++            lo, hi = max(ya0, yb0), min(ya1, yb1)
++            if hi - lo < 2: continue
++            xa = a["x"][lo - ya0:hi - ya0 + 1:stride]; xb = b["x"][lo - yb0:hi - yb0 + 1:stride]
++            d = xa - xb; ok = ~np.isnan(d); yy = lo + stride * np.arange(len(d))
++            v = np.flatnonzero(ok & (np.abs(np.nan_to_num(d)) >= side_min))
++            if len(v) > 1:
++                sd = np.sign(d[v]); ch = np.flatnonzero((sd[1:] != sd[:-1]) & ((v[1:] - v[:-1]) * stride <= max_step))
++                nc += len(ch)
++                if want_pts:
++                    for k in ch:
++                        m = (v[k] + v[k + 1]) // 2
++                        xm = np.nanmean([xa[v[k]], xa[v[k + 1]], xb[v[k]], xb[v[k + 1]]])
++                        pts.append((yy[m], xm))
++            close = np.flatnonzero(ok & (np.abs(np.nan_to_num(d, nan=1e9)) < near))
++            if len(close):
++                found = False
++                for r in np.split(close, np.flatnonzero(np.diff(close) > 1) + 1):
++                    if (r[-1] - r[0] + 1) * stride >= run:
++                        found = True
++                        if want_pts:
++                            s = r[::max(1, 2 // stride)]
++                            pts += list(zip(yy[s], xa[s])) + list(zip(yy[s], xb[s]))
++                if found: npar += 1
++    P = np.asarray(pts, np.float32).reshape(-1, 2) if want_pts else np.zeros((0, 2), np.float32)
++    return nc, npar, P
++import pickle, cv2
++from multiprocessing import Value
++E6_GT_DIR = "/kaggle/temp/e6_gt" if os.path.isdir("/kaggle") else "e6_gt"
++def _gt_cache(args):
++    """GT polylines of the given wells of one batch -> E6_GT_DIR/<id>.pkl (gt_rows + hard points)"""
++    p, want = args; want = set(want); os.makedirs(E6_GT_DIR, exist_ok=True); n = 0
++    for ch in pd.read_csv(find(f"train_curves_{p}.csv"), usecols=["id", "curves"], dtype={"id": str}, chunksize=100):
++        for i, s in zip(ch["id"], ch["curves"]):
++            if i not in want: continue
++            rows = gt_rows(json.loads(s)); hard = pair_stats(rows, want_pts=True)[2]
++            pickle.dump(dict(rows=rows, hard=hard), open(f"{E6_GT_DIR}/{i}.pkl", "wb")); n += 1
++    return n
++def _gt_load(wid):
++    try: return pickle.load(open(f"{E6_GT_DIR}/{wid}.pkl", "rb"))
++    except (OSError, EOFError, pickle.UnpicklingError): return dict(rows=[], hard=np.zeros((0, 2), np.float32))
++# [E6-S6] end
++# [E6-S6] begin
++# crossing-weighted loss (23rd place): label bit 1 = within 6 px of a GT crossing / near-parallel pair
++def hard_mask(pts, y0, x0, h, w, radius=6):
++    """[S6] 1 within `radius` px of the given hard points (GT crossings / near-parallel runs), crop coordinates"""
++    import cv2
++    out = np.zeros((h, w), np.uint8)
++    if len(pts) == 0: return out
++    m = (pts[:, 0] >= y0 - radius) & (pts[:, 0] < y0 + h + radius) & (pts[:, 1] >= x0 - radius) & (pts[:, 1] < x0 + w + radius)
++    if not m.any(): return out
++    big = np.zeros((h + 2 * radius, w + 2 * radius), np.uint8)
++    q = np.rint(pts[m] - np.array([y0 - radius, x0 - radius], np.float32)).astype(np.int64)
++    q = q[(q[:, 0] >= 0) & (q[:, 0] < big.shape[0]) & (q[:, 1] >= 0) & (q[:, 1] < big.shape[1])]
++    big[q[:, 0], q[:, 1]] = 1
++    big = cv2.dilate(big, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * radius + 1, 2 * radius + 1)))
++    return big[radius:radius + h, radius:radius + w]
++# [E6-S6] end
+ def crops_of(wid, ep=0):
+@@ -189,2 +288,3 @@
+     lo, hi = int(yy.min()), int(yy.max())
++    GH = _gt_load(wid)["hard"]   # [E6-S6]
+     for t in range(CROPS):
+@@ -200,2 +300,3 @@
+         xs_[t, :h, :w_] = X[y0:y0 + h, x0:x0 + w_]; ys_[t, :h, :w_] = M[y0:y0 + h, x0:x0 + w_]
++        ys_[t, :h, :w_] |= hard_mask(GH, y0, x0, h, w_, 6) << 1   # [E6-S6] bit 1: hard region
+     return xs_, ys_
+@@ -310,2 +411,8 @@
+ print("distinct wells seen over all epochs:", len(set(sum(EPOCH_IDS, []))), "of", len(_all))
++# [E6-S6] begin
++_need = sorted(set(sum(EPOCH_IDS, []))); _t = time.time()
++with Pool(PROCS) as _p:
++    _n = sum(_p.map(_gt_cache, [(p, [i for i in _need if PART_OF[i] == p]) for p in sorted(set(PART_OF[i] for i in _need))]))
++print(f"[E6-S6] GT polylines of {_n} / {len(_need)} training wells cached in {time.time() - _t:.0f} s", flush=True)
++# [E6-S6] end
+ ids = EPOCH_IDS[0]
+@@ -315,3 +422,3 @@
+ Xtr, Ytr = crop_buffer(0, len(ids), "r")
+-print(f"{len(Xtr)} crops from {len(ids)} wells in {time.time() - t0:.0f} s | curve pixels: {float(np.mean(Ytr)):.3f}")
++print(f"{len(Xtr)} crops from {len(ids)} wells in {time.time() - t0:.0f} s | curve pixels: {float(np.mean(Ytr & 1)):.3f} | [E6-S6] hard-region pixels: {float(np.mean(Ytr >> 1)):.4f}")
+ ## cell 10
+@@ -364,6 +471,6 @@
+ 
+-def loss_fn(logits, y):
++def loss_fn(logits, y, wt=None):   # [E6-S6] per-pixel BCE weight
+     logits = logits.float(); p = torch.sigmoid(logits)
+     inter = (p * y).sum((1, 2, 3)); dice = 1 - (2 * inter + 1) / (p.sum((1, 2, 3)) + y.sum((1, 2, 3)) + 1)
+-    return F.binary_cross_entropy_with_logits(logits, y, pos_weight=pos_weight) + dice.mean()
++    return F.binary_cross_entropy_with_logits(logits, y, weight=wt, pos_weight=pos_weight) + dice.mean()   # [E6-S6]
+ 
+@@ -395,5 +502,6 @@
+         x = torch.from_numpy(Xtr[idx]).to(dev).permute(0, 3, 1, 2).float() / 255
+-        y = torch.from_numpy(Ytr[idx]).to(dev).float().unsqueeze(1)
+-        if rng.random() < .5: x, y = x.flip(3), y.flip(3)                       # augmentation: flips and brightness
+-        if rng.random() < .5: x, y = x.flip(2), y.flip(2)
++        yb = torch.from_numpy(Ytr[idx]).to(dev).unsqueeze(1)                              # [E6-S6] bit 0 label, bit 1 hard region
++        y = (yb & 1).float(); wt = 1.0 + 2.0 * ((yb >> 1) & 1).float()                  # [E6-S6] weight 1 + alpha (alpha 2)
++        if rng.random() < .5: x, y, wt = x.flip(3), y.flip(3), wt.flip(3)       # [E6-S6] weight flipped with the label
++        if rng.random() < .5: x, y, wt = x.flip(2), y.flip(2), wt.flip(2)       # [E6-S6]
+         x = (x * (0.85 + 0.3 * torch.rand(len(x), 1, 1, 1, device=dev))).clamp_(0, 1)
+@@ -401,3 +509,3 @@
+         logits = model(x)
+-        loss = loss_fn(logits, y)
++        loss = loss_fn(logits, y, wt)   # [E6-S6]
+         opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.step(opt); scaler.update(); sched.step()

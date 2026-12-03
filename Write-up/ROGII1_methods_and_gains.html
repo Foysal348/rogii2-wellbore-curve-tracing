@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>ROGII-1 পদ্ধতি ও লাভ</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm 14mm 12mm; }
+  :root { --ink:#1b1f24; --muted:#5a6270; --line:#c9ced6; --head:#eef1f5; --acc:#1f5fa8; --warn:#9a3b00; }
+  body { font-family: 'Nirmala UI','Noto Sans Bengali','Vrinda',sans-serif; color:var(--ink); background:#fff; font-size:10.2pt; line-height:1.5; }
+  h1 { font-size:19pt; color:var(--acc); margin:0 0 4px 0; }
+  h2 { font-size:14pt; color:var(--acc); border-bottom:2px solid var(--acc); padding-bottom:2px; margin-top:22px; page-break-after:avoid; }
+  h3 { font-size:11.5pt; margin:14px 0 4px 0; page-break-after:avoid; }
+  p { margin:5px 0; }
+  .sub { color:var(--muted); font-size:9.5pt; }
+  table { border-collapse:collapse; width:100%; margin:6px 0 10px 0; }
+  th, td { border:1px solid var(--line); padding:3px 5px; vertical-align:top; }
+  th { background:var(--head); text-align:left; }
+  table.big { font-size:8.3pt; line-height:1.38; }
+  table.big td:nth-child(1){ width:6%; white-space:nowrap; }
+  table.big td:nth-child(2){ width:13%; }
+  table.big td:nth-child(3){ word-break:break-word; }
+  table.big td:nth-child(5){ width:10%; font-size:7.6pt; color:var(--muted); word-break:break-all; }
+  tr { page-break-inside:avoid; }
+  .box { border:1px solid var(--line); border-left:4px solid var(--acc); background:#f7f9fc; padding:6px 10px; margin:8px 0; }
+  .honest { border-left-color:var(--warn); background:#fff7f2; }
+  ul { margin:4px 0 6px 18px; padding:0; }
+  li { margin:2px 0; }
+  code { font-family:Consolas,monospace; font-size:9pt; }
+  .nb { white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<h1>ROGII-1 (Wellbore Geology Prediction): প্রতিটি দলের পদ্ধতি, মাপা লাভ, এবং ROGII-2-এর জন্য শিক্ষা</h1>
+<p class="sub">উৎস: <code>Resources/ROGII1_writeups/</code>-এর ৬৫টি write-up, প্রতিটি শুরু থেকে শেষ পর্যন্ত পড়া হয়েছে (মোট ১৬,৪২১ লাইন)। সারাংশ ফাইল (writeups_summary, techniques_catalog, deep_dive) ব্যবহার করা হয়নি। সব সংখ্যা write-up থেকে হুবহু নেওয়া; কোনো সংখ্যা অনুমান করা হয়নি। RMSE ft এককে, কম মানে ভালো। "CV" = দলের নিজস্ব well-grouped OOF, "pub" = public LB (~৫২ well), "priv" = private LB (~১৪৮ well)।</p>
+
+<div class="box"><b>প্রেক্ষাপট:</b> ROGII-1 ছিল একটি horizontal well-এর <i>একটি মাত্র</i> TVT trajectory-র লুকানো অংশ predict করা, metric pooled row RMSE। ROGII-2 (আমাদের) হলো একটা image-এ একাধিক curve খুঁজে বের করা। তাই এখানে "analogous" মানে কাঠামোগত মিল (path হারানো, ambiguous mode বাছাই, window জোড়া লাগানো), হুবহু একই সমস্যা নয়। যেখানে মিল নেই সেখানে স্পষ্ট করে বলা হয়েছে।</div>
+
+<h2>১. প্রতিযোগী-ভিত্তিক সারণি: পদ্ধতি → মাপা পরিবর্তন</h2>
+<p class="sub">স্থান অনুসারে সাজানো। "priv" কলামে দলের official final private score; write-up-এ না থাকলে তাই লেখা। ফাইল কলামে write-up ফাইলের prefix।</p>
+
+<table class="big" style="table-layout:fixed"><colgroup><col style="width:6%"><col style="width:13%"><col style="width:9%"><col style="width:62%"><col style="width:10%"></colgroup>
+<tr><th>স্থান</th><th>দল</th><th>Final priv</th><th>পদ্ধতি → মাপা পরিবর্তন (write-up-এর সংখ্যা)</th><th>ফাইল</th></tr>
+
+<tr><td>1</td><td>Ruby</td><td>5.639</td><td>2D alignment U-Net (ConvNeXt-S, LayerNorm→BatchNorm), CE + Huber + GR penalty loss। PF feature যোগ: CV 7.7→6.7 (প্রথম দিকে; পরে শক্তিশালী backbone ও augmentation-এর পর আর লাভ নেই)। XY-neighbor channel: CV ~0.3 উন্নতি কিন্তু public খারাপ। Ensemble: CV 4.627 / pub 5.980 / priv 5.639; একক default model 0719_V1: CV 5.09 / priv 6.130; +XY 0724_V1: CV 4.86 / priv 5.831। PF একা CV ~7.4; XY একা CV ~11.4 (LB 12.9)। কাজ করেনি: transformer backbone, synthetic-এ আগে pretrain (joint training ভালো), বড় model/resolution, খারাপ-label well বাদ দেওয়া।</td><td>0001_733220</td></tr>
+
+<tr><td>2</td><td>Bilzard</td><td>5.802</td><td>AnchorCNN: প্রতিটি (MD,TVT) anchor থেকে P(dTVT|TVT), DP দিয়ে exact expected path। Synthetic: 54 master typewell × real trajectory pool × residual bank। 32ft grid ×15 ckpt: OOF 5.624 / priv 6.126 → +MD-phase TTA8: 5.417 / 6.078 → 16ft grid ×TTA8: 5.348 / 5.882 → final (dz_layer head + 16ft): OOF 5.140 / priv 5.802। Viterbi/mode-tracking decoder সবসময় expectation-এর চেয়ে খারাপ (সংখ্যা নেই)। 1024-path rollout + reranker ও GRPO: overfit, DP-কে হারাতে পারেনি। Leave-largest-contribution-out test দিয়ে model বাছাই।</td><td>0002_733432</td></tr>
+
+<tr><td>3</td><td>tereka, Takoi</td><td>5.836</td><td>HMM + PF + 2 NN + Adaptive 1D SDF, BiLSTM SoftMax gate। 3-family HMM mix: OOF 6.0492→5.9703; HMMPF 5.6648→5.6155। Last-PS NN RMSE→Gaussian NLL: 5.4176→5.3645। SoftMax gate 5.2797 বনাম unconstrained refiner 5.4023 (৫ fold-এই হারে)। 3→5 split: priv 5.903→5.836, CV 5.3069→5.2884। Sibling-lateral HMM (অন্য branch): priv 5.817→5.691; prefix rate window 30→256 row: priv 5.854→5.812; RB-PF bias: 5.691→5.688; fold-specific reference pool: 5.726→5.718।</td><td>0003_733319</td></tr>
+
+<tr><td>4</td><td>alijs, Arunodhayan, James Day, lightsource</td><td>5.870</td><td>Ridge blend: James CV 5.143/priv 5.730, Lightsource 5.570/7.045, Alijs 7.035/9.138, ensemble 4.998/5.870। James: synthetic pretrain CV 8.2→6.7 (early); topography ensemble (vision ছাড়া) priv 12.6→10.8; MTP 3 trajectory; TTA: vertical flip CV −0.13, quarter re-anchoring CV −0.18 (50% re-anchor private খারাপ); blend 5.2013→5.1428। Arunodhayan SDF: zero-crossing বনাম soft decode −1.70; equal-weight ensemble −0.43; full canvas no crop −0.39; hflip −0.30; Optuna loss −0.16; geo_plane pretrain −0.15। খারাপ: prefix-fraction sampling +0.357, vflip p0.5 +0.325, mixup p0.5 +0.154, hard-well mining +0.15…+0.53, fitted weights +0.079/+0.122। Lightsource: chunk re-anchoring (500–950ft)।</td><td>0004_733480</td></tr>
+
+<tr><td>5</td><td>daimaru</td><td>নির্দিষ্ট নয় (শেষ সারির জমা: 5.887–5.993)</td><td>TVT×MD image CNN (MaxViT/EffNetV2/HRNet), SDF + row-classification head; latent-geology synthetic GR। Auxiliary "TVT×GR chart" loss: ~0.1 ft। Synthetic-only: CV 6.250 / pub 7.186 / priv 6.342; fine-tune: OOF 4.844 / pub 5.600 / priv 5.835 (FT OOF-public-এ ~1.5 ft, private-এ মাত্র ~0.5 ft)। +neighbor channel CV 4.940→4.882; MaxViT-base CV 4.844 (priv 5.835 হতো, সময়মতো জমা হয়নি)। বড় canvas re-inference: |rel TVT|>55ft হলে ±96ft canvas-এ আবার চালানো (সংখ্যা নেই)। কাজ করেনি: ভিন্ন seed, সূক্ষ্ম MD।</td><td>0005_733522</td></tr>
+
+<tr><td>6</td><td>k256.dev</td><td>5.984</td><td>91টি PF candidate, attention "row-level bagging" ensembler। 1→3 input: CV 8.64→7.90 (priv 8.163→7.729); fixed-lag smoother: CV 7.80→7.50, priv 7.804→7.404; self+neighbor GR reference: CV 6.98, priv 7.112; GR-free physical prior PF-এ: CV 6.50, priv 6.67; 30 candidate ensembler: CV 5.94, priv 6.382; feature-combine 5.75/6.166; full smoothing 5.70/6.097; +৫টি decorrelated PF: 5.587/5.997; +dec10/tw-affine: 5.458/5.984। De-shrink gain 1.03: CV −0.015। খারাপ: well-constant shift OOF −0.075 → LB +0.184; PF-ছাড়া U-Net LB 9.46; reversed-well augmentation শক্তিশালী engine-এ +0.2।</td><td>0006_733226</td></tr>
+
+<tr><td>7</td><td>Gaopeng Ren, eijixxx</td><td>6.057 (v9)</td><td>HMM 5.676 → learned emission 5.301 → UNet refiner 5.209 → gated hedge 5.2025। Refiner naive-ভাবে নিজের training well-এ 3.20 কিন্তু held-out-এ 9.34 (copy করে); সমাধান: ~6000 synthetic well-এ বানানো ভুলের উপর pretrain। Disagreement-gated hedges: pooled 0.006, near-end 0.013। Runtime: numba forward-backward 25s→12s/decode। Local CV v18 5.083 বনাম v9 5.203; private-এ v9 সবচেয়ে খারাপ (6.057 বনাম 6.009–6.015)।</td><td>0007_733154</td></tr>
+
+<tr><td>8</td><td>Sergey Bryansky, Andrey Chankin, yuto083</td><td>উল্লেখ নেই</td><td>Andrey: ২০ PF bank + segment ranker, OOF 5.70874; W256 oracle (20 PF) 1.277। Yuto U-Net: error decomposition oracle—per-well linear trend সরালে 6.44→3.33; synthetic surface generator zero-shot 7.62; synthetic 50% সবসময় মিশিয়ে fold f0 7.412→6.919, f1 6.758→6.496, f2 5.390→5.226; pretrain seed re-roll একটি fold 9.081→6.496; stratified+group blend 6.437→6.309; HMM blend LB −0.22…−0.28। খারাপ: per-well gate CV −0.148→LB +0.30; seed ensemble 8.365→8.410; row-shift TTA +0.05…+0.08; post-smoothing সর্বোচ্চ −0.014।</td><td>0008_733281</td></tr>
+
+<tr><td>8 pub / 86 priv</td><td>Asmartoctopus, Shrey Gandhi</td><td>উল্লেখ নেই (86th)</td><td>Semi-Markov beam decoder, geo=TVT+Z। Leak-free 773 well: 10.660→7.296। Drill-follow re-centre −0.672; consensus −0.291; tight rescue −0.560; canceller −0.492; family typewell −0.834 (factorial true −0.811); track8 −0.343; znorm true −0.399। Ablation: Cauchy emission সরালে +11.85, prior +3.94, TW_BLEND +1.45। Ungated family typewell LB 6.3→7.232। Neural corrector 10–27 ft (খারাপ)।</td><td>0008_734996</td></tr>
+
+<tr><td>9</td><td>Anil Ozturk, Ertuğrul Demir</td><td>6.251</td><td>Whole-well U-Net + autoregressive CNN-BiGRU (OOF 7.38) + HMM + beam + posterior fusion। Entropy-weighted TTA: wellunet 6.33→5.86, reliefunet ~6.0→5.86। Fold seed averaging ~−0.15। Banded NNLS (7 band) priv 6.251 বনাম plain NNLS 6.503 (যদিও public 5.435 বনাম 5.129)।</td><td>0009_733150</td></tr>
+
+<tr><td>10</td><td>Can</td><td>6.269</td><td>PF+HMM engine + LightGBM selector + U-Net + TCN। Ladder 5.8120→5.7189 (TCN −0.024, D2 −0.034, gated alpha −0.030, gain −0.006)। Neighbour stage CV 5.7544→5.5762 কিন্তু public 5.648→5.977 (2.95σ); বাদ দেয়, অথচ private 6.179 হতো। Retrieval oracle 2.60, objective বাছাই 7.09। Per-fold SD 0.28।</td><td>0010_733315</td></tr>
+
+<tr><td>11</td><td>IIDA</td><td>6.299</td><td>U-Net cost image + PF + GBDT, self-reference। CV 5.66। Self-reference ৫৪৮ well-এর ৬৪%-এ typewell-এর চেয়ে কাছে। পৃথক ablation সংখ্যা নেই।</td><td>0011_733305</td></tr>
+
+<tr><td>13</td><td>monnu</td><td>6.319</td><td>512×768 alignment image, 512-class CE, coherent decode। ConvNeXt একা CV 6.219/priv 6.931 → coherent decode 5.799/6.697 → synthetic+aug 5.534/6.181 → re-worked FT 5.268/6.451 → blend 5.097/6.319। Donor থেকে U=TVT+dZ ধার: 12.641→8.981। FT-এ synthetic মেশানো +0.228।</td><td>0013_733174</td></tr>
+
+<tr><td>14</td><td>Keith Tyser</td><td>6.329</td><td>Hierarchical U-Net stack + GBDT gate + seed direction। Seed-averaged direction priv 6.341→6.329, pub 6.102→6.004; CV 6.2518। Error decomposition 6.45→4.38 (constant)→3.16 (line)। Weakest-CV ridge (6.5478) priv-এ সেরা 6.266।</td><td>0014_733201</td></tr>
+
+<tr><td>17</td><td>Falcon</td><td>6.376</td><td>M1 GBDT CV 7.09/priv 7.827 → +M2 slope-integrating CNN 6.66/6.912 → +M3 600ft segment shift corrector 6.32/6.376। PF একা 11.08।</td><td>0017_733860</td></tr>
+
+<tr><td>18</td><td>yu4u</td><td>6.411</td><td>Chord-relative vertical axis (সবচেয়ে বড় lever), heatmap + DINOv3 detection head। Single CV 6.4→5.2; 4 model ensemble 4.91। কাজ করেনি: Hough/DP ridge decoding, multimodal posterior (CE-only, mixup)।</td><td>0018_733250</td></tr>
+
+<tr><td>19</td><td>ln, N. Churkin, kss, shuba, J. Jaeger</td><td>উল্লেখ নেই</td><td>৫ model + OT stacker। CNN+DP: cnn 10.4441 → dp0 8.0807 → dp 7.1965 → blend 6.9049। PF 10→128 seed: CV ~−0.5। Final ensemble CV 5.6।</td><td>0019_733969</td></tr>
+
+<tr><td>20</td><td>Yannan Chen</td><td>6.500</td><td>RAFT-refined GR↔typewell matcher (grtx)। RAFT: 7.55→5.94 (524 well উন্নত, 249 খারাপ)। Public: grtx 5.08 → +ancc 5.03 → +pfnet 4.90। Residual-on-PF-base ~1.5 ft। GPU PF OOF 9.77 বনাম built-in 14.35। CV↔priv corr +0.44, public↔priv −0.16।</td><td>0020_733845</td></tr>
+
+<tr><td>21</td><td>goonew</td><td>6.504</td><td>Ladder CV/priv: 10.988/10.763 → 6.511/7.506 → candidate scorer 6.331/7.049 → cost volume+FB 5.999/6.815 → reference diversify 5.189/6.557 → recombination 5.028/6.504। FB posterior mean −0.37; neighbour transfer 21.7→12.2; uncertainty-conditioned recombination −0.065 (unconditional −0.033)। CV 4.80 model priv 6.57।</td><td>0021_733190</td></tr>
+
+<tr><td>22</td><td>Ochir Dorzhiev ও দল</td><td>6.543</td><td>Public ladder 9.910→5.826 (dTVT-cumsum NN 9.693→8.896, PF 6.997, PF-as-input 6.719, fake-anchor 6.367)। Sibling table emission −0.78; NN channel −0.42; Q–HMM disagreement gate CV −0.052, LB −0.167। Ridge residual ≈ +1.0 LB। সেরা private 6.386 (বাছাই হয়নি)। Typewell editor self-blend 5.741 (−0.31)।</td><td>0022_733739</td></tr>
+
+<tr><td>23</td><td>dott, Jiwei Liu, Max Jeblick, E. R. de Andrade</td><td>6.729</td><td>Distributional U-Net core 6.1895/priv 6.985 → residual refiner 6.1273/6.918 → routed ensemble 6.0665/6.729।</td><td>0023_733135</td></tr>
+
+<tr><td>24</td><td>Silogram ও দল</td><td>6.576</td><td>2-phase SDF U-Net + PF/GBDT। Family A: OOF 5.954/priv 6.909; B: 5.596/6.576। corr(pub,priv) = −0.568। সবচেয়ে decorrelated member (corr ~0.74) ensemble খারাপ করে।</td><td>0024_733646</td></tr>
+
+<tr><td>25</td><td>Jin Niu</td><td>6.599</td><td>Candidate path CRF (OOF 5.805) + complementary blend 6.205 → base 5.732 → multiscale DCT residual 5.7318→5.7132।</td><td>0025_733598</td></tr>
+
+<tr><td>26</td><td>Tucker Arrants</td><td>6.60</td><td>Stacked U-Net (EffNetV2-L/XL/L2), re-feed k=3, synthetic pretrain। CV 5.038। Seed ensemble 0.2–0.6 ft। Neighbor prior channel CV 5.027 (বাদ দেয়; private-এ এটাই ভালো ছিল, সংখ্যা নেই)। GRU CV 7.8 এর নিচে যায়নি।</td><td>0026_733136</td></tr>
+
+<tr><td>27</td><td>Ryo Takaki</td><td>6.651</td><td>ConvNeXt U-Net soft-argmax + PF। Synthetic posterior × truth-band product fine-tune: public 7.931→5.747।</td><td>0027_733304</td></tr>
+
+<tr><td>29</td><td>Pavel</td><td>6.659 (বাছাই-না-করা সেরা 6.273)</td><td>325-path cascade। E224 5.6804/priv 6.388; semantic core 5.4090/6.371; 15-stage composite 5.0433/6.419; K=2 blend 5.1305/6.273; adaptive gate 5.0075/6.746। T4 determinism fix 0.752→0.383 RMS।</td><td>0029_733606</td></tr>
+
+<tr><td>31</td><td>Maciej Sypetkowski ও দল</td><td>6.763</td><td>Typewell 3-point median PF 9.7865→9.3029; FB level/deviation decomposition 7.3462→7.3136; dynamic segment ensemble 6.0253→5.8795।</td><td>0031_733711</td></tr>
+
+<tr><td>34</td><td>Angus Chang</td><td>উল্লেখ নেই</td><td>Pure physics: PF + tube-HMM। CV 6.0904। Student-t transition 0.20 ft; tube সরালে worst well 24.6→41.2।</td><td>0034_733182</td></tr>
+
+<tr><td>35</td><td>pay</td><td>6.826</td><td>HRNet-W18 + U-Net++ + GRU। GP prior ensemble CV ~0.2–0.3; Z-trend normalization search range 156.6→22.6 ft। Multi-trajectory head collapse।</td><td>0035_733326</td></tr>
+
+<tr><td>36</td><td>Chris Deotte</td><td>~6.8 (single 6.9)</td><td>Parent + 2D ResNet + persistent-datum HMM (hard branch commit) + GR shift: 5.758806→5.706354।</td><td>0036_733181</td></tr>
+
+<tr><td>38</td><td>Bingzheng Han, zl642</td><td>6.842</td><td>Geology prior 9.24 → +GR action 7.165; GBM-এ prior feature 9.24→8.36।</td><td>0038_733178</td></tr>
+
+<tr><td>~2000</td><td>TheOneTheOnly</td><td>9.52</td><td>Public-tuning: public 6.358→5.799 কিন্তু priv 9.443→9.520। Spatial partner (বাছাই হয়নি) priv 8.859। Partner gain: TCN +0.416, TabM +0.403, LGBM +0.163।</td><td>0040_733153</td></tr>
+
+<tr><td>51</td><td>nathanael rk</td><td>উল্লেখ নেই</td><td>Physics beam সেরা pub 7.1/priv 9.0; 1D-CNN single pub 6.2/priv 8.2। আর ablation সংখ্যা নেই।</td><td>0051_733242</td></tr>
+
+<tr><td>52</td><td>DECEM, hobezhang, Dylan Xue</td><td>7.087</td><td>Bank 9.147 → +STRIDE PF 8.107 → +RAFT-1D 7.913; raw 6.4720 + typed 6.4897 → 50/50 6.3603; bounded chain 6.4897→6.3756; final 6.115/7.087।</td><td>0052_733146</td></tr>
+
+<tr><td>53</td><td>Y. Kim</td><td>7.122</td><td>GR likelihood MLP priv 9.147→7.939; spatial prior 7.136; adaptive composite CV 6.554 → priv 9.804; ৫-family median priv 7.012।</td><td>0053_733234</td></tr>
+
+<tr><td>64</td><td>A. A. M. Diop, M. Metzo</td><td>7.338</td><td>PF 8.75 → hybrid score 8.16 → neighbor 7.46 → dilation 7.39। Particle 150→800: −13%।</td><td>0064_737618</td></tr>
+
+<tr><td>65</td><td>62326368</td><td>7.341</td><td>CNN 0.06 priv −0.059; disagreement amplitude −0.036; capped aligner −0.038।</td><td>0065_733240</td></tr>
+
+<tr><td>75</td><td>AyoGG</td><td>7.444</td><td>HMM/DP; AR(1) difference term −0.43; ৫-member ensemble CV 6.205→5.976, priv 7.752→7.444। Heavy-tail transition সব খারাপ।</td><td>2287_733163</td></tr>
+
+<tr><td>76</td><td>Coffeethefifth</td><td>উল্লেখ নেই</td><td>PF ~11→~7; step 4: 1–2 ft।</td><td>0076_733197</td></tr>
+
+<tr><td>78</td><td>Yuki_ARL</td><td>7.474</td><td>NSCDE: pool mean 10.642 → 7.7299 → 7.7077 → dip correction 7.3534; EMA −0.10; joint corrector −0.483।</td><td>0078_733493</td></tr>
+
+<tr><td>83</td><td>Ray ও দল</td><td>7.522</td><td>Bayesian GR posterior 7.3128→7.1109; public-best 8.522।</td><td>0083_733590</td></tr>
+
+<tr><td>85</td><td>Myo Min Htet ও দল</td><td>উল্লেখ নেই</td><td>Physics candidate + LightGBM + prefix calibration। কোনো সংখ্যা নেই।</td><td>0085_733754</td></tr>
+
+<tr><td>109</td><td>Vineet K Reddy</td><td>উল্লেখ নেই</td><td>Kriging-bounded 2nd-order DP; LOO 6.31–6.51, priv 7.47–8.15।</td><td>0109_733303</td></tr>
+
+<tr><td>130</td><td>Michael Timbs</td><td>7.855</td><td>Own-prefix reference −0.47; grid cell 0.5→0.0625 ft −0.42; FB smoother −0.31; dip persistence 8.7372→8.6018; redispersion −0.070। Holdout: CV gain 0.28 → vault −0.30।</td><td>0130_733172</td></tr>
+
+<tr><td>131</td><td>Will</td><td>7.860</td><td>Virtual PS recut 0→4: −0.086…−0.376; CV 8.225→7.159; ramp 0.044।</td><td>0131_733230</td></tr>
+
+<tr><td>140</td><td>Sergei, Kenneth Lie</td><td>7.900</td><td>8.856 → rate fix 8.395 → nearby surface 7.676 → V72 7.383/priv 8.199 → V96 7.133/7.900।</td><td>0140_733857</td></tr>
+
+<tr><td>142</td><td>ikgm</td><td>7.906</td><td>Surface LS field 7.44→7.24; jackknife averaging pub 7.346→6.928; GR common-error 6.96→6.85।</td><td>0142_734731</td></tr>
+
+<tr><td>147</td><td>Yanis Belami</td><td>উল্লেখ নেই</td><td>Low-rank DCT Ridge residual: OOF 6.368→6.275।</td><td>0147_733430</td></tr>
+
+<tr><td>158</td><td>stevenleehans</td><td>7.989</td><td>Winsorised blend CV −0.062; frozen 7.6421 বনাম refit 7.6854।</td><td>2055_733145</td></tr>
+
+<tr><td>162</td><td>Hawksartelier</td><td>8.009</td><td>Ladder 15.91 → 7.97 → 7.3812। Frozen-score bug।</td><td>0162_733169</td></tr>
+
+<tr><td>172</td><td>Haruki Kasamatsu ও দল</td><td>8.044</td><td>Peer reference PF 11.90977→11.41077; E16 +0.194; E19 +0.386; v19 priv 7.487।</td><td>9999_734458</td></tr>
+
+<tr><td>198</td><td>Vignesh A</td><td>8.147</td><td>Basis column 6.356→6.260; full retrain 80→100% well 0.18 ft।</td><td>9999_733374</td></tr>
+
+<tr><td>207</td><td>dragoshh1984</td><td>8.189</td><td>Gate 18 members 7.9649; drift corrector 7.9435→7.7647; posterior average 0.28।</td><td>0207_733420</td></tr>
+
+<tr><td>242</td><td>FX-6300</td><td>8.370 (v16 7.974)</td><td>AR(1) PF priv 9.651→9.088; azimuth 7.9508→7.9258।</td><td>0242_733781</td></tr>
+
+<tr><td>247</td><td>kunai</td><td>8.384</td><td>9.0348 → 8.9639 → 8.7902 → 8.5277 → 8.4213 → 8.4064।</td><td>0247_733289</td></tr>
+
+<tr><td>301</td><td>Akira Imae</td><td>8.570</td><td>PF_REPS 1→4 pub 6.503→6.467; drift calibration 6.467→6.381।</td><td>0301_745959</td></tr>
+
+<tr><td>352</td><td>yukiZ</td><td>উল্লেখ নেই</td><td>2-stage meta-classifier + 24 LGBM + 3 NN। সংখ্যা নেই।</td><td>0352_733162</td></tr>
+
+<tr><td>429</td><td>matcha110</td><td>8.861</td><td>Fold-safe EGFDU delta 9.9775→9.7080।</td><td>3581_733895</td></tr>
+
+<tr><td>496</td><td>Hi</td><td>8.983</td><td>bi-GRU −0.28; Z-wiggle −0.105; λ −0.13; datum features +0.197।</td><td>9999_734306</td></tr>
+
+<tr><td>544</td><td>quzhihang</td><td>9.064</td><td>PF + NCC + GBM। Ablation নেই।</td><td>0544_733218</td></tr>
+
+<tr><td>557</td><td>Naveen Venu Bagadi</td><td>9.030</td><td>Residual ensemble priv 9.468→9.030।</td><td>0557_733716</td></tr>
+
+<tr><td>608</td><td>Breno Brito, S. Mateus</td><td>9.155</td><td>35 draw: corr(pub,priv) −0.037। Spatial snap pub 12.999।</td><td>0608_733282</td></tr>
+
+<tr><td>4255</td><td>WOOSUNG YOON</td><td>12.016</td><td>15.565 → 13.413 → 12.060 → 12.016।</td><td>4255_733134</td></tr>
+
+<tr><td>অজানা</td><td>stefanoclss</td><td>উল্লেখ নেই</td><td>OOF 10.85→9.27; physics blend −1.46।</td><td>9999_733256</td></tr>
+
+<tr><td>অজানা</td><td>Enai</td><td>সেরা 13.592</td><td>Rollout 9.527, 20.72% row >10ft; selective 26.23% coverage।</td><td>9999_733549</td></tr>
+</table>
+
+<h2>২. সমস্যা → তারা কীভাবে সমাধান করেছে</h2>
+
+<h3>২.১ Fragmentation / path হারানো (drift, long-range accumulation)</h3>
+<ul>
+<li><b>পুরো well একসাথে decode</b>: 13th "coherent decode" (whole-well trajectory bank থেকে posterior mean) CV 6.219→5.799 (সারণি; লেখায় 6.219→5.859), priv 6.931→6.697। 9th-এ autoregressive chunk tracker (OOF 7.38) whole-well U-Net-এর চেয়ে দুর্বল। 13th বলেছে windowed matching বাদ দিয়েছে কারণ 300ft window-এ reference প্রায় স্থির।</li>
+<li><b>Global DP / forward-backward expectation</b>: 2nd exact DP expectation (Viterbi খারাপ); 21st FB posterior mean −0.37; cost-volume+FB 6.30→5.60 (এক ধাপে সবচেয়ে বড়); 130th backward smoothing −0.31; 6th smoother CV −0.3/LB −0.4।</li>
+<li><b>Chunk re-anchoring ও handoff</b>: 4th Lightsource 500–950ft chunk re-anchor; Adil (22nd) solo public LB: "training through the chunk handoff" 6.516→6.238, তারপর anchor-point conditioning 6.016, 75% overlap; James quarter re-anchoring CV −0.18।</li>
+<li><b>Autoregressive rollout-এর বিপদ</b>: 247th oracle anchor-এ ~4ft কিন্তু rollout >30ft; 36th autoregressive tracker anchor-ভুল জমা হয়; Enai generated rollout 20.72% row >10ft; 130th multi-token prediction step 12-তে 27.4।</li>
+<li><b>Iterative refinement</b>: 20th RAFT 7.55→5.94; 26th re-feed k=3; 7th refiner 5.301→5.209।</li>
+</ul>
+
+<h3>২.২ Ambiguous mode / "ভুল ridge-এ লাফ" (cycle-skip) — crossing-এর নিকটতম analogue</h3>
+<ul>
+<li>18th: "error বেশিরভাগ wrong-ridge jump"; multimodal posterior বানানোর চেষ্টা (CE-only, mixup) ব্যর্থ, frame/resolution/synthetic data-ই কাজ করে।</li>
+<li>Expectation বনাম hard commit: 2nd, 4th (MTP 3 trajectory + weighted average), 24th-এর বিশ্লেষণ (wrong mode-এ squared error 4×) expectation-এর পক্ষে; 36th উল্টো—hard branch commit (persistent datum HMM)।</li>
+<li>Run both arms + data referee: Shrey follow-gate (24 well flip, 17 লাভ/7 ক্ষতি), double-witness rescue (17 well, শূন্য regression)।</li>
+<li>Switch penalty: 19th OT stacker (model switch, jump, slope discontinuity penalty); 29th Route-2 "একবার মত বদলানো" (OOF 5.2444)।</li>
+<li>Decoy training: 8th Yuto synthetic-এ ±15ft false match (decoy_prob 0.25)।</li>
+<li>Multi-head collapse: 35th multi-trajectory head একই mode-এ collapse।</li>
+</ul>
+
+<h3>২.৩ Low-signal / flat GR অঞ্চল</h3>
+<ul>
+<li>34th: information-gain weight IG_i, flat-interval gate (0.9–1.0)। 21st: entropy gate (sharpest 20%: 89% within 1.4ft; flattest: 39%)। 130th: level scoring বনাম correlation—correlation gain/offset invariant হওয়ায় flat অংশে তথ্য হারায়; level-aware 13.66→7.30 (flat start fix সহ)। 2nd/4th/23rd: GR span mask augmentation।</li>
+</ul>
+
+<h3>২.৪ Domain shift (train/public বনাম private)</h3>
+<ul>
+<li>5th: synthetic-only private 6.342, FT private-এ মাত্র ~0.5 ft লাভ। 10th: hidden well বেশি isolated (683 বনাম 470 ft)। 6th: physical prior যোগ করলে CV≈pub≈priv। Gain/offset augmentation: 1st GR'=aGR+b; 20th joint robust norm; Shrey znorm leg −0.40।</li>
+</ul>
+
+<h3>২.৫ Overfitting / validation</h3>
+<ul>
+<li>2nd leave-largest-contribution-out; 3rd 5 split×5 fold (priv −0.067); 14th cluster bootstrap gate; 130th 77-well vault (CV +0.28 → vault −0.30); 4th "fold-0 trap"; 53rd adaptive composite 6.554→priv 9.804; 22nd/24th/608th public-private corr নেতিবাচক।</li>
+</ul>
+
+<h3>২.৬ Kaggle inference সময় ও RAM</h3>
+<ul>
+<li>7th: সব জমা 9 ঘণ্টায় timeout; numba FB 25s→12s, flip-TTA বাদ, CPU/GPU overlap, fp16, <code>gc.disable()</code>; ≈50–65s/well।</li>
+<li>6th: hidden test-এ OOM ও bf16 fallback-এর কথা (সংখ্যা নেই)। 608th: CPU rerun-এ 7–8 dataset mount-এ ৫টির ৪টি silent death। 2nd: পুরো ensemble T4-এ ~40 মিনিট। 198th: 60-checkpoint version timeout; runtime-এ well count পড়ে budget বদলানো। 130th: shift-structure দিয়ে ~7× দ্রুত। 162nd/198th: ৩-well stub দিয়ে runtime মাপা ভুল।</li>
+</ul>
+
+<h3>২.৭ Offline weights</h3>
+<ul>
+<li>8th Yuto: tuckerarrants-এর <code>smp-offline</code> dataset থেকে ResNet34 ImageNet weights। 301st: public model package ও koolbox offline dataset। 496th: mount layout বদল (<code>/kaggle/input/datasets/&lt;user&gt;/&lt;slug&gt;/</code>) → content দিয়ে artifact খোঁজা + fail-fast preflight। 9999_733256: manifest fingerprint।</li>
+</ul>
+
+<h3>২.৮ Ensembling</h3>
+<ul>
+<li>Decorrelation > accuracy: 20th (0.96-corr শক্তিশালী tree শূন্য লাভ; দুর্বল geometric leg −0.4); 65th নিয়ম RMSE×ρ &lt; RMSE_blend; Shrey canceller (সদস্যরা 9.6–11.3, গড় 9.01)।</li>
+<li>Equal weight বনাম fitted: Arunodhayan equal −0.43, fitted খারাপ; 158th frozen ভালো।</li>
+<li>Seed averaging: 26th 0.2–0.6 ft; 9th −0.15; 10th ও 8th-এ লাভ নেই (diversity কম)।</li>
+<li>Position/segment-dependent: 9th banded NNLS; 31st dynamic 6.0253→5.8795; 3rd SoftMax gate।</li>
+</ul>
+
+<h3>২.৯ Synthetic data</h3>
+<ul>
+<li>4th James 8.2→6.7; 5th latent geology; 8th Yuto 50% synthetic সবসময় (7.412→6.919); 13th mixing +0.228; 26th "harder geology, cleaner signal"; 2nd joint on-the-fly; 1st joint>two-stage; 20th "দেখতে বাস্তব ≠ ভালো train"; 7th fabricated mistakes দিয়ে refiner pretrain।</li>
+<li>ব্যর্থ: 6th ও 158th (generator দুর্বল বলে মনে করে)।</li>
+</ul>
+
+<h3>২.১০ অন্যান্য</h3>
+<ul>
+<li>Coordinate frame: 18th chord; 35th Z-trend normalization 156.6→22.6 ft; 20th sinh grid; 130th grid cell −0.42।</li>
+<li>Test-time augmentation: 2nd MD-phase TTA8; 9th entropy-weighted; 4th physical vflip −0.13; 8th row-shift TTA ব্যর্থ।</li>
+<li>Error structure: 10th worst 5% well = 43.9% error; 158th datum+dip = 79.6%।</li>
+</ul>
+
+<h2>৩. আমাদের ROGII-2 সমস্যার সাথে মিল</h2>
+
+<h3>(a) 1,600-row window-এর ভেতরে curve fragmentation (সবচেয়ে বড় ভুল)</h3>
+<p>নিকটতম analogue: ROGII-1-এ লম্বা path-এ drift ও chunk handoff। যা কাজ করেছে:</p>
+<ul>
+<li><b>পুরো sequence একসাথে / global decode</b>: 13th coherent decode CV 6.219→5.799 (−0.42; লেখায় 5.859); 2nd DP expectation; 21st FB posterior mean −0.37, cost volume+FB −0.70। আমাদের জন্য: window-ভিত্তিক local decision-এর বদলে পুরো image জুড়ে একটি global linking/DP।</li>
+<li><b>Chunk handoff-এ train করা ও overlap</b>: Adil (solo public LB) 6.516→6.238 (handoff সহ train) → 6.016 (anchor conditioning), 75% overlap re-anchor; 4th quarter re-anchor −0.18 CV।</li>
+<li><b>Autoregressive চেইন এড়ানো</b>: 247th (4ft → >30ft), Enai (20.72% >10ft)।</li>
+<li><b>Refinement</b>: RAFT 7.55→5.94 (20th); 26th re-feed; 7th refiner on synthetic mistakes।</li>
+</ul>
+
+<h3>(b) Crossing curve merge/swap (69% well-এ crossing)</h3>
+<div class="box honest">সৎ উত্তর: ROGII-1-এ একটি মাত্র trajectory ছিল, তাই <b>crossing বা identity swap-এর কোনো সরাসরি analogue নেই</b>। নিকটতম হলো "parallel ridge-এর মধ্যে ভুলটায় লাফ" (cycle-skip)।</div>
+<ul>
+<li>18th: wrong-mode error "evidence-এর বৈশিষ্ট্য, loss-এর নয়"—frame/resolution/synthetic data-য় বিনিয়োগ ভালো।</li>
+<li>Switch-penalty decoding (19th OT stacker), single switch (29th Route-2), double-witness gating (Shrey: 17 well, 0 regression)।</li>
+<li>Decoy synthetic (8th) — আমাদের ক্ষেত্রে synthetic crossing render করার ভিত্তি।</li>
+<li>সতর্কতা: expectation দুটি curve-কে গড় করলে মাঝে "ভূত" curve বানাবে (36th hard commit-এর যুক্তি); crossing-এ আমাদের identity-preserving assignment দরকার, average নয়।</li>
+</ul>
+
+<h3>(c) প্রতি well-এ ~4.4টির মধ্যে ~2.5টি GT curve সম্পূর্ণ missed (recall)</h3>
+<div class="box honest">সৎ উত্তর: ROGII-1-এ multi-object detection ছিল না, তাই recall-এর সরাসরি analogue নেই। নিকটতম হলো "candidate availability বনাম selection"।</div>
+<ul>
+<li>Candidate কভারেজ: 242nd—13.08% truth ±12ft range-এর বাইরে (axial model ভেতরে 3.84, বাইরে 23.72); 5th—edge-এ গেলে বড় canvas-এ আবার inference; 27th ±192ft lineage; 20th sinh grid tail কভার।</li>
+<li>Candidate bank oracle বনাম selection: 10th (2.60 বনাম 7.09), 21st (2.63 বনাম 6.30) — candidate থাকলেও বাছাই কঠিন।</li>
+<li>Heatmap target: 35th sharper σ ভালো।</li>
+</ul>
+
+<h3>(d) 37% test image binary/palette, রং নেই</h3>
+<div class="box honest">সরাসরি analogue নেই (ROGII-1-এ image রং ছিল না)। নিকটতম: GR gain/offset/scale invariance ও domain shift।</div>
+<ul>
+<li>Affine augmentation: 1st GR'=a·GR+b; Arunodhayan GR gain/noise/offset; 23rd gain/offset randomize।</li>
+<li>Invariant leg: Shrey znorm leg একা 13.3 কিন্তু true effect −0.40।</li>
+<li>সতর্কতা: 130th—পুরো invariance (correlation) তথ্য হারায়; level-aware ভালো।</li>
+<li>Synthetic-only model domain shift-এ robust (5th private 6.342)।</li>
+</ul>
+
+<h3>(e) লম্বা training-এ Kaggle RAM OOM</h3>
+<div class="box honest">ROGII-1 write-up-এ <b>training-time RAM OOM নিয়ে কোনো মাপা সমাধান নেই</b>; সবগুলো inference runtime-কেন্দ্রিক।</div>
+<ul>
+<li>7th: precompute/JIT, chunked decoding, <code>gc.disable()</code>; 198th: runtime-এ data size পড়ে budget বদলানো; 608th: mount কমালে survive; 130th: index array materialization এড়ানো (~7×)।</li>
+</ul>
+
+<h3>(f) Post-processing tuning মাত্র +0.015</h3>
+<p>ROGII-1-এও post-processing ছোট: 6th de-shrink −0.015; 8th smoothing −0.014; 36th median filter খারাপ; 65th −0.036; 130th −0.070। বড় লাভ এসেছে representation/data থেকে: synthetic pretrain 8.2→6.7 (4th), coherent decode −0.42 (13th), RAFT −1.61 (20th), own-prefix −0.47 ও grid −0.42 (130th)। তাই আমাদের +0.015 প্রত্যাশিত।</p>
+
+<h2>৪. Adopt করার তালিকা (মাপা লাভ ÷ পরিশ্রম অনুযায়ী)</h2>
+<table>
+<tr><th>#</th><th>কী</th><th>প্রমাণ</th><th>পরিশ্রম</th><th>লক্ষ্য</th></tr>
+<tr><td>1</td><td>Window-গুলো জুড়ে global linking/DP decode</td><td>13th −0.42; 21st −0.37/−0.70</td><td>মাঝারি</td><td>(a),(b)</td></tr>
+<tr><td>2</td><td>Overlap + handoff সহ training</td><td>Adil (LB) 6.516→6.238→6.016; 4th CV −0.18</td><td>কম–মাঝারি</td><td>(a)</td></tr>
+<tr><td>3</td><td>Synthetic data সবসময় মিশিয়ে (crossing, decoy)</td><td>8th 7.412→6.919; 13th +0.228; 4th 8.2→6.7</td><td>মাঝারি–বেশি</td><td>(b),(c),(d)</td></tr>
+<tr><td>4</td><td>TTA ও seed/fold averaging</td><td>2nd 5.624→5.417; 9th 6.33→5.86; 26th 0.2–0.6</td><td>কম</td><td>(a),(c)</td></tr>
+<tr><td>5</td><td>Binary-style augmentation</td><td>1st (সংখ্যা নেই); Shrey −0.40</td><td>কম</td><td>(d)</td></tr>
+<tr><td>6</td><td>Refinement stage</td><td>RAFT 7.55→5.94; 7th 5.301→5.209</td><td>বেশি</td><td>(a),(c)</td></tr>
+<tr><td>7</td><td>Validation discipline</td><td>3rd −0.067; 130th</td><td>কম</td><td>সব</td></tr>
+<tr><td>8</td><td>Runtime/RAM hygiene</td><td>7th 25s→12s</td><td>কম</td><td>(e)</td></tr>
+</table>
+
+<h2>পরিশিষ্ট: পড়া write-up ও লাইন সংখ্যা</h2>
+<p class="sub">সব ৬৫টি ফাইল সম্পূর্ণ পড়া। লাইন (wc -l): 0001 239, 0002 221, 0003 367, 0004 535, 0005 182, 0006 382, 0007 89, 0008_733281 370, 0008_734996 671, 0009 166, 0010 357, 0011 62, 0013 79, 0014 184, 0017 130, 0018 156, 0019 206, 0020 313, 0021 156, 0022 213, 0023 249, 0024 133, 0025 190, 0026 91, 0027 112, 0029 549, 0031 357, 0034 413, 0035 298, 0036 427, 0038 190, 0040 210, 0051 53, 0052 277, 0053 206, 0064 656, 0065 342, 0076 54, 0078 271, 0083 261, 0085 155, 0109 126, 0130 664, 0131 359, 0140 139, 0142 47, 0147 174, 0162 95, 0207 274, 0242 561, 0247 398, 0301 114, 0352 86, 0544 9, 0557 355, 0608 38, 2055 207, 2287 331, 3581 218, 4255 203, 9999_733256 279, 9999_733374 150, 9999_733549 633, 9999_734306 113, 9999_734458 276। মোট 16,421।</p>
+
+</body>
+</html>

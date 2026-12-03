@@ -1,0 +1,82 @@
+[{"stream_name":"stderr","time":7.770534601,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.770585182,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.770592222,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.770596661,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.612447593,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.612486155,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.612490351,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.612493702,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.946661329,"data":"Writing curve_feats.py\n"}
+,{"stream_name":"stdout","time":44.773090219,"data":"wells: 90 {'DEV': 45, 'CONFIRM': 45}\n"}
+,{"stream_name":"stdout","time":45.155229481,"data":"B_CR: train DEV 3130 curves 24% positive\n"}
+,{"stream_name":"stdout","time":45.560177331,"data":"B_CR: train CONFIRM 4236 curves 25% positive\n"}
+,{"stream_name":"stdout","time":45.824746477,"data":"C1_FIN: train DEV 1013 curves 47% positive\n"}
+,{"stream_name":"stdout","time":46.084492643,"data":"C1_FIN: train CONFIRM 1497 curves 42% positive\n"}
+,{"stream_name":"stdout","time":46.333261947,"data":"C2_LOOSE: train DEV 1550 curves 35% positive\n"}
+,{"stream_name":"stdout","time":46.652046782,"data":"C2_LOOSE: train CONFIRM 2134 curves 34% positive\n"}
+,{"stream_name":"stdout","time":47.008649962,"data":"D_UNI: train DEV 4143 curves 14% positive\n"}
+,{"stream_name":"stdout","time":47.471870519,"data":"D_UNI: train CONFIRM 5733 curves 16% positive\n"}
+,{"stream_name":"stdout","time":47.575194452,"data":"scoring 3870 well predictions\n"}
+,{"stream_name":"stdout","time":402.005751244,"data":"         cfg  keep    all    dev   conf  missed  spurious  n\n"}
+,{"stream_name":"stdout","time":402.00580462,"data":"    A1_CR_c5  0.10 0.7384 0.7698 0.7071  1.4845    1.0725 90\n"}
+,{"stream_name":"stdout","time":402.005810967,"data":"    A1_CR_c5  0.15 0.7405 0.7737 0.7074  1.5621    0.8802 90\n"}
+,{"stream_name":"stdout","time":402.005816248,"data":"    A1_CR_c5  0.20 0.7364 0.7739 0.6989  1.6345    0.8007 90\n"}
+,{"stream_name":"stdout","time":402.005821196,"data":"    A1_CR_c5  0.25 0.7284 0.7774 0.6795  1.7038    0.6584 90\n"}
+,{"stream_name":"stdout","time":402.005826057,"data":"    A1_CR_c5  0.30 0.7196 0.7687 0.6704  1.8021    0.5822 90\n"}
+,{"stream_name":"stdout","time":402.005831039,"data":"    A1_CR_c5  0.35 0.7147 0.7621 0.6673  1.8639    0.5130 90\n"}
+,{"stream_name":"stdout","time":402.005834554,"data":"    A1_CR_c5  0.40 0.6990 0.7522 0.6458  1.9461    0.4553 90\n"}
+,{"stream_name":"stdout","time":402.005837706,"data":"        B_CR  0.10 0.7319 0.7646 0.6993  1.5209    1.1373 90\n"}
+,{"stream_name":"stdout","time":402.005840787,"data":"        B_CR  0.15 0.7323 0.7676 0.6970  1.6052    0.9580 90\n"}
+,{"stream_name":"stdout","time":402.005843903,"data":"        B_CR  0.20 0.7297 0.7655 0.6939  1.6926    0.8173 90\n"}
+,{"stream_name":"stdout","time":402.005847837,"data":"        B_CR  0.25 0.7252 0.7596 0.6909  1.7810    0.7220 90\n"}
+,{"stream_name":"stdout","time":402.005852546,"data":"        B_CR  0.30 0.7211 0.7543 0.6880  1.8470    0.6578 90\n"}
+,{"stream_name":"stdout","time":402.005857481,"data":"        B_CR  0.35 0.7131 0.7435 0.6826  1.9268    0.6120 90\n"}
+,{"stream_name":"stdout","time":402.005875586,"data":"        B_CR  0.40 0.7057 0.7369 0.6745  2.0108    0.5442 90\n"}
+,{"stream_name":"stdout","time":402.005880628,"data":"      C1_FIN  0.10 0.6454 0.6936 0.5971  1.6934    1.4780 90\n"}
+,{"stream_name":"stdout","time":402.005884656,"data":"      C1_FIN  0.15 0.6389 0.6849 0.5928  1.7870    1.3483 90\n"}
+,{"stream_name":"stdout","time":402.005888623,"data":"      C1_FIN  0.20 0.6268 0.6683 0.5852  1.9007    1.2306 90\n"}
+,{"stream_name":"stdout","time":402.005892616,"data":"      C1_FIN  0.25 0.6193 0.6613 0.5773  1.9852    1.1438 90\n"}
+,{"stream_name":"stdout","time":402.005896534,"data":"      C1_FIN  0.30 0.6097 0.6486 0.5708  2.0871    1.0323 90\n"}
+,{"stream_name":"stdout","time":402.005900408,"data":"      C1_FIN  0.35 0.6023 0.6418 0.5628  2.1741    0.9564 90\n"}
+,{"stream_name":"stdout","time":402.005904319,"data":"      C1_FIN  0.40 0.5976 0.6356 0.5596  2.2377    0.8760 90\n"}
+,{"stream_name":"stdout","time":402.005908242,"data":"    C2_LOOSE  0.10 0.6487 0.6979 0.5995  1.6009    1.6020 90\n"}
+,{"stream_name":"stdout","time":402.005912417,"data":"    C2_LOOSE  0.15 0.6438 0.6917 0.5960  1.7054    1.4360 90\n"}
+,{"stream_name":"stdout","time":402.005916356,"data":"    C2_LOOSE  0.20 0.6370 0.6840 0.5901  1.8097    1.3110 90\n"}
+,{"stream_name":"stdout","time":402.005920281,"data":"    C2_LOOSE  0.25 0.6307 0.6763 0.5851  1.9001    1.1959 90\n"}
+,{"stream_name":"stdout","time":402.005924281,"data":"    C2_LOOSE  0.30 0.6249 0.6687 0.5812  1.9762    1.0942 90\n"}
+,{"stream_name":"stdout","time":402.005928206,"data":"    C2_LOOSE  0.35 0.6158 0.6563 0.5753  2.0736    0.9840 90\n"}
+,{"stream_name":"stdout","time":402.005932165,"data":"    C2_LOOSE  0.40 0.6080 0.6455 0.5705  2.1472    0.8843 90\n"}
+,{"stream_name":"stdout","time":402.005936279,"data":"   CR_oracle -1.00 0.7530 0.7883 0.7177  1.6469    0.6228 90\n"}
+,{"stream_name":"stdout","time":402.005940082,"data":"      CR_raw -1.00 0.6885 0.7349 0.6421  1.3041    2.5494 90\n"}
+,{"stream_name":"stdout","time":402.005944077,"data":"       D_UNI  0.10 0.6388 0.6586 0.6190  1.1951    2.9270 90\n"}
+,{"stream_name":"stdout","time":402.005947946,"data":"       D_UNI  0.15 0.6549 0.6818 0.6280  1.4175    2.2250 90\n"}
+,{"stream_name":"stdout","time":402.005953768,"data":"       D_UNI  0.20 0.6638 0.6894 0.6381  1.5859    1.8305 90\n"}
+,{"stream_name":"stdout","time":402.005958,"data":"       D_UNI  0.25 0.6709 0.7041 0.6376  1.7165    1.4942 90\n"}
+,{"stream_name":"stdout","time":402.005961933,"data":"       D_UNI  0.30 0.6807 0.7180 0.6435  1.8603    1.1661 90\n"}
+,{"stream_name":"stdout","time":402.005965855,"data":"       D_UNI  0.35 0.6708 0.7128 0.6287  1.9735    1.0034 90\n"}
+,{"stream_name":"stdout","time":402.005969813,"data":"       D_UNI  0.40 0.6647 0.7081 0.6213  2.0601    0.8781 90\n"}
+,{"stream_name":"stdout","time":402.005973744,"data":"  FIN_oracle -1.00 0.6421 0.6940 0.5901  2.0242    0.8492 90\n"}
+,{"stream_name":"stdout","time":402.005978043,"data":"     FIN_raw -1.00 0.6464 0.7032 0.5895  1.5368    1.7653 90\n"}
+,{"stream_name":"stdout","time":402.005982068,"data":"LOOSE_oracle -1.00 0.6419 0.6935 0.5902  1.9891    0.9393 90\n"}
+,{"stream_name":"stdout","time":402.005985949,"data":"   LOOSE_raw -1.00 0.6371 0.6943 0.5799  1.4632    2.1104 90\n"}
+,{"stream_name":"stdout","time":402.005989872,"data":"  UNI_oracle -1.00 0.7138 0.7486 0.6789  1.5558    1.2604 90\n"}
+,{"stream_name":"stdout","time":402.005993733,"data":"     UNI_raw -1.00 0.4920 0.5175 0.4665  0.7722    6.5318 90\n"}
+,{"stream_name":"stdout","time":402.005997786,"data":"     cfg   train    n      pos                                                               top\n"}
+,{"stream_name":"stdout","time":402.006006447,"data":"    B_CR     DEV 3130 0.241214                     p_mean, jag, npts, rows, H, row_cover, p50, a\n"}
+,{"stream_name":"stdout","time":402.00601074,"data":"    B_CR CONFIRM 4236 0.250472           npts, x_rel, H, dup5, x_min, row_cover, x_max, rank_len\n"}
+,{"stream_name":"stdout","time":402.006015028,"data":"  C1_FIN     DEV 1013 0.467917    npts, row_cover, H, p_mean, x_min, x_rel, frac_rows_well, rows\n"}
+,{"stream_name":"stdout","time":402.006019139,"data":"  C1_FIN CONFIRM 1497 0.422846       row_cover, x_rel, npts, rows, n_curves, x_max, dup5, p_mean\n"}
+,{"stream_name":"stdout","time":402.006023167,"data":"C2_LOOSE     DEV 1550 0.349677 npts, frac_rows_well, n_curves, row_cover, rows, x_min, p_mean, H\n"}
+,{"stream_name":"stdout","time":402.006027431,"data":"C2_LOOSE CONFIRM 2134 0.342081       npts, x_rel, row_cover, rows, n_curves, dup5, x_min, p_mean\n"}
+,{"stream_name":"stdout","time":402.006030414,"data":"   D_UNI     DEV 4143 0.142892  rows, dup10, x_rel, jag, dup_de, npts, frac_rows_well, row_cover\n"}
+,{"stream_name":"stdout","time":402.006033068,"data":"   D_UNI CONFIRM 5733 0.158556             npts, dup5, x_rel, rows, row_cover, jag, dup10, x_max\n"}
+,{"stream_name":"stdout","time":402.006036576,"data":"scoring 5.9 min\n"}
+,{"stream_name":"stderr","time":407.50389563,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":407.503935024,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":407.681912888,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":407.681943201,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":408.543200225,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":408.636866681,"data":"[NbConvertApp] Writing 19517 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":411.874166411,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":412.54889116,"data":"[NbConvertApp] Writing 346556 bytes to __results__.html\n"}
+]

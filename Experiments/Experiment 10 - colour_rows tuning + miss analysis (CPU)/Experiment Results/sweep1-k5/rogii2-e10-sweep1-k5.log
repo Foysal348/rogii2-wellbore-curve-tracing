@@ -1,0 +1,41 @@
+[{"stream_name":"stderr","time":10.508477973,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.508530603,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.508535952,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.508539843,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.2593372,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.259381019,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.25938603,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.259389639,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.601428721,"data":"Writing colour_rows.py\n"}
+,{"stream_name":"stdout","time":12.619193381,"data":"Writing curve_feats.py\n"}
+,{"stream_name":"stdout","time":12.79148161,"data":"Writing filter_c5.txt\n"}
+,{"stream_name":"stdout","time":22.928914514,"data":"shard 4 of 5 | configs 20 ['c5', 'thr25', 'thr30', 'thr35', 'thr50', 'mpx6_3', 'mpx8_4', 'mpx15_8', 'mpx10_10', 'k16', 'de15', 'de35', 'jx2', 'jx8', 'jy20', 'jy80', 'ms15', 'mg10', 'pass1', 'mp150'] | E7 maps: 90 | cpu 4\n"}
+,{"stream_name":"stdout","time":32.610332145,"data":"{('b11', 'CONFIRM'): 3, ('b11', 'DEV'): 3, ('b12', 'CONFIRM'): 6, ('b12', 'DEV'): 6} | with map: 18\n"}
+,{"stream_name":"stdout","time":490.532097257,"data":"  1/18 e48c7035 b11 CONFIRM 458s  | 8 min\n"}
+,{"stream_name":"stdout","time":628.426366658,"data":"  2/18 faa07c27 b12 DEV 596s  | 10 min\n"}
+,{"stream_name":"stdout","time":1140.104353892,"data":"  3/18 dd3f5448 b11 CONFIRM 649s  | 18 min\n"}
+,{"stream_name":"stdout","time":1171.814251624,"data":"  4/18 fd7e327a b12 DEV 543s  | 19 min\n"}
+,{"stream_name":"stdout","time":1514.477233621,"data":"  5/18 dd6cd18c b11 CONFIRM 1482s  | 25 min\n"}
+,{"stream_name":"stdout","time":2107.865147985,"data":"  6/18 f79429e8 b12 DEV 593s  | 35 min\n"}
+,{"stream_name":"stdout","time":2283.310444262,"data":"  7/18 f9ef7e29 b12 CONFIRM 2250s  | 38 min\n"}
+,{"stream_name":"stdout","time":2391.056041667,"data":"  8/18 f58bfa9d b12 DEV 283s  | 39 min\n"}
+,{"stream_name":"stdout","time":2410.633562553,"data":"  9/18 e227c639 b11 DEV 1270s  | 40 min\n"}
+,{"stream_name":"stdout","time":2509.18745729,"data":"  10/18 f573ee9e b12 CONFIRM 99s  | 41 min\n"}
+,{"stream_name":"stdout","time":2564.68322686,"data":"  11/18 fcacf1a3 b12 CONFIRM 1392s  | 42 min\n"}
+,{"stream_name":"stdout","time":2613.918672541,"data":"  12/18 faf0abab b12 CONFIRM 49s  | 43 min\n"}
+,{"stream_name":"stdout","time":2620.002708868,"data":"  13/18 fc15a24b b12 DEV 111s  | 43 min\n"}
+,{"stream_name":"stdout","time":2621.131513445,"data":"  14/18 fc0579f5 b12 DEV 338s  | 43 min\n"}
+,{"stream_name":"stdout","time":2648.341886761,"data":"  15/18 fbaf8c72 b12 CONFIRM 34s  | 44 min\n"}
+,{"stream_name":"stdout","time":2657.588041888,"data":"  16/18 e14827d9 b11 DEV 36s  | 44 min\n"}
+,{"stream_name":"stdout","time":2657.98164652,"data":"  17/18 eec132a9 b11 DEV 267s  | 44 min\n"}
+,{"stream_name":"stdout","time":2683.040228263,"data":"  18/18 fb02dad8 b12 CONFIRM 63s  | 44 min\n"}
+,{"stream_name":"stdout","time":2683.094115314,"data":"failed: 0 | total 0.74 h\n"}
+,{"stream_name":"stderr","time":2686.930888667,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2686.930954477,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2687.137768658,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2687.137802448,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2687.934096993,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2688.013496214,"data":"[NbConvertApp] Writing 607988 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2690.6417783,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2692.26496051,"data":"[NbConvertApp] Writing 2655434 bytes to __results__.html\n"}
+]
