@@ -30,3 +30,6 @@ Resources/ECG_digitization_code/physionet-image-digitization/
 Resources/ECG_digitization_code/physionet_4th_place/
 # numba cache from local tests
 **/nb_cache/
+**/partial.jsonl
+**/submission*.csv
+**/augmentation_cache/

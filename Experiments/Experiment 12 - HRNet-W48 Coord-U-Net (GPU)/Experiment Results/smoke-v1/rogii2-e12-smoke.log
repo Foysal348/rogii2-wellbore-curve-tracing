@@ -1,0 +1,135 @@
+[{"stream_name":"stderr","time":7.034950313,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.035019647,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.035026978,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.035031313,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.625756635,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.6258188449999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.625826383,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.625830459,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.767783434000002,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":17.969133301,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":18.742022266,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":18.74206335,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":27.873919808,"data":"[E6] validation wells {('b11', 'CONFIRM'): 15, ('b11', 'DEV'): 15, ('b12', 'CONFIRM'): 30, ('b12', 'DEV'): 30} | training pool 5468 wells (30 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":340.836659518,"data":"[E1v3] zones of 5498 wells and modes of 5468 train + 1000 test images in 313 s\n"}
+,{"stream_name":"stdout","time":341.453775033,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":344.410344025,"data":"[E4b] E3 decoder ready (compile 1.9 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":344.630383593,"data":"[E1v3-mode] train mix: {'colour': 0.904, '1': 0.052, 'P': 0.044} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}\n"}
+,{"stream_name":"stdout","time":344.642069167,"data":"[E1v3-mode] epoch-1 mix: {'colour': 0.527, 'P': 0.247, '1': 0.227}\n"}
+,{"stream_name":"stdout","time":344.642776899,"data":"distinct wells seen over all epochs: 548 of 5468\n"}
+,{"stream_name":"stdout","time":385.459110645,"data":"[E6-S1] GT polylines of 548 / 548 training wells cached in 41 s\n"}
+,{"stream_name":"stdout","time":385.644312785,"data":"epoch-1 wells per batch: {'b01': 17, 'b02': 9, 'b03': 11, 'b04': 11, 'b05': 16, 'b06': 10, 'b07': 16, 'b08': 11, 'b09': 13, 'b10': 15, 'b11': 21}\n"}
+,{"stream_name":"stdout","time":514.303754969,"data":"2400 crops from 150 wells in 128 s | curve pixels: 0.011\n"}
+,{"stream_name":"stdout","time":523.290372319,"data":"[DONOR] yaml: {'lr': 0.0001, 'weight_decay': 0.05, 'max_grad_norm': 1.0, 'use_ema': True, 'ema_decay': 0.999, 'pixel_pos_weight': 10.0, 'norm_type': 'group', 'gn_groups': 32, 'decoder_dropout': 0.1, 'checkpoint_mode': 'off', 'epochs': 80, 'batch_size': 1}\n"}
+,{"stream_name":"stderr","time":524.573650967,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":524.573688608,"data":"\n"}
+,{"stream_name":"stderr","time":524.573695374,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":532.950275054,"data":"[DONOR] Net (hrnet_w48): 78.1 M parameters, checkpoint_mode off\n"}
+,{"stream_name":"stdout","time":533.150986681,"data":"[augmentation_cache] Cache directory set to: /kaggle/temp/augmentation_cache\n"}
+,{"stream_name":"stdout","time":533.151015564,"data":"[augmentation_cache pid=24] Cache sizes file not found: /kaggle/temp/augmentation_cache/cache_sizes.json\n"}
+,{"stream_name":"stdout","time":533.151019944,"data":"[gaussian_noiseCache pid=24] Computing 128 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":536.740322651,"data":"[gaussian_noiseCache pid=24] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_gaussian_noise_f09a697f.npy\n"}
+,{"stream_name":"stdout","time":536.740358519,"data":"[gaussian_noiseCache pid=24] Cache ready with 128 masks.\n"}
+,{"stream_name":"stdout","time":536.740362021,"data":"[water_stainCache pid=24] Computing 128 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":578.028544024,"data":"[water_stainCache pid=24] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_water_stain_13bc3a34.npy\n"}
+,{"stream_name":"stdout","time":578.028577088,"data":"[water_stainCache pid=24] Cache ready with 128 masks.\n"}
+,{"stream_name":"stdout","time":578.028583599,"data":"[moireCache pid=24] Computing 64 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":579.234817375,"data":"[moireCache pid=24] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_moire_62f4ca86.npy\n"}
+,{"stream_name":"stdout","time":579.234862425,"data":"[moireCache pid=24] Cache ready with 64 masks.\n"}
+,{"stream_name":"stdout","time":579.234870568,"data":"[perlinCache pid=24] Computing 256 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":686.346666766,"data":"[perlinCache pid=24] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_perlin_155391c2.npy\n"}
+,{"stream_name":"stdout","time":686.346724571,"data":"[perlinCache pid=24] Cache ready with 256 masks.\n"}
+,{"stream_name":"stdout","time":686.346730796,"data":"[textureCache pid=24] Computing 128 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":686.714540873,"data":"[textureCache pid=24] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_texture_497d0bdf.npy\n"}
+,{"stream_name":"stdout","time":686.714611752,"data":"[textureCache pid=24] Cache ready with 128 masks.\n"}
+,{"stream_name":"stdout","time":686.714618679,"data":"[SLOW AUG pid=24] total=153751.2ms augs={'gaussian_noise': '3525.2ms', 'water_stain': '41289.9ms', 'moire': '1193.4ms', 'perlin': '107106.3ms', 'texture': '514.2ms'}\n"}
+,{"stream_name":"stdout","time":686.714624635,"data":"[DONOR] augmentation caches built in 154 s (main process, before the loader workers)\n"}
+,{"stream_name":"stdout","time":691.992473659,"data":"[DONOR] batch 28: out of GPU memory\n"}
+,{"stream_name":"stdout","time":692.712291715,"data":"[DONOR] batch 20: out of GPU memory\n"}
+,{"stream_name":"stdout","time":694.578851063,"data":"[DONOR] batch 14: fits, GPU peak 15.1 GB\n"}
+,{"stream_name":"stdout","time":695.636332333,"data":"[paper_textureCache pid=146] Computing 128 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":695.786454171,"data":"[screen_glareCache pid=147] Computing 64 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":695.951700038,"data":"[shadowCache pid=148] Computing 128 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":696.314176758,"data":"[vignetteCache pid=149] Computing 128 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":699.718506898,"data":"[paper_textureCache pid=146] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_paper_texture_679a3e00.npy\n"}
+,{"stream_name":"stdout","time":699.733149673,"data":"[paper_textureCache pid=146] Cache ready with 128 masks.\n"}
+,{"stream_name":"stdout","time":699.889169624,"data":"[shadowCache pid=146] Computing 128 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":701.726939143,"data":"[screen_glareCache pid=147] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_screen_glare_8d4d3800.npy\n"}
+,{"stream_name":"stdout","time":701.740898916,"data":"[screen_glareCache pid=147] Cache ready with 64 masks.\n"}
+,{"stream_name":"stdout","time":702.219411411,"data":"[moldCache pid=147] Computing 256 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":704.811516051,"data":"[vignetteCache pid=149] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_vignette_df0c8ce9.npy\n"}
+,{"stream_name":"stdout","time":704.833309983,"data":"[vignetteCache pid=149] Cache ready with 128 masks.\n"}
+,{"stream_name":"stdout","time":704.972337507,"data":"[SLOW AUG pid=149] total=9293.7ms augs={'water_stain': '169.8ms', 'color': '137.5ms', 'vignetting': '8679.9ms'}\n"}
+,{"stream_name":"stdout","time":705.096633587,"data":"[fold_creaseCache pid=149] Computing 64 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":705.376360248,"data":"[shadowCache pid=148] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_shadow_77878890.npy\n"}
+,{"stream_name":"stdout","time":705.390781983,"data":"[shadowCache pid=148] Cache ready with 128 masks.\n"}
+,{"stream_name":"stdout","time":705.481457638,"data":"[SLOW AUG pid=148] total=9867.7ms augs={'color': '125.9ms', 'shadow': '9552.5ms'}\n"}
+,{"stream_name":"stdout","time":705.566270413,"data":"[fold_creaseCache pid=148] Computing 64 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":705.674510976,"data":"[fold_creaseCache pid=149] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_fold_crease_9e9f2c8e.npy\n"}
+,{"stream_name":"stdout","time":705.690891728,"data":"[fold_creaseCache pid=149] Cache ready with 64 masks.\n"}
+,{"stream_name":"stdout","time":706.398327764,"data":"[fold_creaseCache pid=148] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_fold_crease_9e9f2c8e.npy\n"}
+,{"stream_name":"stdout","time":706.410136143,"data":"[fold_creaseCache pid=148] Cache ready with 64 masks.\n"}
+,{"stream_name":"stdout","time":706.977629979,"data":"[color_bleedingCache pid=149] Computing 64 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":707.631389478,"data":"[color_bleedingCache pid=148] Computing 64 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":709.183050429,"data":"[shadowCache pid=146] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_shadow_77878890.npy\n"}
+,{"stream_name":"stdout","time":709.200591927,"data":"[shadowCache pid=146] Cache ready with 128 masks.\n"}
+,{"stream_name":"stdout","time":709.510849542,"data":"[SLOW AUG pid=146] total=13901.2ms augs={'paper_texture': '4210.4ms', 'shadow': '9410.8ms', 'color': '140.7ms'}\n"}
+,{"stream_name":"stdout","time":709.834342062,"data":"[moldCache pid=146] Computing 256 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":716.577263133,"data":"[color_bleedingCache pid=149] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_color_bleeding_65ba6333.npy\n"}
+,{"stream_name":"stdout","time":716.581697246,"data":"[color_bleedingCache pid=149] Cache ready with 64 masks.\n"}
+,{"stream_name":"stdout","time":716.656500565,"data":"[SLOW AUG pid=149] total=9945.1ms augs={'color': '110.8ms', 'color_bleeding': '9683.0ms'}\n"}
+,{"stream_name":"stdout","time":717.163499328,"data":"[moldCache pid=149] Computing 256 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":717.721248708,"data":"[color_bleedingCache pid=148] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_color_bleeding_65ba6333.npy\n"}
+,{"stream_name":"stdout","time":717.743659311,"data":"[color_bleedingCache pid=148] Cache ready with 64 masks.\n"}
+,{"stream_name":"stdout","time":717.895183134,"data":"[SLOW AUG pid=148] total=10557.9ms augs={'color': '118.7ms', 'color_bleeding': '10266.1ms'}\n"}
+,{"stream_name":"stdout","time":718.443313532,"data":"[moldCache pid=148] Computing 256 masks of shape (512, 512)...\n"}
+,{"stream_name":"stdout","time":958.08923064,"data":"[moldCache pid=146] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_mold_a2f3d109.npy\n"}
+,{"stream_name":"stdout","time":958.09674277,"data":"[moldCache pid=146] Cache ready with 256 masks.\n"}
+,{"stream_name":"stdout","time":958.397321294,"data":"[SLOW AUG pid=146] total=248857.0ms augs={'mold': '248384.6ms'}\n"}
+,{"stream_name":"stdout","time":962.999808474,"data":"[moldCache pid=147] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_mold_a2f3d109.npy\n"}
+,{"stream_name":"stdout","time":963.01604145,"data":"[moldCache pid=147] Cache ready with 256 masks.\n"}
+,{"stream_name":"stdout","time":963.277916101,"data":"[SLOW AUG pid=147] total=267668.6ms augs={'screen_glare': '6072.4ms', 'color': '137.5ms', 'mold': '261019.4ms'}\n"}
+,{"stream_name":"stdout","time":963.358799321,"data":"[moldCache pid=148] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_mold_a2f3d109.npy\n"}
+,{"stream_name":"stdout","time":963.370132294,"data":"[moldCache pid=148] Cache ready with 256 masks.\n"}
+,{"stream_name":"stdout","time":963.664389917,"data":"[SLOW AUG pid=148] total=245740.4ms augs={'color_bleeding': '124.2ms', 'color': '145.0ms', 'mold': '245126.7ms'}\n"}
+,{"stream_name":"stdout","time":968.495233366,"data":"[moldCache pid=149] Cache saved to /kaggle/temp/augmentation_cache/aug_cache_mold_a2f3d109.npy\n"}
+,{"stream_name":"stdout","time":968.505800804,"data":"[moldCache pid=149] Cache ready with 256 masks.\n"}
+,{"stream_name":"stdout","time":968.787157087,"data":"[SLOW AUG pid=149] total=252102.9ms augs={'color_bleeding': '109.4ms', 'color': '121.4ms', 'mold': '251506.9ms'}\n"}
+,{"stream_name":"stdout","time":969.041247057,"data":"    step 0/171 loss 0.7234 (274 s)\n"}
+,{"stream_name":"stdout","time":1121.509753534,"data":"    step 100/171 loss 0.3547 (426 s)\n"}
+,{"stream_name":"stdout","time":1224.562175019,"data":"epoch 1/4 train loss 0.2838 lr 8.55e-05 | 529 s | GPU peak 13.1 GB | cgroup 26.55 GB (anon 3.20) main 2.93 workers 2.04 GB\n"}
+,{"stream_name":"stdout","time":1224.678487568,"data":"  epoch 2: fresh crops from 150 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":1233.393604861,"data":"    step 0/171 loss 0.2099 (9 s)\n"}
+,{"stream_name":"stdout","time":1450.687920046,"data":"    step 100/171 loss 0.1480 (226 s)\n"}
+,{"stream_name":"stdout","time":1560.372579408,"data":"epoch 2/4 train loss 0.1418 lr 5.05e-05 | 336 s | GPU peak 13.4 GB | cgroup 25.21 GB (anon 3.49) main 2.94 workers 11.75 GB\n"}
+,{"stream_name":"stdout","time":1560.542168125,"data":"  epoch 3: fresh crops from 150 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":1569.560188335,"data":"    step 0/171 loss 0.1096 (9 s)\n"}
+,{"stream_name":"stdout","time":1784.835317021,"data":"    step 100/171 loss 0.1442 (224 s)\n"}
+,{"stream_name":"stdout","time":1902.227461907,"data":"epoch 3/4 train loss 0.1412 lr 1.55e-05 | 342 s | GPU peak 13.4 GB | cgroup 24.81 GB (anon 3.49) main 2.94 workers 11.75 GB\n"}
+,{"stream_name":"stdout","time":1902.413201445,"data":"  epoch 4: fresh crops from 150 wells (waited 0 s)\n"}
+,{"stream_name":"stdout","time":1907.757021824,"data":"    step 0/171 loss 0.1674 (6 s)\n"}
+,{"stream_name":"stdout","time":2054.530606699,"data":"    step 100/171 loss 0.1462 (152 s)\n"}
+,{"stream_name":"stdout","time":2157.239495343,"data":"epoch 4/4 train loss 0.1453 lr 1.00e-06 | 255 s | GPU peak 13.4 GB | cgroup 22.91 GB (anon 3.50) main 2.94 workers 11.75 GB\n"}
+,{"stream_name":"stdout","time":2157.247109357,"data":"[E7-mem] slopes GB/epoch (from epoch 2): cg -1.150, cg_anon +0.003, main_anon +0.000, workers_anon +0.001\n"}
+,{"stream_name":"stdout","time":2157.287422725,"data":"[DONOR] inference weights: EMA\n"}
+,{"stream_name":"stdout","time":2158.121116261,"data":"[DONOR] training done at 0.60 h\n"}
+,{"stream_name":"stdout","time":2843.195872813,"data":"  10 / 10\n"}
+,{"stream_name":"stdout","time":3078.070251208,"data":"[E6] 10 validation wells traced in 909 s (90.9 s/well)\n"}
+,{"stream_name":"stdout","time":3079.108146557,"data":"[E6] E12 e3   | all 0.1414 (n 10) | DEV 0.1414 (n 10) | b12 0.1414 (n 10) | median 0.1458 | pairs 1.47 missed 2.59 spurious 18.71\n"}
+,{"stream_name":"stdout","time":3080.192524011,"data":"[E6] E12 e3final | all 0.1024 (n 10) | DEV 0.1024 (n 10) | b12 0.1024 (n 10) | median 0.1042 | pairs 1.18 missed 2.89 spurious 19.23\n"}
+,{"stream_name":"stdout","time":3080.196075395,"data":"[E6] decode CPU s/well: E3 62.4, host 0.0 | failed wells 0 | val prob maps 460 MB in /kaggle/working/val_prob\n"}
+,{"stream_name":"stdout","time":3620.726306455,"data":"  10 / 10\n"}
+,{"stream_name":"stdout","time":3696.915804896,"data":"10 test wells traced in 617 s ([E4] 61.7 s/well with flip TTA, [E4b] E3 decoder)\n"}
+,{"stream_name":"stdout","time":3696.915854838,"data":"[E4] cgroup RAM 21.94 GB\n"}
+,{"stream_name":"stdout","time":3697.676047951,"data":"submission.csv.zip: 2 MB, 1000 wells\n"}
+,{"stream_name":"stdout","time":3697.676079035,"data":"[E1v2-budget] total 1.02 h, 649 min of the 11 h 50 min budget left\n"}
+,{"stream_name":"stdout","time":3697.680315857,"data":"[E7] done: train 0.60 h, validation 0.25 h, test 0.17 h, total 1.02 h | end memory {'cg': 21.966876672, 'cg_anon': 6.414942208, 'cg_file': 15.26274048, 'cg_shmem': 0.3364864, 'main_anon': 3.1473664, 'workers_anon': 14.941110272, 'n_workers': 4}\n"}
+,{"stream_name":"stderr","time":3703.089114544,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3703.089157229,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3703.305651142,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3703.305701992,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3704.188756188,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3704.293403244,"data":"[NbConvertApp] Writing 297699 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3706.922047805,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3707.96918193,"data":"[NbConvertApp] Writing 1085374 bytes to __results__.html\n"}
+]

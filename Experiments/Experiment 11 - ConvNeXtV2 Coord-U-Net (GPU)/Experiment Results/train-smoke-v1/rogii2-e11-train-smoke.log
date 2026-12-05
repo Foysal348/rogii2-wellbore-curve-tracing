@@ -1,0 +1,57 @@
+[{"stream_name":"stderr","time":7.96675659,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.966834854,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.966851086,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.9668560280000005,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.584091839,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.584167904,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.584174509,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.584179385,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.822647395,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":20.33135494,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":20.746368867,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":20.766437033,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":29.948991195,"data":"[E6] validation wells {('b11', 'CONFIRM'): 15, ('b11', 'DEV'): 15, ('b12', 'CONFIRM'): 30, ('b12', 'DEV'): 30} | training pool 5468 wells (30 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":239.935382753,"data":"[E1v3] zones of 5498 wells and modes of 5468 train + 1000 test images in 210 s\n"}
+,{"stream_name":"stdout","time":240.637352993,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":243.747795899,"data":"[E4b] E3 decoder ready (compile 2.0 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":243.85982289,"data":"[E1v3-mode] train mix: {'colour': 0.904, '1': 0.052, 'P': 0.044} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}\n"}
+,{"stream_name":"stdout","time":243.869239275,"data":"[E1v3-mode] epoch-1 mix: {'colour': 0.568, '1': 0.216, 'P': 0.216}\n"}
+,{"stream_name":"stdout","time":243.870015028,"data":"distinct wells seen over all epochs: 682 of 5468\n"}
+,{"stream_name":"stdout","time":287.920360217,"data":"[E6-S1] GT polylines of 682 / 682 training wells cached in 44 s\n"}
+,{"stream_name":"stdout","time":288.113326661,"data":"epoch-1 wells per batch: {'b01': 28, 'b02': 15, 'b03': 19, 'b04': 17, 'b05': 22, 'b06': 20, 'b07': 24, 'b08': 20, 'b09': 26, 'b10': 24, 'b11': 35}\n"}
+,{"stream_name":"stdout","time":509.74552238,"data":"8000 crops from 250 wells in 219 s | curve pixels: 0.011\n"}
+,{"stream_name":"stdout","time":534.818104182,"data":"[DONOR] cfg: backbone convnextv2_tiny.fcmae_ft_in1k coord True lr 0.0001 wd 1e-05 pos_weight 10.0 amp True | donor epochs 30, batch 2 pages\n"}
+,{"stream_name":"stdout","time":538.741420295,"data":"[DONOR] Stage2ConvNeXtV2: 32.0 M parameters\n"}
+,{"stream_name":"stdout","time":546.2001063,"data":"[DONOR] batch 56: out of GPU memory\n"}
+,{"stream_name":"stdout","time":546.941346434,"data":"[DONOR] batch 40: out of GPU memory\n"}
+,{"stream_name":"stdout","time":552.996249721,"data":"[DONOR] batch 28: fits, GPU peak 15.3 GB\n"}
+,{"stream_name":"stdout","time":850.265456633,"data":"[DONOR] val crops 720 from 90 validation wells\n"}
+,{"stream_name":"stdout","time":856.288383495,"data":"    step 0/285 loss 0.7038 (6 s)\n"}
+,{"stream_name":"stdout","time":974.709419596,"data":"    step 100/285 loss 0.5541 (124 s)\n"}
+,{"stream_name":"stdout","time":1093.399690569,"data":"    step 200/285 loss 0.4774 (243 s)\n"}
+,{"stream_name":"stdout","time":1206.765932739,"data":"epoch 1/3 train loss 0.4446 | val loss 0.3602 (best) lr 7.95e-05 | 356 s | GPU peak 11.6 GB | cgroup 28.48 GB (anon 5.21) main 3.06 workers 13.92 GB\n"}
+,{"stream_name":"stdout","time":1217.32269446,"data":"  epoch 2: fresh crops from 250 wells (waited 11 s)\n"}
+,{"stream_name":"stdout","time":1222.696418777,"data":"    step 0/285 loss 0.3541 (16 s)\n"}
+,{"stream_name":"stdout","time":1342.02740428,"data":"    step 100/285 loss 0.3441 (135 s)\n"}
+,{"stream_name":"stdout","time":1463.603363503,"data":"    step 200/285 loss 0.3344 (257 s)\n"}
+,{"stream_name":"stdout","time":1578.674801513,"data":"epoch 2/3 train loss 0.3281 | val loss 0.3126 (best) lr 2.73e-05 | 371 s | GPU peak 11.6 GB | cgroup 30.03 GB (anon 6.06) main 3.06 workers 14.68 GB\n"}
+,{"stream_name":"stdout","time":1628.520833776,"data":"  epoch 3: fresh crops from 250 wells (waited 50 s)\n"}
+,{"stream_name":"stdout","time":1631.413976868,"data":"    step 0/285 loss 0.3491 (53 s)\n"}
+,{"stream_name":"stdout","time":1740.875118206,"data":"    step 100/285 loss 0.3120 (162 s)\n"}
+,{"stream_name":"stdout","time":1850.21496829,"data":"    step 200/285 loss 0.3102 (272 s)\n"}
+,{"stream_name":"stdout","time":1952.326125288,"data":"epoch 3/3 train loss 0.3095 | val loss 0.3038 (best) lr 4.37e-09 | 373 s | GPU peak 11.6 GB | cgroup 29.52 GB (anon 3.63) main 3.06 workers 12.25 GB\n"}
+,{"stream_name":"stdout","time":1952.346740479,"data":"[E7-mem] slopes GB/epoch (from epoch 2): cg -0.510, cg_anon -2.425, main_anon +0.000, workers_anon -2.436\n"}
+,{"stream_name":"stdout","time":1952.757159528,"data":"[DONOR] inference weights: best.pth (epoch 3, val loss 0.3038)\n"}
+,{"stream_name":"stdout","time":1953.573795513,"data":"[DONOR] training done at 0.54 h\n"}
+,{"stream_name":"stdout","time":1953.940548201,"data":"[OPT] state.pth keys ['best_loss', 'bs', 'epoch', 'epochs', 'model', 'opt', 'scaler', 'sched', 'steps_per_epoch'] epoch 3 of 3\n"}
+,{"stream_name":"stdout","time":1954.019404612,"data":"[OPT] optimizer state loads\n"}
+,{"stream_name":"stdout","time":1954.021109617,"data":"[OPT] done: 3 epochs, mean epoch 372 s, train 0.54 h\n"}
+,{"stream_name":"stderr","time":1961.004557925,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1961.004601381,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1961.254739331,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1961.25478519,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1962.067181447,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1962.155760153,"data":"[NbConvertApp] Writing 148295 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1964.689271355,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1965.788096197,"data":"[NbConvertApp] Writing 724598 bytes to __results__.html\n"}
+]

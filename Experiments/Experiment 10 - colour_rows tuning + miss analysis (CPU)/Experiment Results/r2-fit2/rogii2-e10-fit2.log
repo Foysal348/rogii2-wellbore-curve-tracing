@@ -1,0 +1,54 @@
+[{"stream_name":"stderr","time":9.772483118,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.772546527,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.772554097,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.772558919,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.617204728,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.617252368,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.617258769,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.617264108,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.047512417,"data":"Writing e10_common.py\n"}
+,{"stream_name":"stdout","time":12.062040488,"data":"Writing curve_feats.py\n"}
+,{"stream_name":"stdout","time":104.721077654,"data":"wells 90 {'DEV': 45, 'CONFIRM': 45} | configs ['c5', 'de15', 'de35', 'jx2', 'jx8', 'jy20', 'jy80', 'k16', 'mg10', 'mp150', 'mpx10_10', 'mpx15_8', 'mpx6_3', 'mpx8_4', 'ms15', 'pass1', 'thr25', 'thr30', 'thr35', 'thr50'] | native True\n"}
+,{"stream_name":"stdout","time":104.72264595,"data":"  c5 train DEV: 3130 curves\n"}
+,{"stream_name":"stdout","time":111.978496128,"data":"  c5 train CONFIRM: 4236 curves\n"}
+,{"stream_name":"stdout","time":115.520780723,"data":"  de15 train DEV: 3144 curves\n"}
+,{"stream_name":"stdout","time":119.064026744,"data":"  de15 train CONFIRM: 4248 curves\n"}
+,{"stream_name":"stdout","time":122.606488099,"data":"  de35 train DEV: 3128 curves\n"}
+,{"stream_name":"stdout","time":126.148217579,"data":"  de35 train CONFIRM: 4243 curves\n"}
+,{"stream_name":"stdout","time":129.689946073,"data":"  jx2 train DEV: 3616 curves\n"}
+,{"stream_name":"stdout","time":133.332680792,"data":"  jx2 train CONFIRM: 5061 curves\n"}
+,{"stream_name":"stdout","time":136.92763218,"data":"  jx8 train DEV: 2678 curves\n"}
+,{"stream_name":"stdout","time":140.4168406,"data":"  jx8 train CONFIRM: 3538 curves\n"}
+,{"stream_name":"stdout","time":143.909567561,"data":"  jy20 train DEV: 4192 curves\n"}
+,{"stream_name":"stdout","time":147.452591075,"data":"  jy20 train CONFIRM: 6195 curves\n"}
+,{"stream_name":"stdout","time":151.047091636,"data":"  jy80 train DEV: 2237 curves\n"}
+,{"stream_name":"stdout","time":154.539179379,"data":"  jy80 train CONFIRM: 2813 curves\n"}
+,{"stream_name":"stdout","time":158.132513014,"data":"  k16 train DEV: 3118 curves\n"}
+,{"stream_name":"stdout","time":161.927218824,"data":"  k16 train CONFIRM: 4227 curves\n"}
+,{"stream_name":"stdout","time":165.570264063,"data":"  mg10 train DEV: 3194 curves\n"}
+,{"stream_name":"stdout","time":169.164580752,"data":"  mg10 train CONFIRM: 4302 curves\n"}
+,{"stream_name":"stdout","time":172.754958571,"data":"  mp150 train DEV: 4203 curves\n"}
+,{"stream_name":"stdout","time":176.399617464,"data":"  mp150 train CONFIRM: 5615 curves\n"}
+,{"stream_name":"stdout","time":180.093182215,"data":"  mpx10_10 train DEV: 2783 curves\n"}
+,{"stream_name":"stdout","time":183.686097896,"data":"  mpx10_10 train CONFIRM: 3318 curves\n"}
+,{"stream_name":"stdout","time":187.32793408,"data":"  mpx15_8 train DEV: 2893 curves\n"}
+,{"stream_name":"stdout","time":190.920597353,"data":"  mpx15_8 train CONFIRM: 3542 curves\n"}
+,{"stream_name":"stdout","time":194.563632251,"data":"  mpx6_3 train DEV: 3360 curves\n"}
+,{"stream_name":"stdout","time":198.20668715,"data":"  mpx6_3 train CONFIRM: 4545 curves\n"}
+,{"stream_name":"stdout","time":201.954023319,"data":"  mpx8_4 train DEV: 3232 curves\n"}
+,{"stream_name":"stdout","time":205.493165737,"data":"  mpx8_4 train CONFIRM: 4395 curves\n"}
+,{"stream_name":"stdout","time":209.036851975,"data":"  ms15 train DEV: 3257 curves\n"}
+,{"stream_name":"stdout","time":212.680010813,"data":"  ms15 train CONFIRM: 4355 curves\n"}
+,{"stream_name":"stdout","time":216.374219203,"data":"  pass1 train DEV: 2903 curves\n"}
+,{"stream_name":"stdout","time":220.068660716,"data":"  pass1 train CONFIRM: 4038 curves\n"}
+,{"stream_name":"stdout","time":223.762371597,"data":"  thr25 train DEV: 3293 curves\n"}
+,{"stream_name":"stdout","time":227.457229584,"data":"  thr25 train CONFIRM: 4594 curves\n"}
+,{"stream_name":"stdout","time":231.151490256,"data":"  thr30 train DEV: 3214 curves\n"}
+,{"stream_name":"stdout","time":234.848686529,"data":"  thr30 train CONFIRM: 4435 curves\n"}
+,{"stream_name":"stdout","time":238.490641846,"data":"  thr35 train DEV: 3162 curves\n"}
+,{"stream_name":"stdout","time":242.234284071,"data":"  thr35 train CONFIRM: 4322 curves\n"}
+,{"stream_name":"stdout","time":245.878473026,"data":"  thr50 train DEV: 2986 curves\n"}
+,{"stream_name":"stdout","time":249.520925293,"data":"  thr50 train CONFIRM: 4025 curves\n"}
+,{"stream_name":"stdout","time":253.218856597,"data":"[3.7 min] 20 filters trained\n"}
+,{"stream_name":"stderr","time":43212.101840445,"data":"Timeout waiting for execute reply (43200s).\n"}
+]

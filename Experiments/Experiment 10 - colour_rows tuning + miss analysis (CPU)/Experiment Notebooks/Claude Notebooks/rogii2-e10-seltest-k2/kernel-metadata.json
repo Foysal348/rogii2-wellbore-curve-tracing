@@ -1,0 +1,22 @@
+{
+ "id": "foysalemonshanto/rogii2-e10-seltest-k2",
+ "title": "rogii2-e10-seltest-k2",
+ "code_file": "rogii2-e10-seltest-k2.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "foysalemonshanto/rogii2-e7-full",
+  "foysalemonshanto/rogii2-e10-sel",
+  "foysalemonshanto/rogii2-e9-cand-k1",
+  "foysalemonshanto/rogii2-e9-cand-k2",
+  "foysalemonshanto/rogii2-e9-cand-k3"
+ ]
+}

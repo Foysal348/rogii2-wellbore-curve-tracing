@@ -28,7 +28,8 @@ Competition data cannot be attached to notebooks. Add the datasets `asimandia/ro
 - [x] Experiment 7: full run S1+S5+S7 with the RAM leak fixed. Local 0.646, **LB 0.6463**, 7.55 h, RAM flat
 - [x] Experiment 8: representation ceilings on GT input (mask 0.811, thin GT 0.851; C2 rejected, C1 undecided)
 - [x] Experiment 9: teammate colour_rows + LightGBM filter on E7 maps. A1 LB 0.6830; **B (filter retrained on our wells) LB 0.6942 = best**
-- [ ] Experiment 10: colour_rows tuning + miss analysis (in progress)
+- [x] Experiment 10: per-window selector FIN vs CR+B on E9-B (sel_win m0.05): **LB 0.7221 = best**. fit2/adapt hung (Pool deadlock), miss died
+- [x] Experiment 11/12: ConvNeXtV2 / HRNet-W48 Coord-U-Net (ECG 3rd/14th donor code) trained (E11 98 ep, val loss 0.0892; E12 34 ep); inference running
 - [ ] Research (papers: curve/line tracing, digitising well logs, skeleton linking)
 
 ## Best scores
@@ -42,7 +43,8 @@ Public LB on 2026-11-21: #1 0.8942, #10 0.762
 | E1 ep43 + E3 decoder (30 b12 + 20 b11; host E2-tuned 0.5597 on same wells) | b12 0.6273 (all 0.5945) | — |
 | E7 full run (S1+S5+S7) + E5 final decoder (90 wells) | 0.646 | 0.6463 |
 | E9 A1: colour_rows + teammate c5 filter, keep 0.15, E7 maps | 0.741 | 0.6830 |
-| **E9 B: colour_rows + filter retrained on our 90 wells, keep 0.15, E7 maps** | 0.732 | **0.6942** |
+| E9 B: colour_rows + filter retrained on our 90 wells, keep 0.15, E7 maps | 0.732 | 0.6942 |
+| **E10 sel: E9-B + per-window selector (FIN where pred > 0.05)** | 0.746 | **0.7221** |
 
 Local CV from E7 on = 90 E5 val wells (60 b12 + 30 b11), well mean.
 
@@ -52,7 +54,8 @@ Local CV from E7 on = 90 E5 val wells (60 b12 + 30 b11), well mean.
 | 2026-11-21 | Host baseline (unchanged output) | 0.4323 (b12) | 0.4161 |
 | 2026-12-03 | E7 full run + final decoder | 0.646 | 0.6463 |
 | 2026-12-03 | E9 A1 (teammate c5 filter) | 0.741 | 0.6830 |
-| 2026-12-03 | E9 B (filter retrained on our wells) | 0.732 | **0.6942** |
+| 2026-12-03 | E9 B (filter retrained on our wells) | 0.732 | 0.6942 |
+| 2026-12-05 | E10 sel_win m0.05 on E9-B | 0.746 | **0.7221** |
 
 Decoder changes: local ≈ LB. Filter: local overestimates LB by ~0.04–0.06.
 
@@ -68,7 +71,7 @@ Decoder changes: local ≈ LB. Filter: local overestimates LB by ~0.04–0.06.
 | 7 | Full run S1+S5+S7 + final decoder | 2026-12-01 | done, 7.55 h (train 4.15 h, test 3.04 h), RAM slope −0.01 GB/epoch | 0.646 (90 wells) | 0.6463 | Leak = glibc malloc retention; fixed by mallopt/malloc_trim/persistent DP threads/worker recycling. Local ≈ LB |
 | 8 | Representation ceiling test (CPU) | 2026-12-01 | done, 3 kernels | GT mask 0.811, thin GT 0.851 | — | >8-curve windows stay 0.45–0.59; C2 (slope/crossing head) rejected; C1 tracer undecided (geometric stand-in too weak) |
 | 9 | Teammate colour_rows + LightGBM filter on E7 maps (CPU) | 2026-12-02/03 | done; test v1 deadlocked (fork after OpenMP), v2 OK | A1 0.741, B 0.732 | A1 0.6830, **B 0.6942** | Filter is the gain; it must be trained on our own maps; filter local overestimates LB by ~0.04–0.06 |
-| 10 | colour_rows tuning + miss analysis (CPU) | 2026-12-03 | in progress | — | — | — |
+| 10 | colour_rows tuning + miss analysis + selector (CPU) | 2026-12-03/05 | sel done; fit2 hung 12 h (Pool deadlock after child LightGBM), adapt hung, miss died | sel_win m0.05 0.746 (DEV +0.018, CONF +0.010 vs CRB) | **0.7221** | Choosing FIN vs CR+B per 1600-row window helps; LB gain (+0.028) above local (+0.014) |
 
 ## Known baselines (from AGENTS.md)
 - Official U-Net + skeleton linking baseline ≈ 0.42 public (one training batch). More batches help.
