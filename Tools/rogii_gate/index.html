@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROGII Submission Gate</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#15181d; --muted:#5d6672; --line:#e3e6ea; --soft:#eef1f4;
+  --accent:#2156d9; --accent-ink:#ffffff; --good:#137a4b; --good-bg:#e5f4ec; --warn:#9a5b00; --warn-bg:#fdf1de;
+  --bad:#b4232c; --bad-bg:#fbe8e9; --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.08);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1216; --panel:#171b21; --ink:#e7eaee; --muted:#9aa4b0; --line:#2a3038; --soft:#1e232a;
+  --accent:#6b93ff; --accent-ink:#0b0e12; --good:#4cc38a; --good-bg:#12291e; --warn:#f0b35a; --warn-bg:#2b2112;
+  --bad:#ff7b84; --bad-bg:#2f1517; --shadow:none;}}
+:root[data-theme="dark"]{
+  --bg:#0f1216; --panel:#171b21; --ink:#e7eaee; --muted:#9aa4b0; --line:#2a3038; --soft:#1e232a;
+  --accent:#6b93ff; --accent-ink:#0b0e12; --good:#4cc38a; --good-bg:#12291e; --warn:#f0b35a; --warn-bg:#2b2112;
+  --bad:#ff7b84; --bad-bg:#2f1517; --shadow:none;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px}
+.brand{font-weight:650;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand .dot{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--muted);padding:7px 12px;border-radius:7px;font:inherit;cursor:pointer}
+nav button.on{background:var(--soft);color:var(--ink);font-weight:600}
+.spacer{flex:1}
+.theme{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:7px;padding:5px 10px;cursor:pointer;font:inherit}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em} h2{font-size:15px;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.kpi .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi .val{font-size:26px;font-weight:650;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .note{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+td.num,th.num{text-align:right}
+.scroll{overflow:auto;max-height:420px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+select,input,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+textarea{font-family:var(--mono);font-size:12px;min-height:90px}
+.row{display:flex;gap:10px;align-items:end}
+.row>*{flex:1}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:9px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.verdict{border-radius:12px;padding:16px 18px;display:flex;gap:16px;align-items:center}
+.verdict .big{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.v-SUBMIT{background:var(--good-bg);color:var(--good)} .v-BORDERLINE{background:var(--warn-bg);color:var(--warn)}
+.v-DO{background:var(--bad-bg);color:var(--bad)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--soft);color:var(--muted)}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:12px}
+.hidden{display:none}
+.chart text{fill:var(--muted);font-size:11px}
+.chart .axis{stroke:var(--line)} .chart .ln{stroke:var(--accent);fill:none;stroke-width:2}
+.chart .pt{fill:var(--accent)} .chart .best{fill:var(--good)}
+.bars .b{fill:var(--accent)} .bars .bn{fill:var(--bad)}
+.err{color:var(--bad);font-size:13px;margin-top:8px;white-space:pre-wrap}
+.status-RUNNING{color:var(--accent)} .status-COMPLETE{color:var(--good)} .status-ERROR,.status-CANCEL_ACKNOWLEDGED{color:var(--bad)}
+ul.reasons{margin:6px 0 0 18px;padding:0}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span class="dot"></span>ROGII 2 · Submission Gate</div>
+  <nav id="nav">
+    <button data-t="overview" class="on">Overview</button>
+    <button data-t="gate">Gate</button>
+    <button data-t="score">Score file</button>
+    <button data-t="kaggle">Kaggle</button>
+    <button data-t="submit">Submit</button>
+  </nav>
+  <div class="spacer"></div>
+  <button class="theme" id="theme">Theme</button>
+</div></header>
+
+<main>
+<!-- OVERVIEW -->
+<section id="t-overview">
+  <h1>Where we stand</h1>
+  <p class="sub">Public LB is 30 % of the test wells; the private board (70 %) decides. Only changes that hold on every independent local split are worth a submission.</p>
+  <div class="grid g4" id="kpis">
+    <div class="card kpi"><div class="label">Best public LB</div><div class="val" id="k-best">–</div><div class="note" id="k-best-n"></div></div>
+    <div class="card kpi"><div class="label">Leader</div><div class="val" id="k-top">–</div><div class="note" id="k-top-n"></div></div>
+    <div class="card kpi"><div class="label">Submissions today</div><div class="val" id="k-today">–</div><div class="note">5 per UTC day</div></div>
+    <div class="card kpi"><div class="label">Days to deadline</div><div class="val" id="k-days">–</div><div class="note">2026-12-20 23:00 UTC</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Public LB over time</h2><div id="lbchart" class="chart"></div></div>
+    <div class="card"><h2>Recent submissions</h2><div class="scroll" style="max-height:260px"><table id="subs-mini"></table></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Experiment log</h2><div class="scroll"><table id="exps"></table></div></div>
+</section>
+
+<!-- GATE -->
+<section id="t-gate" class="hidden">
+  <h1>Should this candidate be submitted?</h1>
+  <p class="sub">Pick a baseline and a candidate scored on the same local wells. The gate pairs them well by well, bootstraps the mean gain, and checks every split separately.</p>
+  <div class="grid g2">
+    <div class="card"><h2>Baseline</h2>
+      <label>Per-well file</label><select id="b-file"></select>
+      <label>Config</label><select id="b-cfg"></select></div>
+    <div class="card"><h2>Candidate</h2>
+      <label>Per-well file</label><select id="c-file"></select>
+      <label>Config</label><select id="c-cfg"></select></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="row">
+      <div><label>Local-to-LB correction (subtracted from the gain)</label>
+        <select id="corr">
+          <option value="0">0.00 · decoder / linking change (local ≈ LB, E7)</option>
+          <option value="0.02">0.02 · retuned filter threshold</option>
+          <option value="0.04">0.04 · new learned filter (E9 B)</option>
+          <option value="0.06">0.06 · filter possibly trained on val wells (E9 A1)</option>
+        </select></div>
+      <div style="flex:0 0 auto"><button class="btn" id="run-gate">Run gate</button></div>
+    </div>
+    <div class="err" id="gate-err"></div>
+  </div>
+  <div id="gate-out" class="hidden" style="margin-top:16px">
+    <div id="verdict" class="verdict"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h2>Gain by split</h2><table id="gate-tab"></table></div>
+      <div class="card"><h2>Per-well change (sorted)</h2><div id="wellbars" class="bars"></div><p class="muted" style="margin:8px 0 0">Bars below zero are wells the candidate makes worse.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Wells that lose most</h2><div class="scroll" style="max-height:300px"><table id="worst"></table></div></div>
+  </div>
+</section>
+
+<!-- SCORE -->
+<section id="t-score" class="hidden">
+  <h1>Score a predictions file</h1>
+  <p class="sub">Upload a CSV with columns <span class="mono">id,curves</span> for b12 wells. It is scored with the official metric against the local b12 ground truth and saved as a per-well file for the gate.</p>
+  <div class="card">
+    <div class="row"><div><label>Name</label><input id="s-name" placeholder="e.g. E11_crows_v6"></div>
+      <div><label>CSV file</label><input type="file" id="s-file" accept=".csv"></div>
+      <div style="flex:0 0 auto"><button class="btn" id="run-score">Score</button></div></div>
+    <div class="err" id="score-err"></div>
+    <div id="score-out" class="muted" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- KAGGLE -->
+<section id="t-kaggle" class="hidden">
+  <h1>Kaggle</h1>
+  <p class="sub">Cached: submissions 5 min, leaderboard 15 min, kernels 3 min. Credentials stay on this machine.</p>
+  <div class="grid g2">
+    <div class="card"><h2>Our kernels</h2><table id="kern"></table></div>
+    <div class="card"><h2>Leaderboard top 25</h2><div class="scroll"><table id="lb"></table></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>All submissions</h2><div class="scroll"><table id="subs"></table></div></div>
+</section>
+
+<!-- SUBMIT -->
+<section id="t-submit" class="hidden">
+  <h1>Submit</h1>
+  <p class="sub">Enabled only when the last gate verdict is SUBMIT. The file is validated with <span class="mono">validate_submission.py</span> before upload.</p>
+  <div class="card">
+    <div id="sub-gate" class="muted">Run the gate first.</div>
+    <label>Submission zip</label><select id="sub-file"></select>
+    <label>Message</label><input id="sub-msg" placeholder="what changed, local gain on DEV / CONFIRM">
+    <label>Type SUBMIT to confirm</label><input id="sub-confirm" placeholder="SUBMIT">
+    <div style="margin-top:12px"><button class="btn" id="do-submit" disabled>Validate and submit</button></div>
+    <div class="err" id="sub-err"></div><div id="sub-out" class="muted"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), api=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});return r.json()};
+const f3=x=>x==null||isNaN(x)?'–':(+x).toFixed(3), sg=x=>(x>=0?'+':'')+f3(x), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lastVerdict=null;
+// theme
+(()=>{try{const t=localStorage.getItem('gate-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();
+$('#theme').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('gate-theme',n)}catch(e){}};
+// tabs
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='t-'+b.dataset.t));
+  if(b.dataset.t==='kaggle')loadKaggle(); if(b.dataset.t==='submit')loadZips();});
+
+function table(el,cols,rows){el.innerHTML='<tr>'+cols.map(c=>`<th class="${c.num?'num':''}">${c.h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>`<td class="${c.num?'num':''}">${c.f?c.f(r):esc(r[c.k])}</td>`).join('')+'</tr>').join('')}
+
+function lbChart(rows){
+  const pts=rows.filter(r=>r.publicScore&&!isNaN(+r.publicScore)).map(r=>({t:new Date(r.date.replace(' ','T')+'Z'),v:+r.publicScore,f:r.fileName})).sort((a,b)=>a.t-b.t);
+  if(!pts.length){$('#lbchart').innerHTML='<p class="muted">No scored submissions yet.</p>';return}
+  const W=560,H=220,P=34,t0=pts[0].t,t1=pts[pts.length-1].t,lo=Math.min(...pts.map(p=>p.v))-.02,hi=Math.max(...pts.map(p=>p.v))+.02;
+  const X=t=>P+(W-2*P)*((t-t0)/Math.max(1,t1-t0)),Y=v=>H-P+( -(H-2*P)*(v-lo)/(hi-lo));
+  let best=-1,line='',dots='';
+  pts.forEach((p,i)=>{best=Math.max(best,p.v);line+=(i?'L':'M')+X(p.t)+','+Y(best);dots+=`<circle class="${p.v===best?'best':'pt'}" cx="${X(p.t)}" cy="${Y(p.v)}" r="3.5"><title>${esc(p.f)} ${p.v}</title></circle>`});
+  let ticks='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;ticks+=`<line class="axis" x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}"/><text x="4" y="${Y(v)+4}">${v.toFixed(2)}</text>`}
+  $('#lbchart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Public LB over time">${ticks}<path class="ln" d="${line}"/>${dots}
+  <text x="${P}" y="${H-8}">${t0.toISOString().slice(0,10)}</text><text x="${W-P-62}" y="${H-8}">${t1.toISOString().slice(0,10)}</text></svg>
+  <p class="muted" style="margin:4px 0 0">Line = best so far; dots = every scored submission (green = new best).</p>`;
+}
+
+async function loadOverview(){
+  const o=await api('/api/overview');
+  $('#k-days').textContent=Math.max(0,Math.ceil((new Date(o.deadline)-new Date())/864e5));
+  table($('#exps'),[{h:'#',k:'n'},{h:'Experiment',k:'name'},{h:'Local CV',k:'cv'},{h:'LB',k:'lb'},{h:'Takeaway',k:'takeaway'}],o.experiments);
+  const s=await api('/api/submissions'); const rows=s.rows||[];
+  const scored=rows.filter(r=>r.publicScore&&!isNaN(+r.publicScore));
+  if(scored.length){const b=scored.reduce((a,r)=>+r.publicScore>+a.publicScore?r:a);$('#k-best').textContent=(+b.publicScore).toFixed(4);$('#k-best-n').textContent=b.fileName}
+  const today=new Date().toISOString().slice(0,10);$('#k-today').textContent=rows.filter(r=>(r.date||'').startsWith(today)).length+' / 5';
+  table($('#subs-mini'),[{h:'Date',f:r=>esc((r.date||'').slice(5,16))},{h:'File',k:'fileName'},{h:'LB',num:1,f:r=>esc(r.publicScore||r.status)}],rows.slice(0,12));
+  lbChart(rows);
+  const lb=await api('/api/leaderboard');if(lb.rows&&lb.rows.length){$('#k-top').textContent=lb.rows[0].score;$('#k-top-n').textContent=lb.rows[0].teamName}
+}
+
+// gate
+async function fillFiles(){const {files}=await api('/api/files');for(const id of ['#b-file','#c-file']){$(id).innerHTML=files.map(f=>`<option>${esc(f)}</option>`).join('')}
+  const pick=(sel,re)=>{const o=[...$(sel).options].find(o=>re.test(o.value));if(o)$(sel).value=o.value};pick('#b-file',/Experiment 9.*fit\/per_well/);pick('#c-file',/Experiment 9.*fit\/per_well/);
+  await fillCfg('b');await fillCfg('c');}
+async function fillCfg(w){const {configs}=await api('/api/configs?file='+encodeURIComponent($(`#${w}-file`).value));
+  $(`#${w}-cfg`).innerHTML=configs.map(c=>`<option value='${JSON.stringify([c.cfg,c.keep])}'>${esc(c.cfg||'(single)')}${c.keep?' · keep '+esc(c.keep):''} · ${c.n} wells</option>`).join('');
+  if(w==='b'){const o=[...$('#b-cfg').options].find(o=>/B_|"B"/.test(o.value)&&/0.15/.test(o.value));if(o)$('#b-cfg').value=o.value}}
+$('#b-file').onchange=()=>fillCfg('b');$('#c-file').onchange=()=>fillCfg('c');
+$('#run-gate').onclick=async()=>{
+  $('#gate-err').textContent='';const [bc,bk]=JSON.parse($('#b-cfg').value||'["",""]'),[cc,ck]=JSON.parse($('#c-cfg').value||'["",""]');
+  const r=await api('/api/gate',{base_file:$('#b-file').value,base_cfg:bc,base_keep:bk,cand_file:$('#c-file').value,cand_cfg:cc,cand_keep:ck,correction:+$('#corr').value});
+  if(r.error){$('#gate-err').textContent=r.error;$('#gate-out').classList.add('hidden');return}
+  lastVerdict=r.verdict;$('#gate-out').classList.remove('hidden');
+  const cls=r.verdict==='SUBMIT'?'v-SUBMIT':r.verdict==='BORDERLINE'?'v-BORDERLINE':'v-DO', a=r.all;
+  $('#verdict').className='verdict '+cls;
+  $('#verdict').innerHTML=`<div><div class="big">${esc(r.verdict)}</div><div>${r.n} common wells · mean gain ${sg(a.delta)} (after correction ${sg(a.delta_adj)}) · P(gain) ${a.p_gain.toFixed(2)} · 90% CI [${f3(a.ci90[0])}, ${f3(a.ci90[1])}]</div>
+    ${r.reasons.length?'<ul class="reasons">'+r.reasons.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<div>Gain holds on every split.</div>'}</div>`;
+  const g=[['all',a],...Object.entries(r.groups)];
+  table($('#gate-tab'),[{h:'Split',f:x=>esc(x[0])},{h:'n',num:1,f:x=>x[1].n},{h:'Base',num:1,f:x=>f3(x[1].base)},{h:'Cand',num:1,f:x=>f3(x[1].cand)},
+    {h:'Gain (adj)',num:1,f:x=>`<span class="${x[1].delta_adj>=0?'pos':'neg'}">${sg(x[1].delta_adj)}</span>`},{h:'P(gain)',num:1,f:x=>x[1].p_gain.toFixed(2)},{h:'Worse',num:1,f:x=>Math.round(x[1].loss*100)+'%'}],g.filter(x=>x[1]));
+  const d=r.wells.map(w=>w.delta).sort((x,y)=>x-y),W=560,H=170,m=Math.max(.05,...d.map(Math.abs)),bw=(W-20)/d.length;
+  $('#wellbars').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Per-well score change"><line x1="10" x2="${W-10}" y1="${H/2}" y2="${H/2}" stroke="var(--line)"/>`+
+    d.map((v,i)=>{const h=Math.abs(v)/m*(H/2-6);return `<rect class="${v<0?'bn':'b'}" x="${10+i*bw}" y="${v<0?H/2:H/2-h}" width="${Math.max(1,bw-1)}" height="${h}"><title>${v.toFixed(3)}</title></rect>`}).join('')+'</svg>';
+  table($('#worst'),[{h:'Well',k:'id'},{h:'Split',k:'split'},{h:'Base',num:1,f:w=>f3(w.base)},{h:'Cand',num:1,f:w=>f3(w.cand)},{h:'Change',num:1,f:w=>`<span class="${w.delta>=0?'pos':'neg'}">${sg(w.delta)}</span>`}],
+    [...r.wells].sort((x,y)=>x.delta-y.delta).slice(0,15));
+  updateSubmitGate();
+};
+
+// score
+$('#run-score').onclick=async()=>{$('#score-err').textContent='';const f=$('#s-file').files[0];if(!f){$('#score-err').textContent='Choose a CSV first.';return}
+  $('#score-out').textContent='Scoring with the official metric…';const r=await api('/api/score',{csv:await f.text(),name:$('#s-name').value||f.name});
+  if(r.error){$('#score-err').textContent=r.error;$('#score-out').textContent='';return}
+  $('#score-out').innerHTML=`Scored ${r.n} wells (skipped ${r.skipped}) · mean ${f3(r.mean)} · saved as <span class="mono">${esc(r.file)}</span>. It is now in the gate's file list.`;fillFiles();};
+
+// kaggle
+async function loadKaggle(){
+  $('#kern').innerHTML='<tr><td class="muted">Loading…</td></tr>';
+  const [k,l,s]=await Promise.all([api('/api/kernels'),api('/api/leaderboard'),api('/api/submissions')]);
+  table($('#kern'),[{h:'Kernel',k:'ref'},{h:'Last run',f:r=>esc((r.lastRunTime||'').slice(0,16))},{h:'Status',f:r=>`<span class="status-${esc(r.status)}">${esc(r.status)}</span>`}],k.rows||[]);
+  table($('#lb'),[{h:'#',f:(r)=>(l.rows.indexOf(r)+1)},{h:'Team',k:'teamName'},{h:'Score',num:1,k:'score'}],l.rows||[]);
+  table($('#subs'),[{h:'Date',f:r=>esc((r.date||'').slice(0,16))},{h:'File',k:'fileName'},{h:'Description',k:'description'},{h:'Public',num:1,f:r=>esc(r.publicScore||r.status)}],s.rows||[]);
+}
+// submit
+async function loadZips(){const {zips}=await api('/api/zips');$('#sub-file').innerHTML=zips.map(z=>`<option>${esc(z)}</option>`).join('');updateSubmitGate()}
+function updateSubmitGate(){const ok=lastVerdict==='SUBMIT';$('#do-submit').disabled=!ok;
+  $('#sub-gate').innerHTML=lastVerdict?`Last gate verdict: <span class="pill">${esc(lastVerdict)}</span>${ok?'':' — submit stays locked.'}`:'Run the gate first.'}
+$('#do-submit').onclick=async()=>{$('#sub-err').textContent='';$('#sub-out').textContent='Validating and uploading…';
+  const r=await api('/api/submit',{file:$('#sub-file').value,message:$('#sub-msg').value,confirm:$('#sub-confirm').value.trim(),verdict:lastVerdict});
+  if(r.error){$('#sub-err').textContent=r.error;$('#sub-out').textContent='';return}$('#sub-out').textContent=r.output||'Submitted.'};
+
+loadOverview();fillFiles();
+</script>
+</body>
+</html>
