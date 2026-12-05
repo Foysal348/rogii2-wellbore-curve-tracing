@@ -56,5 +56,24 @@ Built with `python build_nb.py`, `python build_nb.py test` and `python build_nb.
 Rule: gain ≥ 0.010, CI90 lower bound > 0, P(gain) ≥ 0.95, no split drop. Expect the LB gain to be below the local gain;
 filter gains are overestimated by about 0.04.
 
-## Local test
-Mac, host maps standing in for E7 maps, `E9_LOCAL=1`.
+## Local test (2026-12-05, Mac, PASSED)
+- Setup: host maps standing in for E7 maps, `E9_LOCAL=1` / `E10_LOCAL=1` (serial).
+- 27 wells: shard 0 of the cand kernel, all DEV + CONFIRM.
+
+**What ran:**
+- **cand:** 27/27 wells, 0 failed, 0.11 h.
+- **fit:** wrote `results.csv`, `per_well.csv` and `gate.csv`.
+- **sel:** all policies ran, and the window/metric alignment was ok in 27/27 wells.
+- **test:** 3 wells, 0 failed, shard_A1 and shard_B written.
+
+**Numbers.** They come from the host maps and 27 wells, so the filters are trained on about 1,000 curves; use them only as a
+plumbing check.
+
+| comparison | delta | DEV | CONFIRM |
+|---|---|---|---|
+| B_CRR vs B_CR, keep 0.15 | +0.019 | +0.040 | −0.007 |
+| A1_CRR vs A1_CR, keep 0.10 | +0.020 | | |
+
+- **Oracle:** CRR 0.711 vs CR 0.692.
+- **Selector:** it picked almost no FIN windows with these small training sets (sel_win m0.05 0.6748 vs CRB 0.6743).
+- The real decision needs the 90-well run on E7 maps.
