@@ -126,13 +126,29 @@ Running log of findings for the final write-up. Updated after every experiment.
 - **Filter local overestimates LB by ~0.04–0.06** (A1 −0.058, B −0.038), unlike the decoder (E7 local ≈ LB).
 - **Test v1 deadlock:** the parent trained LightGBM (OpenMP thread pool) and then forked Pool workers, which hung in `predict`. v2: filter trained in a subprocess, 900 s per-well cap with decoder fallback, per-well `partial.jsonl`. 5 shards × 200 wells, 0.43–0.59 h each, 0 failures.
 
+## E10: per-window selector FIN vs CR+B (2026-12-03/05, CPU)
+LightGBM regressor of S_FIN − S_CRB per 1600-row window on label-free features (map probability, filter-B probability, counts, agreement, mode), cross-fit DEV ↔ CONFIRM; FIN in windows with pred > margin, CR+B elsewhere.
+
+| policy | all (90) | DEV | CONF | LB |
+|---|---|---|---|---|
+| CRB (= E9-B) | 0.7323 | 0.7676 | 0.6970 | 0.6942 |
+| sel_win m0.0 | 0.7487 | 0.7909 | 0.7065 | — |
+| **sel_win m0.05** | 0.7460 | 0.7852 | 0.7068 | **0.7221** |
+| oracle_window | 0.7660 | | | — |
+
+- Leakage check: cross-fit, no GT feature, windows outside GT unscored by the metric. Paired bootstrap m0.05: CONF +0.0099, P(gain>0) 1.00, 14 wells up / 0 down. One well (edef9196) gives +0.33; without it the gain is +0.013.
+- Gain largest on binary (+0.09, n 8) and palette (+0.03) scans.
+- **LB gain +0.028 is twice the local gain.** Test kernels (5 shards, 0.5–0.6 h) re-ran E9-B exactly (shard_B identical to the E9-B submission) to get filter probabilities: save intermediate values next time.
+- fit2 hung 12 h in a Pool after child-process LightGBM; adapt hung at well 58/90; miss died at start (likely OOM). Pool deadlock not solved by the child-process rule alone.
+
 ## Leaderboard history
 | Date | Submission | Local | Public LB |
 |---|---|---|---|
 | 2026-11-21 | Host baseline | 0.4323 (b12) | 0.4161 |
 | 2026-12-03 | E7 full run + final decoder | 0.646 | 0.6463 |
 | 2026-12-03 | E9 A1 (teammate c5 filter) | 0.741 | 0.6830 |
-| 2026-12-03 | E9 B (filter retrained on our wells) | 0.732 | **0.6942** |
+| 2026-12-03 | E9 B (filter retrained on our wells) | 0.732 | 0.6942 |
+| 2026-12-05 | E10 sel_win m0.05 on E9-B | 0.746 | **0.7221** |
 
 ## Lessons (E5–E9, 2026-12-03)
 - Save probability maps from every GPU run (val and test): E8, E9 and the E6 re-scoring were only possible because of them.

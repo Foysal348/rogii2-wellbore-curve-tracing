@@ -48,15 +48,24 @@ def write(slug, src, prefix_files, kernel_sources):
     print("built", slug)
 
 if __name__ == "__main__":
-    what, rounds = sys.argv[1], [int(a) for a in sys.argv[2:]]
+    what = sys.argv[1]; rounds = [int(sys.argv[2])] if what == "miss" else [int(a) for a in sys.argv[2:]]
     if what == "sweep":
         R = rounds[0]; src = open(os.path.join(HERE, "e10_sweep_src.py"), encoding="utf-8").read()
         cf = json.dumps(ROUNDS[R]); assert "'" not in cf
         for k in range(N):
             write(f"rogii2-e10-sweep{R}-k{k + 1}", src.replace("SHARD_K_VALUE", str(k)).replace("SHARD_N_VALUE", str(N)).replace("CFGS_VALUE", cf),
                   ("colour_rows.py", "curve_feats.py", "filter_c5.txt"), ["foysalemonshanto/rogii2-e7-full"])
-    else:
-        thr = {n: c["thr"] for R in rounds for n, c in ROUNDS[R].items()}
+    else:                                   # fit R..: 5 kernels, 4 configs each; miss R.. cfg keep [cfg keep]
+        thr = {n: c["thr"] for R in (1, 2) for n, c in ROUNDS[R].items()}
         src = open(os.path.join(HERE, "e10_fit_src.py"), encoding="utf-8").read().replace("CFG_THR_VALUE", json.dumps(thr))
-        write(f"rogii2-e10-fit{''.join(map(str, rounds))}", src, ("curve_feats.py",),
-              ["foysalemonshanto/rogii2-e7-full"] + [f"foysalemonshanto/rogii2-e10-sweep{R}-k{k + 1}" for R in rounds for k in range(N)])
+        if what == "fit":
+            names = [n for R in rounds for n in ROUNDS[R]]; groups = [names[i::N] for i in range(N)]
+            jobs = [(f"rogii2-e10-fit{''.join(map(str, rounds))}-k{i + 1}", g, []) for i, g in enumerate(groups)]
+        else:
+            rounds, rest = [rounds[0]], sys.argv[3:]
+            t = [[rest[i], float(rest[i + 1])] for i in range(0, len(rest), 2)]
+            jobs = [("rogii2-e10-miss", [c for c, _ in t], t)]
+        srcs = sorted({R for R in (1, 2) if ROUNDS[R]} if what == "miss" else set(rounds))
+        for slug, g, t in jobs:
+            write(slug, src.replace("SUBSET_VALUE", json.dumps(g)).replace("MISS_VALUE", json.dumps(t)).replace("ORACLE_MIN_VALUE", "55"), ("curve_feats.py",),
+                  ["foysalemonshanto/rogii2-e7-full"] + [f"foysalemonshanto/rogii2-e10-sweep{R}-k{k + 1}" for R in srcs for k in range(N)])

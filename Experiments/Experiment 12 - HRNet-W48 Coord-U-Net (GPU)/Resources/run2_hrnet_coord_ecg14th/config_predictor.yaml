@@ -1,0 +1,247 @@
+# ========================================
+# Data / Geometry (canonical rectified frame)
+# ========================================
+rectified_ref_size: [1700, 2200]   # canonical full rectified frame (H, W)
+
+# Crop used by Stage2 (in canonical rectified frame coords)
+crop_ref:
+  x0: 0
+  x1: 2176
+  y0: 0
+  y1: 1696
+
+# Canonical model input size after crop+resize
+model_input_size: [1696, 4352]     # (H, W)
+
+# Time window within the crop (x-axis columns, in canonical crop coords)
+timespan:
+  t0: 235
+  t1: 4161
+
+# Conversion from pixel-y to mV (canonical crop coords)
+zero_mv: [703.5, 987.5, 1271.5, 1531.5]  # pixel y positions for 0 mV baseline for each channel
+mv_to_pixel: 78.5                         # pixels per mV
+
+# Which image segments to include by default
+segments: ['0003', '0004', '0005', '0006', '0009', '0010', '0011', '0012', 'SYN']
+
+# ========================================
+# Training
+# ========================================
+epochs: 80
+batch_size: 1
+num_workers: 8
+train_split: 1.0
+seed: 42
+
+# Waveform batching: all waveforms are resampled to this fixed length.
+waveform_length: 5000
+
+lr: 0.0001
+weight_decay: 0.05
+max_grad_norm: 1.0
+
+use_amp: true
+
+# Gradient checkpointing
+use_checkpointing: false
+checkpoint_mode: 'off'
+checkpoint_ratio: 0.5
+
+# EMA for stable inference
+use_ema: true
+ema_decay: 0.999
+
+log_interval: 10
+save_interval: 5
+
+# ========================================
+# Loss Configuration
+# ========================================
+loss_type: none         # DISABLED: No waveform regression loss
+smoothness_weight: 0.0  # DISABLED
+snr_weight: 0.0         # DISABLED: No SNR loss
+report_snr: false       # Disabled for speed optimization
+
+# Pixel BCE loss (THE ONLY LOSS USED)
+pixel_weight: 1.0       # ENABLED: Main training objective
+pixel_pos_weight: 10.0  # Handle class imbalance (ECG line pixels are sparse)
+pixel_thickness: 1      # Line thickness when rasterizing waveform to pixel mask
+
+# Regularization for overfitting mitigation
+label_smoothing: 0.0    # DISABLED
+
+# JS divergence (DISABLED)
+js_weight: 0.0          # DISABLED: No JS divergence regularization
+
+# Validation configuration
+compute_metric: true    # ENABLED: Use SNR (PhysioNet metric) for best model selection
+
+# Pixel→wave conversion (used for metric reporting only, not training)
+pixel_to_wave:
+  method: argmax
+  softmax_beta: 4.0
+  eps: 1.0e-6
+
+# ========================================
+# AUGMENTATION SETTINGS
+# ========================================
+augment: true
+
+augmentation:
+  # =========================================
+  # CACHE DIRECTORY (Persistent cache storage)
+  # =========================================
+  # Precomputed augmentation masks are stored here for reuse across runs.
+  # Delete this directory to force recomputation.
+  augmentation_cache_dir: ./augmentation_cache
+  
+  # Cache seed for reproducibility. Different seeds produce different cached
+  # masks. Use this to generate different cache versions across instances.
+  # Default is 0. Change this value and delete the cache dir to regenerate.
+  cache_seed: 0
+  
+  # =========================================
+  # SEGMENT-AWARE AUGMENTATION
+  # =========================================
+  # When enabled, applies segment-specific degradations matching
+  # the characteristics of each training data type (0001-0012)
+  segment_aware: true         # Enable segment-aware augmentation
+  segment_aug_prob: 0.70      # Probability of applying segment-specific aug
+  
+  # =========================================
+  # PERLIN NOISE
+  # =========================================
+  perlin_prob: 0.85           # Apply to 85% of samples
+  perlin_intensity: 0.40      # VERY visible noise (was 0.1-0.2)
+  perlin_min_intensity: 0.20  # Even minimum is significant
+  perlin_octaves: 5           # More detail in noise pattern
+  perlin_cache_size: 512      # High impact - most important augmentation
+  
+  # =========================================
+  # TEXTURE NOISE
+  # =========================================
+  texture_prob: 0.70          # Apply frequently
+  texture_intensity: 0.25     # Very visible (was 0.05-0.1)
+  texture_min_intensity: 0.10 # Significant minimum
+  texture_cache_size: 256     # Medium - subtle noise patterns
+  
+  # =========================================
+  # GAUSSIAN NOISE
+  # =========================================
+  gaussian_noise_prob: 0.50   # Apply to 50% of samples
+  gaussian_noise_std: 0.06    # Moderate noise level
+  gaussian_noise_min_std: 0.02
+  gaussian_noise_cache_size: 256  # Medium - random noise
+  
+  # =========================================
+  # GAUSSIAN BLUR
+  # =========================================
+  blur_prob: 0.35             # Apply to 35% of samples
+  blur_sigma_max: 2.5         # Significant blur possible
+  blur_sigma_min: 0.5
+  
+  # =========================================
+  # JPEG ARTIFACTS
+  # =========================================
+  jpeg_prob: 0.30             # Apply to 30% of samples
+  jpeg_quality_min: 35        # Can go quite low quality
+  jpeg_quality_max: 80
+  
+  # =========================================
+  # SHADOW OVERLAY
+  # =========================================
+  shadow_prob: 0.35           # Apply to 35% of samples
+  shadow_intensity: 0.35      # Noticeable shadows
+  shadow_min_intensity: 0.15
+  shadow_cache_size: 256      # Medium - simple gradients
+  
+  # =========================================
+  # PAPER TEXTURE
+  # =========================================
+  paper_texture_prob: 0.30    # Apply to 30% of samples
+  paper_texture_intensity: 0.12
+  paper_texture_min_intensity: 0.04
+  paper_texture_cache_size: 256  # Medium - fine noise
+  
+  # =========================================
+  # COLOR JITTERING
+  # =========================================
+  color_prob: 0.80            # Apply very frequently
+  brightness: 0.30            # Strong brightness change (was 0.15)
+  contrast: 0.30              # Strong contrast change (was 0.15)
+  saturation: 0.20            # Moderate saturation change
+  hue: 0.10                   # Noticeable hue shift
+  
+  # =========================================
+  # GEOMETRIC (Disabled - would need label sync)
+  # =========================================
+  perspective_prob: 0.0       # DISABLED - no label sync
+  perspective_max_warp: 0.03
+  rotation_prob: 0.0          # DISABLED - no label sync
+  max_rotation: 3.0
+  
+  # =========================================
+  # PHASE 3: SEGMENT-SPECIFIC AUGMENTATIONS
+  # Designed to match training data distribution
+  # =========================================
+  
+  # Grayscale conversion (segments 0004, 0012 - B&W scans)
+  grayscale_prob: 0.30
+  grayscale_add_tint: true    # Aged paper tint for realism
+  
+  # Vignetting (segments 0005, 0006 - mobile photos)
+  vignetting_prob: 0.30
+  vignetting_intensity: 0.25
+  vignetting_radius: 0.75
+  vignetting_cache_size: 256
+  
+  # Moiré pattern (segment 0006 - screen photos)
+  moire_prob: 0.30
+  moire_intensity: 0.08
+  moire_frequency: 0.02
+  moire_cache_size: 128
+  
+  # Screen glare (segment 0006 - screen reflections)
+  screen_glare_prob: 0.30
+  screen_glare_intensity: 0.25
+  screen_glare_cache_size: 128
+  
+  # Water/stain damage (segment 0009 - soaked ECGs)
+  water_stain_prob: 0.30
+  water_stain_intensity: 0.35
+  water_stain_num: 2
+  water_stain_cache_size: 256
+  
+  # Fold crease (segment 0010 - extensively damaged)
+  fold_crease_prob: 0.30
+  fold_crease_intensity: 0.30
+  fold_crease_num: 1
+  fold_crease_cache_size: 128
+  
+  # Mold patches (segments 0011, 0012 - moldy scans)
+  mold_prob: 0.30
+  mold_intensity: 0.25
+  mold_num_patches: 3
+  mold_cache_size: 512
+  
+  # Color bleeding (segment 0009 - water damage)
+  color_bleeding_prob: 0.30
+  color_bleeding_intensity: 0.20
+  color_bleeding_blur: 5.0
+  color_bleeding_cache_size: 128
+
+# ========================================
+# Model
+# ========================================
+pretrained: true
+norm_type: group       # GroupNorm for stable training at batch_size=1
+gn_groups: 32
+decoder_dropout: 0.1
+
+# ========================================
+# DDP (Distributed Data Parallel)
+# ========================================
+ddp:
+  debug_level: 1         # 0=off, 1=basic, 2=verbose (NCCL INFO)
+  find_unused_parameters: true

@@ -1,0 +1,74 @@
+[{"stream_name":"stderr","time":9.346612513,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.346713719,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.346721617,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.346726613,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.17729481,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.177334465,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.177340798,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.177382783,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.547702828,"data":"Writing curve_feats.py\n"}
+,{"stream_name":"stdout","time":98.795110082,"data":"wells: 90 {'DEV': 45, 'CONFIRM': 45} | configs: ['c5', 'de15', 'de35', 'jx2', 'jx8', 'jy20', 'jy80', 'k16', 'mg10', 'mp150', 'mpx10_10', 'mpx15_8', 'mpx6_3', 'mpx8_4', 'ms15', 'pass1', 'thr25', 'thr30', 'thr35', 'thr50']\n"}
+,{"stream_name":"stdout","time":99.025504341,"data":"this kernel: configs ['c5'] | miss targets [('c5', 0.15)] | oracle budget 55.0 min\n"}
+,{"stream_name":"stderr","time":137.636873441,"data":"Kernel died while waiting for execute reply.\n"}
+,{"stream_name":"stderr","time":138.717053951,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":138.718970187,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 949, in async_execute_cell\n"}
+,{"stream_name":"stderr","time":138.718995093,"data":"    exec_reply = await self.task_poll_for_reply\n"}
+,{"stream_name":"stderr","time":138.719001107,"data":"                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.719006947,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 730, in _async_poll_for_reply\n"}
+,{"stream_name":"stderr","time":138.719012683,"data":"    msg = await ensure_async(self.kc.shell_channel.get_msg(timeout=new_timeout))\n"}
+,{"stream_name":"stderr","time":138.719018186,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.719023739,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 96, in ensure_async\n"}
+,{"stream_name":"stderr","time":138.719029503,"data":"    result = await obj\n"}
+,{"stream_name":"stderr","time":138.719034788,"data":"             ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.719040271,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jupyter_client/channels.py\", line 224, in get_msg\n"}
+,{"stream_name":"stderr","time":138.71904567,"data":"    ready = await self.socket.poll(timeout)\n"}
+,{"stream_name":"stderr","time":138.719050996,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.719141906,"data":"asyncio.exceptions.CancelledError\n"}
+,{"stream_name":"stderr","time":138.719692413,"data":"\n"}
+,{"stream_name":"stderr","time":138.719707667,"data":"During handling of the above exception, another exception occurred:\n"}
+,{"stream_name":"stderr","time":138.719713391,"data":"\n"}
+,{"stream_name":"stderr","time":138.719718565,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":138.726822182,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":138.72687112,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":138.726878776,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.726883765,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 116, in execute_notebook\n"}
+,{"stream_name":"stderr","time":138.726888511,"data":"    nb = papermill_engines.execute_notebook_with_engine(\n"}
+,{"stream_name":"stderr","time":138.72689352,"data":"        engine_name,\n"}
+,{"stream_name":"stderr","time":138.726898477,"data":"    ...\u003c9 lines\u003e...\n"}
+,{"stream_name":"stderr","time":138.726902835,"data":"        **engine_kwargs,\n"}
+,{"stream_name":"stderr","time":138.72690692,"data":"    )\n"}
+,{"stream_name":"stderr","time":138.726911327,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 49, in execute_notebook_with_engine\n"}
+,{"stream_name":"stderr","time":138.726916127,"data":"    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)\n"}
+,{"stream_name":"stderr","time":138.726921038,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.726925425,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 371, in execute_notebook\n"}
+,{"stream_name":"stderr","time":138.726940348,"data":"    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)\n"}
+,{"stream_name":"stderr","time":138.726945355,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.726949852,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 443, in execute_managed_notebook\n"}
+,{"stream_name":"stderr","time":138.726954551,"data":"    return PapermillNotebookClient(nb_man, **final_kwargs).execute()\n"}
+,{"stream_name":"stderr","time":138.726958954,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":138.726963181,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/clientwrap.py\", line 45, in execute\n"}
+,{"stream_name":"stderr","time":138.726967929,"data":"    self.papermill_execute_cells()\n"}
+,{"stream_name":"stderr","time":138.726972277,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":138.726976794,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/clientwrap.py\", line 72, in papermill_execute_cells\n"}
+,{"stream_name":"stderr","time":138.726981207,"data":"    self.execute_cell(cell, index)\n"}
+,{"stream_name":"stderr","time":138.726985447,"data":"    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":138.726989744,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 84, in wrapped\n"}
+,{"stream_name":"stderr","time":138.726994387,"data":"    return just_run(coro(*args, **kwargs))\n"}
+,{"stream_name":"stderr","time":138.727000179,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 62, in just_run\n"}
+,{"stream_name":"stderr","time":138.727004892,"data":"    return loop.run_until_complete(coro)\n"}
+,{"stream_name":"stderr","time":138.727009294,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":138.727017514,"data":"  File \"/usr/lib/python3.13/asyncio/base_events.py\", line 726, in run_until_complete\n"}
+,{"stream_name":"stderr","time":138.727022245,"data":"    return future.result()\n"}
+,{"stream_name":"stderr","time":138.727026465,"data":"           ~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":138.727030711,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 953, in async_execute_cell\n"}
+,{"stream_name":"stderr","time":138.727035381,"data":"    raise DeadKernelError(\"Kernel died\")\n"}
+,{"stream_name":"stderr","time":138.72704011,"data":"nbclient.exceptions.DeadKernelError: Kernel died\n"}
+,{"stream_name":"stderr","time":146.49307922,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":146.493601451,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":147.746656919,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":147.746751058,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":150.111338745,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":150.227409748,"data":"[NbConvertApp] Writing 34591 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":155.970046767,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":156.516875104,"data":"[NbConvertApp] Writing 458039 bytes to __results__.html\n"}
+]

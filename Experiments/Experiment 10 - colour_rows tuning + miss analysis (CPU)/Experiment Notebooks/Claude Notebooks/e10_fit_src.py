@@ -161,6 +161,10 @@ CAUSES = ["no_ink", "below_thr", "filtered_dup", "filtered_short", "filtered_oth
 def miss_job(job):
     """causes of every GT curve missed by the final (filtered) set; raw = the colour_rows candidates before the filter"""
     wid, cfg, thr, raw, kept = job
+    import signal
+    if hasattr(signal, "SIGALRM"):                                  # [E10 r2] per-well cap 300 s (lesson d)
+        def _al(*a): raise TimeoutError("miss cap 300 s")
+        signal.signal(signal.SIGALRM, _al); signal.alarm(300)
     try:
         prob = load_map(wid); img = np.asarray(Image.open(PATH[wid]).convert("RGB"))
         X = C[wid]["sets"][cfg]["X"]; y = C[wid]["sets"][cfg]["y"]
@@ -215,40 +219,42 @@ def miss_job(job):
             S, n, m_, s_ = d["st"]
             wins.append(dict(id=wid, ya=d["ya"], nG=nG, sF=d["sF"], pairs=n, missed=m_, spurious=s_, S=S, **cnt))
         chroma = float(np.median([np.hypot(v[1], v[2]) for v in inks.values()])) if inks else np.nan
+        if hasattr(signal, "SIGALRM"): signal.alarm(0)
         return wid, cfg, rows, wins, chroma, ""
     except Exception as e:
+        if hasattr(signal, "SIGALRM"): signal.alarm(0)
         import traceback; return wid, cfg, [], [], np.nan, "FAILED " + repr(e)[:300] + traceback.format_exc()[-800:]
 
 # %%
+SUBSET = json.loads('SUBSET_VALUE'); MISS_TARGETS = [tuple(t) for t in json.loads('MISS_VALUE')]; ORACLE_MIN = float('ORACLE_MIN_VALUE')
+if SUBSET: CFGS = [c for c in CFGS if c in SUBSET]
+T0 = time.time(); print("this kernel: configs", CFGS, "| miss targets", MISS_TARGETS, "| oracle budget", ORACLE_MIN, "min", flush=True)
 LOCAL = bool(os.environ.get("E10_LOCAL"))
 class _Local:
     def map(self, f, it, chunksize=1): return list(map(f, it))
     def imap_unordered(self, f, it, chunksize=1): return map(f, it)
+    def imap(self, f, it, chunksize=1): return map(f, it)
 POOL = _Local() if LOCAL else Pool(os.cpu_count() or 1)            # forked now, before any LightGBM call in this process
 import lightgbm as lgb
-t0 = time.time()
-RAW = []
-for n_, r_ in enumerate(POOL.imap_unordered(raw_detail, [(w, c, C[w]["sets"][c]["curves"]) for c in CFGS for w in IDS], chunksize=1)):
-    RAW.append(r_)
-    if (n_ + 1) % 45 == 0: print(f"  raw detail {n_ + 1}/{len(CFGS) * len(IDS)} | {(time.time() - t0) / 60:.1f} min", flush=True)
-MATCHED = {(w, c): m for w, c, m, _, _ in RAW}
-RECALL = {(w, c): r for w, c, _, _, r in RAW}
-print(f"raw detail / match oracle: {(time.time() - t0) / 60:.1f} min", flush=True)
+pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500)
 
-# %%
-JOBS, TAGS = [], []
-def add(cfg, kind, keep, picker):
-    for wid in IDS:
-        JOBS.append((wid, picker(wid))); TAGS.append((cfg, kind, keep, wid))
 def sel(cfg, mask_fn):
     return lambda wid: [c for c, m in zip(C[wid]["sets"][cfg]["curves"], mask_fn(wid)) if m]
-PB, IMP = {}, []
-for cfg in CFGS:
-    add(cfg, "raw", None, lambda wid, c=cfg: C[wid]["sets"][c]["curves"])
-    add(cfg, "oracle_label", None, sel(cfg, lambda wid, c=cfg: C[wid]["sets"][c]["y"] > 0))
-    add(cfg, "oracle_match", None, lambda wid, c=cfg: [C[wid]["sets"][c]["curves"][k] for k in MATCHED[(wid, c)]])
-    add(cfg, "A1", 0.15, sel(cfg, lambda wid, c=cfg: C[wid]["sets"][c]["p_c5"] >= 0.15))
-    P = {}
+def score_many(cfg, items):
+    """items: [(kind, keep, picker)] -> per-well rows (native metric through the forked pool)"""
+    jobs, tags = [], []
+    for kind, keep, picker in items:
+        for wid in IDS: jobs.append((wid, picker(wid))); tags.append((kind, keep, wid))
+    rows = []
+    for (kind, keep, wid), (_, s) in zip(tags, POOL.imap(score_one, jobs, chunksize=4)):
+        if s is None: continue
+        rows.append(dict(cfg=cfg, kind=kind, keep=keep, id=wid, part=C[wid]["part"], split=C[wid]["split"], mode=C[wid].get("mode"),
+                         score=s[0], pairs=s[1], missed=s[2], spurious=s[3], recall=s[1] / max(s[1] + s[2], 1e-9)))
+    return rows
+
+PB, IMP, ROWS = {}, [], []
+for cfg in CFGS:                                                    # LightGBM in the parent only; workers only score
+    t = time.time(); P = {}
     for tr, te in (("DEV", "CONFIRM"), ("CONFIRM", "DEV")):
         tri = [i for i in IDS if C[i]["split"] == tr and len(C[i]["sets"][cfg]["y"])]
         X = np.concatenate([C[i]["sets"][cfg]["X"] for i in tri]); y = np.concatenate([C[i]["sets"][cfg]["y"] for i in tri])
@@ -259,83 +265,88 @@ for cfg in CFGS:
             if C[i]["split"] == te:
                 X_ = C[i]["sets"][cfg]["X"]; P[i] = bst.predict(X_) if len(X_) else np.zeros(0)
     PB[cfg] = P
-    for t in KEEPS:
-        add(cfg, "B", t, sel(cfg, lambda wid, t=t, P=P: P[wid] >= t))
-print("scoring", len(JOBS), "well predictions", flush=True); t0 = time.time()
-R = POOL.map(score_one, JOBS, chunksize=4)
-rows = []
-for (cfg, kind, keep, wid), (_, s) in zip(TAGS, R):
-    if s is None: continue
-    rows.append(dict(cfg=cfg, kind=kind, keep=keep, id=wid, part=C[wid]["part"], split=C[wid]["split"], mode=C[wid].get("mode"),
-                     score=s[0], pairs=s[1], missed=s[2], spurious=s[3], recall=RECALL[(wid, cfg)] if kind == "raw" else np.nan))
-PW = pd.DataFrame(rows); PW.to_csv(f"{OUT}/per_well.csv", index=False); pd.DataFrame(IMP).to_csv(f"{OUT}/importance.csv", index=False)
-k_ = PW.keep.fillna(-1)
-RES = PW.assign(keep=k_).groupby(["cfg", "kind", "keep"]).agg(all=("score", "mean"), missed=("missed", "mean"), spurious=("spurious", "mean"),
-                                                              recall=("recall", "mean"), n=("score", "size"))
-for sp, nm in (("DEV", "dev"), ("CONFIRM", "conf")):
-    RES = RES.join(PW[PW.split == sp].assign(keep=lambda d: d.keep.fillna(-1)).groupby(["cfg", "kind", "keep"]).score.mean().rename(nm))
-for pt in ("b11", "b12"):
-    RES = RES.join(PW[PW.part == pt].assign(keep=lambda d: d.keep.fillna(-1)).groupby(["cfg", "kind", "keep"]).score.mean().rename(pt))
-RES = RES.reset_index(); RES.to_csv(f"{OUT}/results.csv", index=False)
-print(f"scoring {(time.time() - t0) / 60:.1f} min")
-pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500)
-# summary per config: raw, both oracles, A1@0.15, B at the keep chosen on DEV (its CONFIRM score is the honest number)
-summ = []
-for cfg in CFGS:
-    r = RES[RES.cfg == cfg].set_index(["kind", "keep"])
-    b = RES[(RES.cfg == cfg) & (RES.kind == "B")]; bd = b.loc[b.dev.idxmax()]
-    summ.append(dict(cfg=cfg, raw=r.loc[("raw", -1), "all"], raw_missed=r.loc[("raw", -1), "missed"], raw_spur=r.loc[("raw", -1), "spurious"],
-                     cand_recall=r.loc[("raw", -1), "recall"], oracle_label=r.loc[("oracle_label", -1), "all"],
-                     oracle_match=r.loc[("oracle_match", -1), "all"], om_dev=r.loc[("oracle_match", -1), "dev"], om_conf=r.loc[("oracle_match", -1), "conf"],
-                     A1=r.loc[("A1", 0.15), "all"], B15=r.loc[("B", 0.15), "all"], B15_dev=r.loc[("B", 0.15), "dev"], B15_conf=r.loc[("B", 0.15), "conf"],
-                     keep_dev=bd.keep, Bk_all=bd["all"], Bk_dev=bd.dev, Bk_conf=bd.conf, Bk_missed=bd.missed, Bk_spur=bd.spurious))
-SUM = pd.DataFrame(summ).sort_values("Bk_dev", ascending=False); SUM.to_csv(f"{OUT}/summary.csv", index=False)
-print(SUM.round(4).to_string(index=False)); print(pd.DataFrame(IMP).to_string(index=False), flush=True)
+    if MISS_TARGETS and cfg not in {c for c, _ in MISS_TARGETS}: continue
+    items = [("raw", None, lambda wid, c=cfg: C[wid]["sets"][c]["curves"]),
+             ("oracle_label", None, sel(cfg, lambda wid, c=cfg: C[wid]["sets"][c]["y"] > 0)),
+             ("A1", 0.15, sel(cfg, lambda wid, c=cfg: C[wid]["sets"][c]["p_c5"] >= 0.15))]
+    items += [("B", k, sel(cfg, lambda wid, k=k, P=P: P[wid] >= k)) for k in KEEPS]
+    r = score_many(cfg, items); ROWS += r
+    pd.DataFrame(ROWS).to_csv(f"{OUT}/per_well.csv", index=False); pd.DataFrame(IMP).to_csv(f"{OUT}/importance.csv", index=False)
+    q = pd.DataFrame(r).assign(keep=lambda d: d.keep.fillna(-1)).groupby(["kind", "keep"])
+    print(f"[{(time.time() - T0) / 60:.1f} min] {cfg}: {time.time() - t:.0f}s |",
+          " ".join(f"{k}{'' if kp < 0 else kp}={v:.4f}" for (k, kp), v in q.score.mean().items()), flush=True)
+
+# match oracle (true perfect-filter ceiling), pure-Python matching: as many configs as the time budget allows, partial results kept
+if not MISS_TARGETS:
+    for cfg in CFGS:
+        if (time.time() - T0) / 60 > ORACLE_MIN: print("oracle budget used up before", cfg, flush=True); break
+        t = time.time(); M = {}
+        for n_, (wid, _, matched, _, _) in enumerate(POOL.imap_unordered(raw_detail, [(w, cfg, C[w]["sets"][cfg]["curves"]) for w in IDS], chunksize=1)):
+            M[wid] = matched
+        r = score_many(cfg, [("oracle_match", None, lambda wid, c=cfg, M=M: [C[wid]["sets"][c]["curves"][k] for k in M[wid]])]); ROWS += r
+        pd.DataFrame(ROWS).to_csv(f"{OUT}/per_well.csv", index=False)
+        print(f"[{(time.time() - T0) / 60:.1f} min] {cfg} oracle_match {pd.DataFrame(r).score.mean():.4f} ({time.time() - t:.0f}s)", flush=True)
+
+PW = pd.DataFrame(ROWS)
+def summarize(PW):
+    k_ = PW.keep.fillna(-1)
+    RES = PW.assign(keep=k_).groupby(["cfg", "kind", "keep"]).agg(all=("score", "mean"), missed=("missed", "mean"), spurious=("spurious", "mean"),
+                                                                  recall=("recall", "mean"), n=("score", "size"))
+    for sp, nm in (("DEV", "dev"), ("CONFIRM", "conf")):
+        RES = RES.join(PW[PW.split == sp].assign(keep=lambda d: d.keep.fillna(-1)).groupby(["cfg", "kind", "keep"]).score.mean().rename(nm))
+    for pt in ("b11", "b12"):
+        RES = RES.join(PW[PW.part == pt].assign(keep=lambda d: d.keep.fillna(-1)).groupby(["cfg", "kind", "keep"]).score.mean().rename(pt))
+    return RES.reset_index()
+RES = summarize(PW); RES.to_csv(f"{OUT}/results.csv", index=False); print(RES.round(4).to_string(index=False), flush=True)
+print(pd.DataFrame(IMP).to_string(index=False), flush=True)
 
 # %%
-# miss analysis: the config + keep chosen on DEV, and the E9-B reference (c5 base, keep 0.15) for comparison
-BEST = SUM.iloc[0]; best_cfg, best_keep = BEST.cfg, float(BEST.keep_dev)
-print("chosen on DEV:", best_cfg, "keep", best_keep, "| CONFIRM", round(BEST.Bk_conf, 4), flush=True)
-TARGETS = [(best_cfg, best_keep)] + ([("c5", 0.15)] if (best_cfg, best_keep) != ("c5", 0.15) and "c5" in CFGS else [])
+# miss analysis (only in the miss kernel): the targets are chosen on DEV from the fit kernels' results
 MJ = []
-for cfg, keep in TARGETS:
+for cfg, keep in MISS_TARGETS:
     for wid in IDS:
         if wid not in MAPS: continue
         raw = C[wid]["sets"][cfg]["curves"]; kept = [k for k in range(len(raw)) if PB[cfg][wid][k] >= keep]
         MJ.append((wid, cfg, CFG_THR[cfg], raw, kept))
-t0 = time.time(); MR = POOL.map(miss_job, MJ, chunksize=1)
-print(f"miss analysis {(time.time() - t0) / 60:.1f} min | failed:", [(w, n[:200]) for w, _, _, _, _, n in MR if n], flush=True)
-MISS, WIN, CHROMA = [], [], {}
-for wid, cfg, rows_, wins_, chroma, _ in MR:
-    tag = f"{cfg}@{[k for c, k in TARGETS if c == cfg][0]}"
-    for r in rows_: MISS.append(dict(r, target=tag))
-    for w in wins_: WIN.append(dict(w, target=tag))
-    CHROMA[wid] = chroma
-MISS = pd.DataFrame(MISS, columns=["id", "ya", "nG", "gt", "len_px", "short", "cause", "target"]); WIN = pd.DataFrame(WIN)
-for D_ in (MISS, WIN):
-    D_["split"] = D_.id.map(lambda i: C[i]["split"]); D_["part"] = D_.id.map(lambda i: C[i]["part"]); D_["mode"] = D_.id.map(lambda i: C[i].get("mode"))
-    D_["ink"] = D_.id.map(lambda i: "colour" if CHROMA.get(i, 0) >= 12 else "grey")
-    D_["bucket"] = pd.cut(D_.nG, [0, 2, 4, 6, 99], labels=["1-2", "3-4", "5-6", "7+"])
-MISS.to_csv(f"{OUT}/miss_curves.csv", index=False); WIN.to_csv(f"{OUT}/miss_windows.csv", index=False)
+TARGETS = MISS_TARGETS
+if MJ:
+    t0 = time.time(); MR = []
+    for n_, r_ in enumerate(POOL.imap_unordered(miss_job, MJ, chunksize=1)):
+        MR.append(r_)
+        print(f"  miss {n_ + 1}/{len(MJ)} {r_[0]} {r_[5][:80]} | {(time.time() - t0) / 60:.1f} min", flush=True)
+        with open(f"{OUT}/miss_progress.jsonl", "a") as fh: fh.write(json.dumps(dict(id=r_[0], n=len(r_[2]), note=r_[5][:200])) + chr(10))
+    print(f"miss analysis {(time.time() - t0) / 60:.1f} min | failed:", [(w, n[:200]) for w, _, _, _, _, n in MR if n], flush=True)
+    MISS, WIN, CHROMA = [], [], {}
+    for wid, cfg, rows_, wins_, chroma, _ in MR:
+        tag = f"{cfg}@{[k for c, k in TARGETS if c == cfg][0]}"
+        for r in rows_: MISS.append(dict(r, target=tag))
+        for w in wins_: WIN.append(dict(w, target=tag))
+        CHROMA[wid] = chroma
+    MISS = pd.DataFrame(MISS, columns=["id", "ya", "nG", "gt", "len_px", "short", "cause", "target"]); WIN = pd.DataFrame(WIN)
+    for D_ in (MISS, WIN):
+        D_["split"] = D_.id.map(lambda i: C[i]["split"]); D_["part"] = D_.id.map(lambda i: C[i]["part"]); D_["mode"] = D_.id.map(lambda i: C[i].get("mode"))
+        D_["ink"] = D_.id.map(lambda i: "colour" if CHROMA.get(i, 0) >= 12 else "grey")
+        D_["bucket"] = pd.cut(D_.nG, [0, 2, 4, 6, 99], labels=["1-2", "3-4", "5-6", "7+"])
+    MISS.to_csv(f"{OUT}/miss_curves.csv", index=False); WIN.to_csv(f"{OUT}/miss_windows.csv", index=False)
 
-def gain(W, cause):
-    """score gained if the missed curves of `cause` became perfect pairs (well = mean of its windows, then mean of wells)"""
-    n = W[cause] if cause != "ALL" else W[CAUSES].sum(1)
-    S2 = (W.sF + n) / (W.pairs + n + 0.5 * (W.missed - n) + 0.5 * W.spurious)
-    return float((S2 - W.S).groupby(W.id).mean().mean())
-OUTT = []
-for tag, W in WIN.groupby("target"):
-    nwin = len(W); M = MISS[MISS.target == tag]
-    for cz in CAUSES + ["ALL"]:
-        cnt = int(W[cz].sum()) if cz != "ALL" else int(W[CAUSES].values.sum())
-        OUTT.append(dict(target=tag, cause=cz, n=cnt, per_window=cnt / nwin, score_gain=gain(W, cz),
-                         gain_dev=gain(W[W.split == "DEV"], cz), gain_conf=gain(W[W.split == "CONFIRM"], cz),
-                         short_share=float(M[M.cause == cz].short.mean()) if cz != "ALL" else float(M.short.mean())))
-CA = pd.DataFrame(OUTT); CA.to_csv(f"{OUT}/miss_causes.csv", index=False); print(CA.round(4).to_string(index=False))
-for tag, M in MISS.groupby("target"):
-    W = WIN[WIN.target == tag]
-    for by in ("bucket", "mode", "ink", "part"):
-        t = pd.crosstab(M[by], M.cause).reindex(columns=CAUSES, fill_value=0)
-        t.insert(0, "windows", W.groupby(by).size()); t.insert(1, "gt", W.groupby(by).nG.sum()); t.insert(2, "missed", W.groupby(by).missed.sum())
-        t.insert(3, "S", W.groupby(by).S.mean())
-        t.to_csv(f"{OUT}/miss_by_{by}_{tag.replace('@', '_')}.csv"); print(f"== {tag} by {by}"); print(t.round(3).to_string(), flush=True)
+    def gain(W, cause):
+        """score gained if the missed curves of `cause` became perfect pairs (well = mean of its windows, then mean of wells)"""
+        n = W[cause] if cause != "ALL" else W[CAUSES].sum(1)
+        S2 = (W.sF + n) / (W.pairs + n + 0.5 * (W.missed - n) + 0.5 * W.spurious)
+        return float((S2 - W.S).groupby(W.id).mean().mean())
+    OUTT = []
+    for tag, W in WIN.groupby("target"):
+        nwin = len(W); M = MISS[MISS.target == tag]
+        for cz in CAUSES + ["ALL"]:
+            cnt = int(W[cz].sum()) if cz != "ALL" else int(W[CAUSES].values.sum())
+            OUTT.append(dict(target=tag, cause=cz, n=cnt, per_window=cnt / nwin, score_gain=gain(W, cz),
+                             gain_dev=gain(W[W.split == "DEV"], cz), gain_conf=gain(W[W.split == "CONFIRM"], cz),
+                             short_share=float(M[M.cause == cz].short.mean()) if cz != "ALL" else float(M.short.mean())))
+    CA = pd.DataFrame(OUTT); CA.to_csv(f"{OUT}/miss_causes.csv", index=False); print(CA.round(4).to_string(index=False))
+    for tag, M in MISS.groupby("target"):
+        W = WIN[WIN.target == tag]
+        for by in ("bucket", "mode", "ink", "part"):
+            t = pd.crosstab(M[by], M.cause).reindex(columns=CAUSES, fill_value=0)
+            t.insert(0, "windows", W.groupby(by).size()); t.insert(1, "gt", W.groupby(by).nG.sum()); t.insert(2, "missed", W.groupby(by).missed.sum())
+            t.insert(3, "S", W.groupby(by).S.mean())
+            t.to_csv(f"{OUT}/miss_by_{by}_{tag.replace('@', '_')}.csv"); print(f"== {tag} by {by}"); print(t.round(3).to_string(), flush=True)

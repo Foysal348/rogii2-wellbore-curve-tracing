@@ -1,0 +1,57 @@
+{
+ "run": "E11",
+ "epochs": 3,
+ "done": 3,
+ "stopped": null,
+ "bs": 28,
+ "steps_per_epoch": 285,
+ "train_wells": 250,
+ "crops": 32,
+ "epoch_s": [
+  356.2,
+  371.4,
+  373.5
+ ],
+ "loss": [
+  0.4446,
+  0.3281,
+  0.3095
+ ],
+ "train_h": 0.5386688857608372,
+ "best_loss": 0.30384464676563555,
+ "mem": [
+  {
+   "cg": 28.479,
+   "cg_anon": 5.214,
+   "cg_file": 22.66,
+   "cg_shmem": 0.711,
+   "main_anon": 3.063,
+   "workers_anon": 13.921,
+   "n_workers": 4
+  },
+  {
+   "cg": 30.032,
+   "cg_anon": 6.059,
+   "cg_file": 23.383,
+   "cg_shmem": 0.689,
+   "main_anon": 3.064,
+   "workers_anon": 14.683,
+   "n_workers": 4
+  },
+  {
+   "cg": 29.522,
+   "cg_anon": 3.634,
+   "cg_file": 25.383,
+   "cg_shmem": 0.689,
+   "main_anon": 3.065,
+   "workers_anon": 12.247,
+   "n_workers": 4
+  }
+ ],
+ "mem_slopes": {
+  "cg": -0.5099929600000112,
+  "cg_anon": -2.4250900480000017,
+  "main_anon": 0.00010239999999920694,
+  "workers_anon": -2.435743744000004
+ }
+}

@@ -1,0 +1,47 @@
+[{"stream_name":"stderr","time":9.844871341,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.844913847,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.844918287,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.844921105,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.664983914,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.665021836,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.665027581,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.665032157,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":83.809924018,"data":"test modes {'RGB': 569, '1': 192, 'P': 184, 'RGBA': 51, 'L': 4} | train modes (1/5 sample) {'RGB': 901, 'RGBA': 101, '1': 48, 'P': 46, 'L': 4}\n"}
+,{"stream_name":"stdout","time":83.816316482,"data":"{'test_1': 40, 'test_P': 40, 'test_RGB': 20, 'train_1': 20, 'train_P': 20, 'train_RGB': 50}\n"}
+,{"stream_name":"stdout","time":86.238999097,"data":"  1/190 | 1.2 min\n"}
+,{"stream_name":"stdout","time":97.007334659,"data":"  21/190 | 1.4 min\n"}
+,{"stream_name":"stdout","time":107.216694511,"data":"  41/190 | 1.6 min\n"}
+,{"stream_name":"stdout","time":112.418715804,"data":"  61/190 | 1.6 min\n"}
+,{"stream_name":"stdout","time":118.432654141,"data":"  81/190 | 1.7 min\n"}
+,{"stream_name":"stdout","time":131.978418338,"data":"  101/190 | 2.0 min\n"}
+,{"stream_name":"stdout","time":141.808711231,"data":"  121/190 | 2.1 min\n"}
+,{"stream_name":"stdout","time":152.229510745,"data":"  141/190 | 2.3 min\n"}
+,{"stream_name":"stdout","time":228.187241408,"data":"  161/190 | 3.6 min\n"}
+,{"stream_name":"stdout","time":300.294307336,"data":"  181/190 | 4.8 min\n"}
+,{"stream_name":"stdout","time":327.580024545,"data":"                      ink  n_colours  run_med  run_p90     iso  gray_mean   sat_ink  frac_white\n"}
+,{"stream_name":"stdout","time":327.580065338,"data":"set                                                                                            \n"}
+,{"stream_name":"stdout","time":327.580072281,"data":"render_bin_dither  0.0991        2.0      1.0      3.0  0.1210   229.7365    0.0000      0.9009\n"}
+,{"stream_name":"stdout","time":327.580077484,"data":"render_bin_otsu    0.1208        2.0      2.0      6.0  0.0000   224.2040    0.0000      0.8792\n"}
+,{"stream_name":"stdout","time":327.580082495,"data":"render_bin_thr150  0.1056        2.0      2.0      6.0  0.0001   228.0680    0.0000      0.8944\n"}
+,{"stream_name":"stdout","time":327.58008737,"data":"render_bin_thr200  0.1487        2.0      1.5      5.0  0.0000   217.0827    0.0000      0.8513\n"}
+,{"stream_name":"stdout","time":327.580092479,"data":"render_pal16       0.0686       16.0      3.0      9.0  0.0002   229.9624   80.0044      0.8053\n"}
+,{"stream_name":"stdout","time":327.580097155,"data":"render_pal64       0.0715       63.0      3.0      8.3  0.0002   229.6696   67.9905      0.8114\n"}
+,{"stream_name":"stdout","time":327.580102236,"data":"render_pal8        0.0658        8.0      3.0      9.5  0.0002   230.3930  122.6385      0.8058\n"}
+,{"stream_name":"stdout","time":327.5801076,"data":"render_pal_web     0.0705       29.0      3.0      8.8  0.0002   231.6411   62.3381      0.8160\n"}
+,{"stream_name":"stdout","time":327.580131863,"data":"test_1             0.1370        2.0      2.0      6.0  0.0000   220.0587    0.0000      0.8630\n"}
+,{"stream_name":"stdout","time":327.580137047,"data":"test_P             0.0699       23.0      1.0      4.0  0.0282   234.7692  104.5487      0.8050\n"}
+,{"stream_name":"stdout","time":327.580140755,"data":"test_RGB           0.0673      272.5      3.0      9.0  0.0010   231.5794   65.9373      0.8292\n"}
+,{"stream_name":"stdout","time":327.580144781,"data":"train_1            0.1521        2.0      2.0      6.0  0.0000   216.2065    0.0000      0.8479\n"}
+,{"stream_name":"stdout","time":327.58014862,"data":"train_P            0.0919       23.0      1.0      4.0  0.0119   231.5525  112.4633      0.7918\n"}
+,{"stream_name":"stdout","time":327.58015292,"data":"train_RGB          0.0707      198.5      3.0      8.0  0.0002   229.6691   66.9240      0.8114\n"}
+,{"stream_name":"stdout","time":327.581136297,"data":"palette entries used, test_P: {'count': 40.0, 'mean': 22.7, 'std': 1.4, 'min': 18.0, '25%': 23.0, '50%': 23.0, '75%': 23.0, 'max': 24.0}\n"}
+,{"stream_name":"stdout","time":334.220853523,"data":"viz: ['render_1d12630d.png', 'render_3f1d4d09.png', 'render_42d195ea.png', 'render_58f610a5.png', 'test_1.png', 'test_P.png', 'train_1.png', 'train_P.png'] | total 5.3 min\n"}
+,{"stream_name":"stderr","time":337.765365786,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":337.765400566,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":337.961398572,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":337.961424971,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":338.849407438,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":338.943833781,"data":"[NbConvertApp] Writing 14872 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":342.090250829,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":342.761346045,"data":"[NbConvertApp] Writing 332295 bytes to __results__.html\n"}
+]

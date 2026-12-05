@@ -1,0 +1,536 @@
+[{"stream_name":"stderr","time":8.273861529,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.273910355,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.273932071,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.273937094,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.905260471,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.905291795,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.905296668,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.905300495,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.870894681,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":21.338412022,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":21.700062943,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":21.725821881999998,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":31.461392369,"data":"[E6] validation wells {('b11', 'CONFIRM'): 15, ('b11', 'DEV'): 15, ('b12', 'CONFIRM'): 30, ('b12', 'DEV'): 30} | training pool 5468 wells (30 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":201.827779521,"data":"[E1v3] zones of 5498 wells and modes of 5468 train + 1000 test images in 170 s\n"}
+,{"stream_name":"stdout","time":202.565298765,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":205.683783781,"data":"[E4b] E3 decoder ready (compile 2.0 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":205.795341749,"data":"[E1v3-mode] train mix: {'colour': 0.904, '1': 0.052, 'P': 0.044} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}\n"}
+,{"stream_name":"stdout","time":205.939289382,"data":"[E1v3-mode] epoch-1 mix: {'colour': 0.568, '1': 0.216, 'P': 0.216}\n"}
+,{"stream_name":"stdout","time":205.94457872,"data":"distinct wells seen over all epochs: 5301 of 5468\n"}
+,{"stream_name":"stdout","time":459.916495661,"data":"[E6-S1] GT polylines of 5301 / 5301 training wells cached in 254 s\n"}
+,{"stream_name":"stdout","time":460.106031002,"data":"epoch-1 wells per batch: {'b01': 28, 'b02': 15, 'b03': 19, 'b04': 17, 'b05': 22, 'b06': 20, 'b07': 24, 'b08': 20, 'b09': 26, 'b10': 24, 'b11': 35}\n"}
+,{"stream_name":"stdout","time":693.75088521,"data":"8000 crops from 250 wells in 232 s | curve pixels: 0.011\n"}
+,{"stream_name":"stdout","time":718.572818599,"data":"[DONOR] cfg: backbone convnextv2_tiny.fcmae_ft_in1k coord True lr 0.0001 wd 1e-05 pos_weight 10.0 amp True | donor epochs 30, batch 2 pages\n"}
+,{"stream_name":"stderr","time":719.47510351,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":719.475132767,"data":"\n"}
+,{"stream_name":"stderr","time":719.475138835,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":722.364282901,"data":"[DONOR] Stage2ConvNeXtV2: 32.0 M parameters\n"}
+,{"stream_name":"stdout","time":729.956244815,"data":"[DONOR] batch 56: out of GPU memory\n"}
+,{"stream_name":"stdout","time":730.716377367,"data":"[DONOR] batch 40: out of GPU memory\n"}
+,{"stream_name":"stdout","time":736.801320897,"data":"[DONOR] batch 28: fits, GPU peak 15.3 GB\n"}
+,{"stream_name":"stdout","time":1043.166381063,"data":"[DONOR] val crops 720 from 90 validation wells\n"}
+,{"stream_name":"stdout","time":1050.178865551,"data":"    step 0/285 loss 0.7044 (7 s)\n"}
+,{"stream_name":"stdout","time":1173.854684831,"data":"    step 100/285 loss 0.6838 (131 s)\n"}
+,{"stream_name":"stdout","time":1297.263198659,"data":"    step 200/285 loss 0.6621 (254 s)\n"}
+,{"stream_name":"stdout","time":1412.567536964,"data":"epoch 1/100 train loss 0.6375 | val loss 0.5504 (best) lr 1.32e-05 | 369 s | GPU peak 11.6 GB | cgroup 29.16 GB (anon 5.21) main 3.07 workers 13.93 GB\n"}
+,{"stream_name":"stdout","time":1426.137412893,"data":"  epoch 2: fresh crops from 250 wells (waited 14 s)\n"}
+,{"stream_name":"stdout","time":1432.529270467,"data":"    step 0/285 loss 0.5477 (20 s)\n"}
+,{"stream_name":"stdout","time":1555.944733203,"data":"    step 100/285 loss 0.5112 (143 s)\n"}
+,{"stream_name":"stdout","time":1679.937917488,"data":"    step 200/285 loss 0.4859 (267 s)\n"}
+,{"stream_name":"stdout","time":1797.922204912,"data":"epoch 2/100 train loss 0.4678 | val loss 0.4186 (best) lr 3.72e-05 | 385 s | GPU peak 11.6 GB | cgroup 29.28 GB (anon 4.81) main 3.07 workers 13.44 GB\n"}
+,{"stream_name":"stdout","time":1851.046496737,"data":"  epoch 3: fresh crops from 250 wells (waited 53 s)\n"}
+,{"stream_name":"stdout","time":1858.235467932,"data":"    step 0/285 loss 0.4466 (60 s)\n"}
+,{"stream_name":"stdout","time":1981.408779985,"data":"    step 100/285 loss 0.4053 (183 s)\n"}
+,{"stream_name":"stdout","time":2105.610211061,"data":"    step 200/285 loss 0.3957 (308 s)\n"}
+,{"stream_name":"stdout","time":2223.55538608,"data":"epoch 3/100 train loss 0.3873 | val loss 0.3559 (best) lr 6.69e-05 | 425 s | GPU peak 11.6 GB | cgroup 30.69 GB (anon 8.33) main 3.07 workers 16.97 GB\n"}
+,{"stream_name":"stdout","time":2291.504147853,"data":"  epoch 4: fresh crops from 250 wells (waited 68 s)\n"}
+,{"stream_name":"stdout","time":2298.224054356,"data":"    step 0/285 loss 0.3291 (75 s)\n"}
+,{"stream_name":"stdout","time":2421.326246381,"data":"    step 100/285 loss 0.3446 (198 s)\n"}
+,{"stream_name":"stdout","time":2543.681975321,"data":"    step 200/285 loss 0.3354 (320 s)\n"}
+,{"stream_name":"stdout","time":2660.492806057,"data":"epoch 4/100 train loss 0.3274 | val loss 0.3022 (best) lr 9.09e-05 | 437 s | GPU peak 11.6 GB | cgroup 29.14 GB (anon 5.50) main 3.07 workers 14.17 GB\n"}
+,{"stream_name":"stdout","time":2717.536097378,"data":"  epoch 5: fresh crops from 250 wells (waited 57 s)\n"}
+,{"stream_name":"stdout","time":2724.635954959,"data":"    step 0/285 loss 0.2885 (64 s)\n"}
+,{"stream_name":"stdout","time":2847.710714033,"data":"    step 100/285 loss 0.2882 (187 s)\n"}
+,{"stream_name":"stdout","time":2972.405349609,"data":"    step 200/285 loss 0.2810 (312 s)\n"}
+,{"stream_name":"stdout","time":3091.375250406,"data":"epoch 5/100 train loss 0.2732 | val loss 0.2524 (best) lr 1.00e-04 | 430 s | GPU peak 11.6 GB | cgroup 30.08 GB (anon 5.25) main 3.07 workers 13.99 GB\n"}
+,{"stream_name":"stdout","time":3143.318505296,"data":"  epoch 6: fresh crops from 250 wells (waited 52 s)\n"}
+,{"stream_name":"stdout","time":3149.283648142,"data":"    step 0/285 loss 0.2869 (58 s)\n"}
+,{"stream_name":"stdout","time":3271.948314308,"data":"    step 100/285 loss 0.2478 (181 s)\n"}
+,{"stream_name":"stdout","time":3394.051521432,"data":"    step 200/285 loss 0.2418 (303 s)\n"}
+,{"stream_name":"stdout","time":3509.426823575,"data":"epoch 6/100 train loss 0.2359 | val loss 0.2151 (best) lr 1.00e-04 | 418 s | GPU peak 11.6 GB | cgroup 31.07 GB (anon 7.22) main 3.07 workers 15.86 GB\n"}
+,{"stream_name":"stdout","time":3557.822738107,"data":"  epoch 7: fresh crops from 250 wells (waited 48 s)\n"}
+,{"stream_name":"stdout","time":3564.414468081,"data":"    step 0/285 loss 0.2116 (55 s)\n"}
+,{"stream_name":"stdout","time":3687.385689201,"data":"    step 100/285 loss 0.2051 (178 s)\n"}
+,{"stream_name":"stdout","time":3809.804160759,"data":"    step 200/285 loss 0.1997 (300 s)\n"}
+,{"stream_name":"stdout","time":3925.060273649,"data":"epoch 7/100 train loss 0.1967 | val loss 0.1868 (best) lr 9.99e-05 | 415 s | GPU peak 11.6 GB | cgroup 30.87 GB (anon 8.24) main 3.07 workers 16.66 GB\n"}
+,{"stream_name":"stdout","time":3990.863906481,"data":"  epoch 8: fresh crops from 250 wells (waited 66 s)\n"}
+,{"stream_name":"stdout","time":3996.914661834,"data":"    step 0/285 loss 0.1874 (72 s)\n"}
+,{"stream_name":"stdout","time":4119.229708629,"data":"    step 100/285 loss 0.1792 (194 s)\n"}
+,{"stream_name":"stdout","time":4240.016054822,"data":"    step 200/285 loss 0.1747 (315 s)\n"}
+,{"stream_name":"stdout","time":4355.346744114,"data":"epoch 8/100 train loss 0.1718 | val loss 0.1666 (best) lr 9.98e-05 | 430 s | GPU peak 11.6 GB | cgroup 28.83 GB (anon 4.26) main 3.07 workers 12.92 GB\n"}
+,{"stream_name":"stdout","time":4385.471998976,"data":"  epoch 9: fresh crops from 250 wells (waited 30 s)\n"}
+,{"stream_name":"stdout","time":4392.469520387,"data":"    step 0/285 loss 0.1652 (37 s)\n"}
+,{"stream_name":"stdout","time":4515.490329417,"data":"    step 100/285 loss 0.1639 (160 s)\n"}
+,{"stream_name":"stdout","time":4637.219816807,"data":"    step 200/285 loss 0.1633 (282 s)\n"}
+,{"stream_name":"stdout","time":4754.511211858,"data":"epoch 9/100 train loss 0.1603 | val loss 0.1522 (best) lr 9.96e-05 | 399 s | GPU peak 11.6 GB | cgroup 28.99 GB (anon 5.51) main 3.07 workers 14.14 GB\n"}
+,{"stream_name":"stdout","time":4790.003844714,"data":"  epoch 10: fresh crops from 250 wells (waited 35 s)\n"}
+,{"stream_name":"stdout","time":4795.879293974,"data":"    step 0/285 loss 0.1539 (41 s)\n"}
+,{"stream_name":"stdout","time":4918.031164076,"data":"    step 100/285 loss 0.1475 (163 s)\n"}
+,{"stream_name":"stdout","time":5041.299050066,"data":"    step 200/285 loss 0.1442 (287 s)\n"}
+,{"stream_name":"stdout","time":5158.438246805,"data":"epoch 10/100 train loss 0.1435 | val loss 0.1386 (best) lr 9.93e-05 | 403 s | GPU peak 11.6 GB | cgroup 30.21 GB (anon 4.83) main 3.07 workers 13.47 GB\n"}
+,{"stream_name":"stdout","time":5180.858953367,"data":"  epoch 11: fresh crops from 250 wells (waited 22 s)\n"}
+,{"stream_name":"stdout","time":5187.711907386,"data":"    step 0/285 loss 0.1451 (29 s)\n"}
+,{"stream_name":"stdout","time":5309.897536989,"data":"    step 100/285 loss 0.1346 (151 s)\n"}
+,{"stream_name":"stdout","time":5431.837828893,"data":"    step 200/285 loss 0.1327 (273 s)\n"}
+,{"stream_name":"stdout","time":5547.780069503,"data":"epoch 11/100 train loss 0.1309 | val loss 0.1307 (best) lr 9.90e-05 | 389 s | GPU peak 11.6 GB | cgroup 29.83 GB (anon 7.10) main 3.07 workers 15.52 GB\n"}
+,{"stream_name":"stdout","time":5609.728139918,"data":"  epoch 12: fresh crops from 250 wells (waited 62 s)\n"}
+,{"stream_name":"stdout","time":5614.638499624,"data":"    step 0/285 loss 0.1062 (67 s)\n"}
+,{"stream_name":"stdout","time":5737.366070671,"data":"    step 100/285 loss 0.1303 (190 s)\n"}
+,{"stream_name":"stdout","time":5858.6206445,"data":"    step 200/285 loss 0.1285 (311 s)\n"}
+,{"stream_name":"stdout","time":5975.707566178,"data":"epoch 12/100 train loss 0.1268 | val loss 0.1216 (best) lr 9.87e-05 | 428 s | GPU peak 11.6 GB | cgroup 30.63 GB (anon 7.86) main 3.07 workers 16.39 GB\n"}
+,{"stream_name":"stdout","time":6031.954047131,"data":"  epoch 13: fresh crops from 250 wells (waited 56 s)\n"}
+,{"stream_name":"stdout","time":6038.676471962,"data":"    step 0/285 loss 0.1264 (63 s)\n"}
+,{"stream_name":"stdout","time":6160.831700427,"data":"    step 100/285 loss 0.1196 (185 s)\n"}
+,{"stream_name":"stdout","time":6283.166735558,"data":"    step 200/285 loss 0.1187 (307 s)\n"}
+,{"stream_name":"stdout","time":6398.593715439,"data":"epoch 13/100 train loss 0.1172 | val loss 0.1191 (best) lr 9.83e-05 | 423 s | GPU peak 11.6 GB | cgroup 28.86 GB (anon 6.81) main 3.07 workers 15.44 GB\n"}
+,{"stream_name":"stdout","time":6473.392490255,"data":"  epoch 14: fresh crops from 250 wells (waited 75 s)\n"}
+,{"stream_name":"stdout","time":6479.608050049,"data":"    step 0/285 loss 0.1548 (81 s)\n"}
+,{"stream_name":"stdout","time":6601.709038836,"data":"    step 100/285 loss 0.1182 (203 s)\n"}
+,{"stream_name":"stdout","time":6724.120462531,"data":"    step 200/285 loss 0.1167 (326 s)\n"}
+,{"stream_name":"stdout","time":6840.552723399,"data":"epoch 14/100 train loss 0.1158 | val loss 0.1159 (best) lr 9.78e-05 | 441 s | GPU peak 11.6 GB | cgroup 30.41 GB (anon 6.96) main 3.07 workers 15.60 GB\n"}
+,{"stream_name":"stdout","time":6878.171494176,"data":"  epoch 15: fresh crops from 250 wells (waited 38 s)\n"}
+,{"stream_name":"stdout","time":6884.772840009,"data":"    step 0/285 loss 0.1087 (44 s)\n"}
+,{"stream_name":"stdout","time":7006.359769656,"data":"    step 100/285 loss 0.1082 (166 s)\n"}
+,{"stream_name":"stdout","time":7127.606990601,"data":"    step 200/285 loss 0.1078 (287 s)\n"}
+,{"stream_name":"stdout","time":7243.577298374,"data":"epoch 15/100 train loss 0.1068 | val loss 0.1132 (best) lr 9.73e-05 | 403 s | GPU peak 11.6 GB | cgroup 29.15 GB (anon 5.92) main 3.07 workers 14.45 GB\n"}
+,{"stream_name":"stdout","time":7290.439276242,"data":"  epoch 16: fresh crops from 250 wells (waited 47 s)\n"}
+,{"stream_name":"stdout","time":7297.247098404,"data":"    step 0/285 loss 0.1200 (54 s)\n"}
+,{"stream_name":"stdout","time":7420.368669438,"data":"    step 100/285 loss 0.1101 (177 s)\n"}
+,{"stream_name":"stdout","time":7543.220469423,"data":"    step 200/285 loss 0.1108 (300 s)\n"}
+,{"stream_name":"stdout","time":7658.725890465,"data":"epoch 16/100 train loss 0.1107 | val loss 0.1141 lr 9.67e-05 | 415 s | GPU peak 11.6 GB | cgroup 30.19 GB (anon 6.66) main 3.07 workers 15.33 GB\n"}
+,{"stream_name":"stdout","time":7697.174005124,"data":"  epoch 17: fresh crops from 250 wells (waited 38 s)\n"}
+,{"stream_name":"stdout","time":7703.132093582,"data":"    step 0/285 loss 0.0767 (44 s)\n"}
+,{"stream_name":"stdout","time":7823.581047615,"data":"    step 100/285 loss 0.1239 (165 s)\n"}
+,{"stream_name":"stdout","time":7945.343275156,"data":"    step 200/285 loss 0.1227 (287 s)\n"}
+,{"stream_name":"stdout","time":8061.125844019,"data":"epoch 17/100 train loss 0.1198 | val loss 0.1132 (best) lr 9.61e-05 | 402 s | GPU peak 11.6 GB | cgroup 28.25 GB (anon 6.06) main 3.07 workers 14.59 GB\n"}
+,{"stream_name":"stdout","time":8117.795390715,"data":"  epoch 18: fresh crops from 250 wells (waited 57 s)\n"}
+,{"stream_name":"stdout","time":8122.907658839,"data":"    step 0/285 loss 0.1009 (62 s)\n"}
+,{"stream_name":"stdout","time":8244.472287325,"data":"    step 100/285 loss 0.1051 (183 s)\n"}
+,{"stream_name":"stdout","time":8364.939659584,"data":"    step 200/285 loss 0.1041 (304 s)\n"}
+,{"stream_name":"stdout","time":8480.879217762,"data":"epoch 18/100 train loss 0.1039 | val loss 0.1039 (best) lr 9.54e-05 | 419 s | GPU peak 11.6 GB | cgroup 28.80 GB (anon 6.65) main 3.07 workers 15.15 GB\n"}
+,{"stream_name":"stdout","time":8514.899130556,"data":"  epoch 19: fresh crops from 250 wells (waited 34 s)\n"}
+,{"stream_name":"stdout","time":8521.121382493,"data":"    step 0/285 loss 0.1357 (40 s)\n"}
+,{"stream_name":"stdout","time":8642.409308752,"data":"    step 100/285 loss 0.1073 (161 s)\n"}
+,{"stream_name":"stdout","time":8764.523484482,"data":"    step 200/285 loss 0.1072 (284 s)\n"}
+,{"stream_name":"stdout","time":8879.857067029,"data":"epoch 19/100 train loss 0.1066 | val loss 0.1045 lr 9.47e-05 | 399 s | GPU peak 11.6 GB | cgroup 30.30 GB (anon 6.70) main 3.07 workers 15.23 GB\n"}
+,{"stream_name":"stdout","time":8916.707359003,"data":"  epoch 20: fresh crops from 250 wells (waited 37 s)\n"}
+,{"stream_name":"stdout","time":8923.047567626,"data":"    step 0/285 loss 0.0892 (43 s)\n"}
+,{"stream_name":"stdout","time":9044.701026062,"data":"    step 100/285 loss 0.1062 (165 s)\n"}
+,{"stream_name":"stdout","time":9167.729362394,"data":"    step 200/285 loss 0.1062 (288 s)\n"}
+,{"stream_name":"stdout","time":9282.999627548,"data":"epoch 20/100 train loss 0.1067 | val loss 0.1070 lr 9.40e-05 | 403 s | GPU peak 11.6 GB | cgroup 28.39 GB (anon 5.59) main 3.07 workers 14.25 GB\n"}
+,{"stream_name":"stdout","time":9317.749260308,"data":"  epoch 21: fresh crops from 250 wells (waited 35 s)\n"}
+,{"stream_name":"stdout","time":9323.707941752,"data":"    step 0/285 loss 0.0964 (41 s)\n"}
+,{"stream_name":"stdout","time":9445.920967304,"data":"    step 100/285 loss 0.1028 (163 s)\n"}
+,{"stream_name":"stdout","time":9568.235662861,"data":"    step 200/285 loss 0.1017 (285 s)\n"}
+,{"stream_name":"stdout","time":9682.978952631,"data":"epoch 21/100 train loss 0.1012 | val loss 0.1000 (best) lr 9.32e-05 | 400 s | GPU peak 11.6 GB | cgroup 30.49 GB (anon 5.39) main 3.07 workers 14.03 GB\n"}
+,{"stream_name":"stdout","time":9723.539926138,"data":"  epoch 22: fresh crops from 250 wells (waited 41 s)\n"}
+,{"stream_name":"stdout","time":9728.984484521,"data":"    step 0/285 loss 0.0974 (46 s)\n"}
+,{"stream_name":"stdout","time":9850.602367671,"data":"    step 100/285 loss 0.1225 (168 s)\n"}
+,{"stream_name":"stdout","time":9973.341401061,"data":"    step 200/285 loss 0.1173 (290 s)\n"}
+,{"stream_name":"stdout","time":10089.767683981,"data":"epoch 22/100 train loss 0.1147 | val loss 0.0994 (best) lr 9.23e-05 | 406 s | GPU peak 11.6 GB | cgroup 28.92 GB (anon 6.40) main 3.07 workers 15.03 GB\n"}
+,{"stream_name":"stdout","time":10134.792150206,"data":"  epoch 23: fresh crops from 250 wells (waited 45 s)\n"}
+,{"stream_name":"stdout","time":10141.662178434,"data":"    step 0/285 loss 0.0864 (52 s)\n"}
+,{"stream_name":"stdout","time":10263.737687174,"data":"    step 100/285 loss 0.1081 (174 s)\n"}
+,{"stream_name":"stdout","time":10386.830743772,"data":"    step 200/285 loss 0.1089 (297 s)\n"}
+,{"stream_name":"stdout","time":10502.587461195,"data":"epoch 23/100 train loss 0.1060 | val loss 0.1036 lr 9.14e-05 | 412 s | GPU peak 11.6 GB | cgroup 28.50 GB (anon 5.86) main 3.07 workers 14.50 GB\n"}
+,{"stream_name":"stdout","time":10542.65167748,"data":"  epoch 24: fresh crops from 250 wells (waited 40 s)\n"}
+,{"stream_name":"stdout","time":10548.651633386,"data":"    step 0/285 loss 0.1240 (46 s)\n"}
+,{"stream_name":"stdout","time":10670.434968909,"data":"    step 100/285 loss 0.1222 (168 s)\n"}
+,{"stream_name":"stdout","time":10792.48220114,"data":"    step 200/285 loss 0.1170 (290 s)\n"}
+,{"stream_name":"stdout","time":10908.352222086,"data":"epoch 24/100 train loss 0.1153 | val loss 0.1000 lr 9.04e-05 | 405 s | GPU peak 11.6 GB | cgroup 30.41 GB (anon 7.07) main 3.07 workers 15.60 GB\n"}
+,{"stream_name":"stdout","time":10941.813418495,"data":"  epoch 25: fresh crops from 250 wells (waited 33 s)\n"}
+,{"stream_name":"stdout","time":10948.887748785,"data":"    step 0/285 loss 0.0934 (41 s)\n"}
+,{"stream_name":"stdout","time":11070.162330698,"data":"    step 100/285 loss 0.1156 (162 s)\n"}
+,{"stream_name":"stdout","time":11191.327585841,"data":"    step 200/285 loss 0.1145 (283 s)\n"}
+,{"stream_name":"stdout","time":11308.640618534,"data":"epoch 25/100 train loss 0.1148 | val loss 0.1121 lr 8.95e-05 | 400 s | GPU peak 11.6 GB | cgroup 29.25 GB (anon 5.87) main 3.07 workers 14.52 GB\n"}
+,{"stream_name":"stdout","time":11374.685329961,"data":"  epoch 26: fresh crops from 250 wells (waited 66 s)\n"}
+,{"stream_name":"stdout","time":11380.284570498,"data":"    step 0/285 loss 0.1223 (72 s)\n"}
+,{"stream_name":"stdout","time":11502.793024761,"data":"    step 100/285 loss 0.1028 (194 s)\n"}
+,{"stream_name":"stdout","time":11624.899656256,"data":"    step 200/285 loss 0.1014 (316 s)\n"}
+,{"stream_name":"stdout","time":11741.466840401,"data":"epoch 26/100 train loss 0.1006 | val loss 0.1019 lr 8.84e-05 | 432 s | GPU peak 11.6 GB | cgroup 29.26 GB (anon 7.21) main 3.07 workers 15.73 GB\n"}
+,{"stream_name":"stdout","time":11817.108131735,"data":"  epoch 27: fresh crops from 250 wells (waited 76 s)\n"}
+,{"stream_name":"stdout","time":11823.497139524,"data":"    step 0/285 loss 0.0929 (82 s)\n"}
+,{"stream_name":"stdout","time":11946.012788038,"data":"    step 100/285 loss 0.1056 (204 s)\n"}
+,{"stream_name":"stdout","time":12069.839586051,"data":"    step 200/285 loss 0.1060 (328 s)\n"}
+,{"stream_name":"stdout","time":12185.276443061,"data":"epoch 27/100 train loss 0.1042 | val loss 0.0988 (best) lr 8.73e-05 | 444 s | GPU peak 11.6 GB | cgroup 31.12 GB (anon 8.43) main 3.07 workers 17.17 GB\n"}
+,{"stream_name":"stdout","time":12201.32795174,"data":"  epoch 28: fresh crops from 250 wells (waited 16 s)\n"}
+,{"stream_name":"stdout","time":12209.293729888,"data":"    step 0/285 loss 0.0951 (24 s)\n"}
+,{"stream_name":"stdout","time":12330.440576065,"data":"    step 100/285 loss 0.1075 (145 s)\n"}
+,{"stream_name":"stdout","time":12452.637793321,"data":"    step 200/285 loss 0.1049 (267 s)\n"}
+,{"stream_name":"stdout","time":12568.511116785,"data":"epoch 28/100 train loss 0.1051 | val loss 0.1009 lr 8.62e-05 | 383 s | GPU peak 11.6 GB | cgroup 31.12 GB (anon 4.60) main 3.07 workers 13.13 GB\n"}
+,{"stream_name":"stdout","time":12603.502259139,"data":"  epoch 29: fresh crops from 250 wells (waited 35 s)\n"}
+,{"stream_name":"stdout","time":12608.201616196,"data":"    step 0/285 loss 0.0823 (40 s)\n"}
+,{"stream_name":"stdout","time":12731.262017242,"data":"    step 100/285 loss 0.0953 (163 s)\n"}
+,{"stream_name":"stdout","time":12852.23250027,"data":"    step 200/285 loss 0.0951 (284 s)\n"}
+,{"stream_name":"stdout","time":12968.146827337,"data":"epoch 29/100 train loss 0.0953 | val loss 0.0981 (best) lr 8.51e-05 | 399 s | GPU peak 11.6 GB | cgroup 28.21 GB (anon 5.19) main 3.07 workers 13.71 GB\n"}
+,{"stream_name":"stdout","time":13029.460661473,"data":"  epoch 30: fresh crops from 250 wells (waited 61 s)\n"}
+,{"stream_name":"stdout","time":13035.346153546,"data":"    step 0/285 loss 0.1835 (67 s)\n"}
+,{"stream_name":"stdout","time":13156.949532395,"data":"    step 100/285 loss 0.1040 (189 s)\n"}
+,{"stream_name":"stdout","time":13279.145187345,"data":"    step 200/285 loss 0.1010 (311 s)\n"}
+,{"stream_name":"stdout","time":13394.937407365,"data":"epoch 30/100 train loss 0.1027 | val loss 0.0986 lr 8.39e-05 | 426 s | GPU peak 11.6 GB | cgroup 30.42 GB (anon 6.78) main 3.07 workers 15.44 GB\n"}
+,{"stream_name":"stdout","time":13425.97355556,"data":"  epoch 31: fresh crops from 250 wells (waited 31 s)\n"}
+,{"stream_name":"stdout","time":13431.977569546,"data":"    step 0/285 loss 0.0939 (37 s)\n"}
+,{"stream_name":"stdout","time":13553.667653407,"data":"    step 100/285 loss 0.1069 (159 s)\n"}
+,{"stream_name":"stdout","time":13676.115785582,"data":"    step 200/285 loss 0.1064 (281 s)\n"}
+,{"stream_name":"stdout","time":13792.710978084,"data":"epoch 31/100 train loss 0.1045 | val loss 0.0950 (best) lr 8.26e-05 | 397 s | GPU peak 11.6 GB | cgroup 30.59 GB (anon 7.86) main 3.07 workers 16.63 GB\n"}
+,{"stream_name":"stdout","time":13854.047319485,"data":"  epoch 32: fresh crops from 250 wells (waited 61 s)\n"}
+,{"stream_name":"stdout","time":13860.51210934,"data":"    step 0/285 loss 0.1157 (68 s)\n"}
+,{"stream_name":"stdout","time":13982.407167826,"data":"    step 100/285 loss 0.1029 (190 s)\n"}
+,{"stream_name":"stdout","time":14103.537789869,"data":"    step 200/285 loss 0.1010 (311 s)\n"}
+,{"stream_name":"stdout","time":14219.513562908,"data":"epoch 32/100 train loss 0.1008 | val loss 0.1033 lr 8.14e-05 | 426 s | GPU peak 11.6 GB | cgroup 30.60 GB (anon 5.91) main 3.07 workers 14.55 GB\n"}
+,{"stream_name":"stdout","time":14265.633673339,"data":"  epoch 33: fresh crops from 250 wells (waited 46 s)\n"}
+,{"stream_name":"stdout","time":14272.427293437,"data":"    step 0/285 loss 0.1101 (53 s)\n"}
+,{"stream_name":"stdout","time":14394.383182174,"data":"    step 100/285 loss 0.1069 (175 s)\n"}
+,{"stream_name":"stdout","time":14517.846198684,"data":"    step 200/285 loss 0.1060 (298 s)\n"}
+,{"stream_name":"stdout","time":14632.79432784,"data":"epoch 33/100 train loss 0.1064 | val loss 0.1004 lr 8.01e-05 | 413 s | GPU peak 11.6 GB | cgroup 30.14 GB (anon 5.71) main 3.07 workers 14.35 GB\n"}
+,{"stream_name":"stdout","time":14677.027426469,"data":"  epoch 34: fresh crops from 250 wells (waited 44 s)\n"}
+,{"stream_name":"stdout","time":14683.33525901,"data":"    step 0/285 loss 0.1220 (51 s)\n"}
+,{"stream_name":"stdout","time":14804.866167964,"data":"    step 100/285 loss 0.0908 (172 s)\n"}
+,{"stream_name":"stdout","time":14926.901171507,"data":"    step 200/285 loss 0.0912 (294 s)\n"}
+,{"stream_name":"stdout","time":15042.701276908,"data":"epoch 34/100 train loss 0.0905 | val loss 0.0996 lr 7.87e-05 | 409 s | GPU peak 11.6 GB | cgroup 29.96 GB (anon 6.17) main 3.07 workers 14.79 GB\n"}
+,{"stream_name":"stdout","time":15081.484110482,"data":"  epoch 35: fresh crops from 250 wells (waited 39 s)\n"}
+,{"stream_name":"stdout","time":15087.846376101,"data":"    step 0/285 loss 0.1057 (45 s)\n"}
+,{"stream_name":"stdout","time":15211.345703263,"data":"    step 100/285 loss 0.1030 (169 s)\n"}
+,{"stream_name":"stdout","time":15334.54593978,"data":"    step 200/285 loss 0.1030 (292 s)\n"}
+,{"stream_name":"stdout","time":15450.418730823,"data":"epoch 35/100 train loss 0.1019 | val loss 0.0964 lr 7.73e-05 | 407 s | GPU peak 11.6 GB | cgroup 30.12 GB (anon 6.40) main 3.07 workers 15.06 GB\n"}
+,{"stream_name":"stdout","time":15495.597859891,"data":"  epoch 36: fresh crops from 250 wells (waited 45 s)\n"}
+,{"stream_name":"stdout","time":15502.167570162,"data":"    step 0/285 loss 0.0794 (52 s)\n"}
+,{"stream_name":"stdout","time":15624.937412225,"data":"    step 100/285 loss 0.0990 (174 s)\n"}
+,{"stream_name":"stdout","time":15746.708869251,"data":"    step 200/285 loss 0.0980 (296 s)\n"}
+,{"stream_name":"stdout","time":15861.646141925,"data":"epoch 36/100 train loss 0.0958 | val loss 0.0984 lr 7.59e-05 | 411 s | GPU peak 11.6 GB | cgroup 29.85 GB (anon 5.01) main 3.07 workers 13.75 GB\n"}
+,{"stream_name":"stdout","time":15914.772795407,"data":"  epoch 37: fresh crops from 250 wells (waited 53 s)\n"}
+,{"stream_name":"stdout","time":15919.751929535,"data":"    step 0/285 loss 0.1458 (58 s)\n"}
+,{"stream_name":"stdout","time":16042.275779142,"data":"    step 100/285 loss 0.1013 (181 s)\n"}
+,{"stream_name":"stdout","time":16164.080060069,"data":"    step 200/285 loss 0.0990 (302 s)\n"}
+,{"stream_name":"stdout","time":16281.062487473,"data":"epoch 37/100 train loss 0.0977 | val loss 0.0987 lr 7.45e-05 | 419 s | GPU peak 11.6 GB | cgroup 30.87 GB (anon 7.35) main 3.07 workers 15.87 GB\n"}
+,{"stream_name":"stdout","time":16348.816062934,"data":"  epoch 38: fresh crops from 250 wells (waited 68 s)\n"}
+,{"stream_name":"stdout","time":16354.672529165,"data":"    step 0/285 loss 0.0758 (74 s)\n"}
+,{"stream_name":"stdout","time":16477.183075964,"data":"    step 100/285 loss 0.1002 (196 s)\n"}
+,{"stream_name":"stdout","time":16598.938647445,"data":"    step 200/285 loss 0.0975 (318 s)\n"}
+,{"stream_name":"stdout","time":16712.941109298,"data":"epoch 38/100 train loss 0.0961 | val loss 0.0999 lr 7.31e-05 | 431 s | GPU peak 11.6 GB | cgroup 29.67 GB (anon 5.17) main 3.07 workers 13.69 GB\n"}
+,{"stream_name":"stdout","time":16784.374098228,"data":"  epoch 39: fresh crops from 250 wells (waited 71 s)\n"}
+,{"stream_name":"stdout","time":16790.395402441,"data":"    step 0/285 loss 0.0820 (77 s)\n"}
+,{"stream_name":"stdout","time":16913.292235419,"data":"    step 100/285 loss 0.1018 (200 s)\n"}
+,{"stream_name":"stdout","time":17035.254290032,"data":"    step 200/285 loss 0.0974 (322 s)\n"}
+,{"stream_name":"stdout","time":17150.290754187,"data":"epoch 39/100 train loss 0.0965 | val loss 0.0983 lr 7.16e-05 | 437 s | GPU peak 11.6 GB | cgroup 30.73 GB (anon 6.55) main 3.07 workers 15.21 GB\n"}
+,{"stream_name":"stdout","time":17204.092050266,"data":"  epoch 40: fresh crops from 250 wells (waited 54 s)\n"}
+,{"stream_name":"stdout","time":17210.57265818,"data":"    step 0/285 loss 0.0851 (60 s)\n"}
+,{"stream_name":"stdout","time":17331.33566594,"data":"    step 100/285 loss 0.0932 (181 s)\n"}
+,{"stream_name":"stdout","time":17454.202027163,"data":"    step 200/285 loss 0.0916 (304 s)\n"}
+,{"stream_name":"stdout","time":17571.299972135,"data":"epoch 40/100 train loss 0.0911 | val loss 0.0956 lr 7.01e-05 | 421 s | GPU peak 11.6 GB | cgroup 31.90 GB (anon 8.61) main 3.07 workers 17.25 GB\n"}
+,{"stream_name":"stdout","time":17606.339779034,"data":"  epoch 41: fresh crops from 250 wells (waited 35 s)\n"}
+,{"stream_name":"stdout","time":17613.322598235,"data":"    step 0/285 loss 0.1068 (42 s)\n"}
+,{"stream_name":"stdout","time":17734.732917357,"data":"    step 100/285 loss 0.0963 (163 s)\n"}
+,{"stream_name":"stdout","time":17856.607998714,"data":"    step 200/285 loss 0.0970 (285 s)\n"}
+,{"stream_name":"stdout","time":17970.531111938,"data":"epoch 41/100 train loss 0.0963 | val loss 0.0981 lr 6.86e-05 | 399 s | GPU peak 11.6 GB | cgroup 30.07 GB (anon 6.16) main 3.07 workers 14.82 GB\n"}
+,{"stream_name":"stdout","time":18022.309387002,"data":"  epoch 42: fresh crops from 250 wells (waited 52 s)\n"}
+,{"stream_name":"stdout","time":18029.123649958,"data":"    step 0/285 loss 0.1464 (59 s)\n"}
+,{"stream_name":"stdout","time":18150.858862781,"data":"    step 100/285 loss 0.0938 (180 s)\n"}
+,{"stream_name":"stdout","time":18271.833778585,"data":"    step 200/285 loss 0.0932 (301 s)\n"}
+,{"stream_name":"stdout","time":18386.075994754,"data":"epoch 42/100 train loss 0.0911 | val loss 0.0981 lr 6.70e-05 | 415 s | GPU peak 11.6 GB | cgroup 29.03 GB (anon 4.79) main 3.07 workers 13.32 GB\n"}
+,{"stream_name":"stdout","time":18446.738499694,"data":"  epoch 43: fresh crops from 250 wells (waited 61 s)\n"}
+,{"stream_name":"stdout","time":18452.753332375,"data":"    step 0/285 loss 0.0831 (67 s)\n"}
+,{"stream_name":"stdout","time":18575.193148709,"data":"    step 100/285 loss 0.1062 (189 s)\n"}
+,{"stream_name":"stdout","time":18695.522839557,"data":"    step 200/285 loss 0.1024 (309 s)\n"}
+,{"stream_name":"stdout","time":18809.691218403,"data":"epoch 43/100 train loss 0.0997 | val loss 0.0979 lr 6.54e-05 | 423 s | GPU peak 11.6 GB | cgroup 29.40 GB (anon 6.40) main 3.07 workers 14.92 GB\n"}
+,{"stream_name":"stdout","time":18864.565337913,"data":"  epoch 44: fresh crops from 250 wells (waited 55 s)\n"}
+,{"stream_name":"stdout","time":18870.226249715,"data":"    step 0/285 loss 0.1278 (61 s)\n"}
+,{"stream_name":"stdout","time":18992.487655609,"data":"    step 100/285 loss 0.0867 (183 s)\n"}
+,{"stream_name":"stdout","time":19113.739062847,"data":"    step 200/285 loss 0.0863 (304 s)\n"}
+,{"stream_name":"stdout","time":19229.175999861,"data":"epoch 44/100 train loss 0.0849 | val loss 0.0993 lr 6.39e-05 | 419 s | GPU peak 11.6 GB | cgroup 30.09 GB (anon 5.74) main 3.07 workers 14.39 GB\n"}
+,{"stream_name":"stdout","time":19253.58563757,"data":"  epoch 45: fresh crops from 250 wells (waited 24 s)\n"}
+,{"stream_name":"stdout","time":19261.015796877,"data":"    step 0/285 loss 0.1006 (32 s)\n"}
+,{"stream_name":"stdout","time":19381.617714044,"data":"    step 100/285 loss 0.0895 (152 s)\n"}
+,{"stream_name":"stdout","time":19503.973545606,"data":"    step 200/285 loss 0.0911 (275 s)\n"}
+,{"stream_name":"stdout","time":19619.415577666,"data":"epoch 45/100 train loss 0.0915 | val loss 0.0958 lr 6.23e-05 | 390 s | GPU peak 11.6 GB | cgroup 30.73 GB (anon 7.71) main 3.07 workers 16.34 GB\n"}
+,{"stream_name":"stdout","time":19671.482601037,"data":"  epoch 46: fresh crops from 250 wells (waited 52 s)\n"}
+,{"stream_name":"stdout","time":19678.35688835,"data":"    step 0/285 loss 0.0999 (59 s)\n"}
+,{"stream_name":"stdout","time":19799.344502566,"data":"    step 100/285 loss 0.0907 (180 s)\n"}
+,{"stream_name":"stdout","time":19921.089335304,"data":"    step 200/285 loss 0.0902 (302 s)\n"}
+,{"stream_name":"stdout","time":20035.168998755,"data":"epoch 46/100 train loss 0.0900 | val loss 0.0985 lr 6.07e-05 | 415 s | GPU peak 11.6 GB | cgroup 31.15 GB (anon 6.27) main 3.07 workers 15.01 GB\n"}
+,{"stream_name":"stdout","time":20069.010484524,"data":"  epoch 47: fresh crops from 250 wells (waited 34 s)\n"}
+,{"stream_name":"stdout","time":20075.285430278,"data":"    step 0/285 loss 0.0659 (40 s)\n"}
+,{"stream_name":"stdout","time":20198.128039225,"data":"    step 100/285 loss 0.0941 (163 s)\n"}
+,{"stream_name":"stdout","time":20320.107562212,"data":"    step 200/285 loss 0.0916 (285 s)\n"}
+,{"stream_name":"stdout","time":20436.101587424,"data":"epoch 47/100 train loss 0.0908 | val loss 0.0973 lr 5.90e-05 | 400 s | GPU peak 11.6 GB | cgroup 29.48 GB (anon 5.68) main 3.07 workers 14.21 GB\n"}
+,{"stream_name":"stdout","time":20486.911465223,"data":"  epoch 48: fresh crops from 250 wells (waited 51 s)\n"}
+,{"stream_name":"stdout","time":20493.023550591,"data":"    step 0/285 loss 0.0956 (57 s)\n"}
+,{"stream_name":"stdout","time":20615.913330532,"data":"    step 100/285 loss 0.1006 (180 s)\n"}
+,{"stream_name":"stdout","time":20738.120632269,"data":"    step 200/285 loss 0.0980 (302 s)\n"}
+,{"stream_name":"stdout","time":20852.939696125,"data":"epoch 48/100 train loss 0.0976 | val loss 0.0971 lr 5.74e-05 | 416 s | GPU peak 11.6 GB | cgroup 28.94 GB (anon 5.35) main 3.07 workers 13.89 GB\n"}
+,{"stream_name":"stdout","time":20885.343235908,"data":"  epoch 49: fresh crops from 250 wells (waited 32 s)\n"}
+,{"stream_name":"stdout","time":20890.72224648,"data":"    step 0/285 loss 0.1280 (38 s)\n"}
+,{"stream_name":"stdout","time":21012.714889653,"data":"    step 100/285 loss 0.0990 (160 s)\n"}
+,{"stream_name":"stdout","time":21134.702519483,"data":"    step 200/285 loss 0.0988 (282 s)\n"}
+,{"stream_name":"stdout","time":21250.190440526,"data":"epoch 49/100 train loss 0.0969 | val loss 0.0962 lr 5.58e-05 | 397 s | GPU peak 11.6 GB | cgroup 29.42 GB (anon 4.97) main 3.07 workers 13.50 GB\n"}
+,{"stream_name":"stdout","time":21288.917848911,"data":"  epoch 50: fresh crops from 250 wells (waited 39 s)\n"}
+,{"stream_name":"stdout","time":21295.496076255,"data":"    step 0/285 loss 0.0737 (45 s)\n"}
+,{"stream_name":"stdout","time":21418.328998906,"data":"    step 100/285 loss 0.0867 (168 s)\n"}
+,{"stream_name":"stdout","time":21539.163698197,"data":"    step 200/285 loss 0.0860 (289 s)\n"}
+,{"stream_name":"stdout","time":21656.284669855,"data":"epoch 50/100 train loss 0.0847 | val loss 0.0956 lr 5.41e-05 | 406 s | GPU peak 11.6 GB | cgroup 30.01 GB (anon 8.01) main 3.07 workers 16.54 GB\n"}
+,{"stream_name":"stdout","time":21720.390524688,"data":"  epoch 51: fresh crops from 250 wells (waited 64 s)\n"}
+,{"stream_name":"stdout","time":21727.086344895,"data":"    step 0/285 loss 0.0823 (71 s)\n"}
+,{"stream_name":"stdout","time":21848.567621589,"data":"    step 100/285 loss 0.0846 (192 s)\n"}
+,{"stream_name":"stdout","time":21971.553677075,"data":"    step 200/285 loss 0.0856 (315 s)\n"}
+,{"stream_name":"stdout","time":22087.21099173,"data":"epoch 51/100 train loss 0.0845 | val loss 0.0971 lr 5.25e-05 | 431 s | GPU peak 11.6 GB | cgroup 30.06 GB (anon 4.65) main 3.07 workers 13.28 GB\n"}
+,{"stream_name":"stdout","time":22123.00983382,"data":"  epoch 52: fresh crops from 250 wells (waited 36 s)\n"}
+,{"stream_name":"stdout","time":22129.03038254,"data":"    step 0/285 loss 0.0843 (42 s)\n"}
+,{"stream_name":"stdout","time":22251.57711992,"data":"    step 100/285 loss 0.0968 (164 s)\n"}
+,{"stream_name":"stdout","time":22372.880800834,"data":"    step 200/285 loss 0.0944 (286 s)\n"}
+,{"stream_name":"stdout","time":22489.477498228,"data":"epoch 52/100 train loss 0.0932 | val loss 0.0947 (best) lr 5.08e-05 | 402 s | GPU peak 11.6 GB | cgroup 28.51 GB (anon 6.24) main 3.07 workers 14.76 GB\n"}
+,{"stream_name":"stdout","time":22523.916100704,"data":"  epoch 53: fresh crops from 250 wells (waited 34 s)\n"}
+,{"stream_name":"stdout","time":22530.509178721,"data":"    step 0/285 loss 0.0755 (41 s)\n"}
+,{"stream_name":"stdout","time":22652.83011939,"data":"    step 100/285 loss 0.0999 (163 s)\n"}
+,{"stream_name":"stdout","time":22774.204529635,"data":"    step 200/285 loss 0.0997 (285 s)\n"}
+,{"stream_name":"stdout","time":22889.532068172,"data":"epoch 53/100 train loss 0.0999 | val loss 0.0955 lr 4.92e-05 | 400 s | GPU peak 11.6 GB | cgroup 29.66 GB (anon 6.04) main 3.07 workers 14.57 GB\n"}
+,{"stream_name":"stdout","time":22941.736160583,"data":"  epoch 54: fresh crops from 250 wells (waited 52 s)\n"}
+,{"stream_name":"stdout","time":22948.48348661,"data":"    step 0/285 loss 0.1094 (59 s)\n"}
+,{"stream_name":"stdout","time":23070.66780418,"data":"    step 100/285 loss 0.0921 (181 s)\n"}
+,{"stream_name":"stdout","time":23192.321911663,"data":"    step 200/285 loss 0.0924 (303 s)\n"}
+,{"stream_name":"stdout","time":23307.890457711,"data":"epoch 54/100 train loss 0.0922 | val loss 0.0962 lr 4.75e-05 | 418 s | GPU peak 11.6 GB | cgroup 30.77 GB (anon 6.78) main 3.07 workers 15.39 GB\n"}
+,{"stream_name":"stdout","time":23365.085071899,"data":"  epoch 55: fresh crops from 250 wells (waited 57 s)\n"}
+,{"stream_name":"stdout","time":23371.80321107,"data":"    step 0/285 loss 0.0795 (64 s)\n"}
+,{"stream_name":"stdout","time":23493.996237293,"data":"    step 100/285 loss 0.0938 (186 s)\n"}
+,{"stream_name":"stdout","time":23616.475160635,"data":"    step 200/285 loss 0.0911 (309 s)\n"}
+,{"stream_name":"stdout","time":23733.525866932,"data":"epoch 55/100 train loss 0.0906 | val loss 0.0937 (best) lr 4.59e-05 | 425 s | GPU peak 11.6 GB | cgroup 29.14 GB (anon 4.74) main 3.07 workers 13.37 GB\n"}
+,{"stream_name":"stdout","time":23772.690040122,"data":"  epoch 56: fresh crops from 250 wells (waited 39 s)\n"}
+,{"stream_name":"stdout","time":23778.65454092,"data":"    step 0/285 loss 0.0937 (45 s)\n"}
+,{"stream_name":"stdout","time":23900.915945326,"data":"    step 100/285 loss 0.0939 (167 s)\n"}
+,{"stream_name":"stdout","time":24022.121046019,"data":"    step 200/285 loss 0.0923 (289 s)\n"}
+,{"stream_name":"stdout","time":24137.228190333,"data":"epoch 56/100 train loss 0.0925 | val loss 0.0940 lr 4.42e-05 | 403 s | GPU peak 11.6 GB | cgroup 31.05 GB (anon 6.67) main 3.07 workers 15.31 GB\n"}
+,{"stream_name":"stdout","time":24187.650591123,"data":"  epoch 57: fresh crops from 250 wells (waited 50 s)\n"}
+,{"stream_name":"stdout","time":24193.913242674,"data":"    step 0/285 loss 0.1112 (57 s)\n"}
+,{"stream_name":"stdout","time":24315.549970628,"data":"    step 100/285 loss 0.0962 (178 s)\n"}
+,{"stream_name":"stdout","time":24437.225760402,"data":"    step 200/285 loss 0.0936 (300 s)\n"}
+,{"stream_name":"stdout","time":24552.971800609,"data":"epoch 57/100 train loss 0.0937 | val loss 0.0944 lr 4.26e-05 | 415 s | GPU peak 11.6 GB | cgroup 31.79 GB (anon 6.55) main 3.07 workers 15.18 GB\n"}
+,{"stream_name":"stdout","time":24592.618274469,"data":"  epoch 58: fresh crops from 250 wells (waited 40 s)\n"}
+,{"stream_name":"stdout","time":24598.345945139,"data":"    step 0/285 loss 0.0819 (45 s)\n"}
+,{"stream_name":"stdout","time":24720.605172629,"data":"    step 100/285 loss 0.0857 (168 s)\n"}
+,{"stream_name":"stdout","time":24842.791913361,"data":"    step 200/285 loss 0.0859 (290 s)\n"}
+,{"stream_name":"stdout","time":24959.677136732,"data":"epoch 58/100 train loss 0.0873 | val loss 0.0936 (best) lr 4.10e-05 | 406 s | GPU peak 11.6 GB | cgroup 28.72 GB (anon 4.88) main 3.07 workers 13.50 GB\n"}
+,{"stream_name":"stdout","time":25030.636211016,"data":"  epoch 59: fresh crops from 250 wells (waited 71 s)\n"}
+,{"stream_name":"stdout","time":25037.478091152,"data":"    step 0/285 loss 0.1158 (78 s)\n"}
+,{"stream_name":"stdout","time":25158.972407747,"data":"    step 100/285 loss 0.0958 (199 s)\n"}
+,{"stream_name":"stdout","time":25282.275364087,"data":"    step 200/285 loss 0.0953 (323 s)\n"}
+,{"stream_name":"stdout","time":25396.8715933,"data":"epoch 59/100 train loss 0.0946 | val loss 0.0951 lr 3.93e-05 | 437 s | GPU peak 11.6 GB | cgroup 30.27 GB (anon 5.92) main 3.07 workers 14.72 GB\n"}
+,{"stream_name":"stdout","time":25428.967358094,"data":"  epoch 60: fresh crops from 250 wells (waited 32 s)\n"}
+,{"stream_name":"stdout","time":25435.19855996,"data":"    step 0/285 loss 0.0700 (38 s)\n"}
+,{"stream_name":"stdout","time":25558.269546267,"data":"    step 100/285 loss 0.0935 (161 s)\n"}
+,{"stream_name":"stdout","time":25680.744592945,"data":"    step 200/285 loss 0.0922 (284 s)\n"}
+,{"stream_name":"stdout","time":25796.176988223,"data":"epoch 60/100 train loss 0.0905 | val loss 0.0945 lr 3.77e-05 | 399 s | GPU peak 11.6 GB | cgroup 29.33 GB (anon 6.09) main 3.07 workers 14.83 GB\n"}
+,{"stream_name":"stdout","time":25836.517569391,"data":"  epoch 61: fresh crops from 250 wells (waited 40 s)\n"}
+,{"stream_name":"stdout","time":25842.263249763,"data":"    step 0/285 loss 0.0886 (46 s)\n"}
+,{"stream_name":"stdout","time":25965.260360604,"data":"    step 100/285 loss 0.0912 (169 s)\n"}
+,{"stream_name":"stdout","time":26087.698135271,"data":"    step 200/285 loss 0.0936 (292 s)\n"}
+,{"stream_name":"stdout","time":26203.734737715,"data":"epoch 61/100 train loss 0.0929 | val loss 0.0934 (best) lr 3.61e-05 | 407 s | GPU peak 11.6 GB | cgroup 28.37 GB (anon 4.41) main 3.07 workers 12.93 GB\n"}
+,{"stream_name":"stdout","time":26286.14310586,"data":"  epoch 62: fresh crops from 250 wells (waited 82 s)\n"}
+,{"stream_name":"stdout","time":26292.419790742,"data":"    step 0/285 loss 0.1015 (89 s)\n"}
+,{"stream_name":"stdout","time":26415.528854781,"data":"    step 100/285 loss 0.0938 (212 s)\n"}
+,{"stream_name":"stdout","time":26537.006677054,"data":"    step 200/285 loss 0.0928 (333 s)\n"}
+,{"stream_name":"stdout","time":26653.671334118,"data":"epoch 62/100 train loss 0.0918 | val loss 0.0937 lr 3.45e-05 | 450 s | GPU peak 11.6 GB | cgroup 29.55 GB (anon 8.16) main 3.07 workers 16.69 GB\n"}
+,{"stream_name":"stdout","time":26693.298785328,"data":"  epoch 63: fresh crops from 250 wells (waited 40 s)\n"}
+,{"stream_name":"stdout","time":26699.23055359,"data":"    step 0/285 loss 0.0845 (46 s)\n"}
+,{"stream_name":"stdout","time":26821.676603513,"data":"    step 100/285 loss 0.0943 (168 s)\n"}
+,{"stream_name":"stdout","time":26942.713299416,"data":"    step 200/285 loss 0.0905 (289 s)\n"}
+,{"stream_name":"stdout","time":27057.318651808,"data":"epoch 63/100 train loss 0.0890 | val loss 0.0933 (best) lr 3.30e-05 | 403 s | GPU peak 11.6 GB | cgroup 30.29 GB (anon 5.05) main 3.07 workers 13.67 GB\n"}
+,{"stream_name":"stdout","time":27097.245943513,"data":"  epoch 64: fresh crops from 250 wells (waited 40 s)\n"}
+,{"stream_name":"stdout","time":27103.628616263,"data":"    step 0/285 loss 0.0819 (46 s)\n"}
+,{"stream_name":"stdout","time":27226.194464051,"data":"    step 100/285 loss 0.0906 (169 s)\n"}
+,{"stream_name":"stdout","time":27348.690375979,"data":"    step 200/285 loss 0.0887 (291 s)\n"}
+,{"stream_name":"stdout","time":27463.780100731,"data":"epoch 64/100 train loss 0.0880 | val loss 0.0942 lr 3.14e-05 | 406 s | GPU peak 11.6 GB | cgroup 27.61 GB (anon 6.12) main 3.07 workers 14.86 GB\n"}
+,{"stream_name":"stdout","time":27532.476165986,"data":"  epoch 65: fresh crops from 250 wells (waited 69 s)\n"}
+,{"stream_name":"stdout","time":27538.59980924,"data":"    step 0/285 loss 0.0781 (75 s)\n"}
+,{"stream_name":"stdout","time":27661.743264691,"data":"    step 100/285 loss 0.0854 (198 s)\n"}
+,{"stream_name":"stdout","time":27784.513130334,"data":"    step 200/285 loss 0.0846 (321 s)\n"}
+,{"stream_name":"stdout","time":27901.093342724,"data":"epoch 65/100 train loss 0.0834 | val loss 0.0945 lr 2.99e-05 | 437 s | GPU peak 11.6 GB | cgroup 30.37 GB (anon 6.37) main 3.07 workers 15.00 GB\n"}
+,{"stream_name":"stdout","time":27964.439330847,"data":"  epoch 66: fresh crops from 250 wells (waited 63 s)\n"}
+,{"stream_name":"stdout","time":27969.867239393,"data":"    step 0/285 loss 0.0653 (69 s)\n"}
+,{"stream_name":"stdout","time":28092.132060052,"data":"    step 100/285 loss 0.0814 (191 s)\n"}
+,{"stream_name":"stdout","time":28214.567238636,"data":"    step 200/285 loss 0.0825 (313 s)\n"}
+,{"stream_name":"stdout","time":28331.833179607,"data":"epoch 66/100 train loss 0.0832 | val loss 0.0954 lr 2.84e-05 | 430 s | GPU peak 11.6 GB | cgroup 28.56 GB (anon 4.90) main 3.07 workers 13.43 GB\n"}
+,{"stream_name":"stdout","time":28386.17031358,"data":"  epoch 67: fresh crops from 250 wells (waited 54 s)\n"}
+,{"stream_name":"stdout","time":28393.147162341,"data":"    step 0/285 loss 0.0619 (61 s)\n"}
+,{"stream_name":"stdout","time":28515.370407691,"data":"    step 100/285 loss 0.0852 (183 s)\n"}
+,{"stream_name":"stdout","time":28637.729428923,"data":"    step 200/285 loss 0.0844 (306 s)\n"}
+,{"stream_name":"stdout","time":28754.888646105,"data":"epoch 67/100 train loss 0.0836 | val loss 0.0946 lr 2.69e-05 | 423 s | GPU peak 11.6 GB | cgroup 30.45 GB (anon 5.74) main 3.07 workers 14.27 GB\n"}
+,{"stream_name":"stdout","time":28790.567798005,"data":"  epoch 68: fresh crops from 250 wells (waited 36 s)\n"}
+,{"stream_name":"stdout","time":28798.427336812,"data":"    step 0/285 loss 0.0908 (44 s)\n"}
+,{"stream_name":"stdout","time":28920.896492563,"data":"    step 100/285 loss 0.0898 (166 s)\n"}
+,{"stream_name":"stdout","time":29043.772021127,"data":"    step 200/285 loss 0.0870 (289 s)\n"}
+,{"stream_name":"stdout","time":29159.58406488,"data":"epoch 68/100 train loss 0.0856 | val loss 0.0971 lr 2.55e-05 | 404 s | GPU peak 11.6 GB | cgroup 30.40 GB (anon 5.11) main 3.07 workers 13.74 GB\n"}
+,{"stream_name":"stdout","time":29208.870497926,"data":"  epoch 69: fresh crops from 250 wells (waited 49 s)\n"}
+,{"stream_name":"stdout","time":29214.594959338,"data":"    step 0/285 loss 0.1432 (55 s)\n"}
+,{"stream_name":"stdout","time":29337.207496353,"data":"    step 100/285 loss 0.0862 (178 s)\n"}
+,{"stream_name":"stdout","time":29460.14599928,"data":"    step 200/285 loss 0.0845 (301 s)\n"}
+,{"stream_name":"stdout","time":29576.076892391,"data":"epoch 69/100 train loss 0.0842 | val loss 0.0940 lr 2.40e-05 | 416 s | GPU peak 11.6 GB | cgroup 30.07 GB (anon 7.39) main 3.07 workers 16.05 GB\n"}
+,{"stream_name":"stdout","time":29604.93687976,"data":"  epoch 70: fresh crops from 250 wells (waited 29 s)\n"}
+,{"stream_name":"stdout","time":29611.407294012,"data":"    step 0/285 loss 0.0926 (35 s)\n"}
+,{"stream_name":"stdout","time":29732.901247085,"data":"    step 100/285 loss 0.0918 (157 s)\n"}
+,{"stream_name":"stdout","time":29855.673155548,"data":"    step 200/285 loss 0.0913 (280 s)\n"}
+,{"stream_name":"stdout","time":29972.740669592,"data":"epoch 70/100 train loss 0.0895 | val loss 0.0927 (best) lr 2.27e-05 | 396 s | GPU peak 11.6 GB | cgroup 31.17 GB (anon 6.03) main 3.07 workers 14.65 GB\n"}
+,{"stream_name":"stdout","time":29999.296952061,"data":"  epoch 71: fresh crops from 250 wells (waited 27 s)\n"}
+,{"stream_name":"stdout","time":30005.346497025,"data":"    step 0/285 loss 0.0972 (33 s)\n"}
+,{"stream_name":"stdout","time":30128.182704856,"data":"    step 100/285 loss 0.0923 (155 s)\n"}
+,{"stream_name":"stdout","time":30250.565523663,"data":"    step 200/285 loss 0.0903 (278 s)\n"}
+,{"stream_name":"stdout","time":30366.359889593,"data":"epoch 71/100 train loss 0.0896 | val loss 0.0945 lr 2.13e-05 | 393 s | GPU peak 11.6 GB | cgroup 30.24 GB (anon 6.55) main 3.07 workers 15.17 GB\n"}
+,{"stream_name":"stdout","time":30414.727344459,"data":"  epoch 72: fresh crops from 250 wells (waited 48 s)\n"}
+,{"stream_name":"stdout","time":30421.017492908,"data":"    step 0/285 loss 0.0690 (55 s)\n"}
+,{"stream_name":"stdout","time":30543.203026908,"data":"    step 100/285 loss 0.0819 (177 s)\n"}
+,{"stream_name":"stdout","time":30665.157512352,"data":"    step 200/285 loss 0.0822 (299 s)\n"}
+,{"stream_name":"stdout","time":30783.123900986,"data":"epoch 72/100 train loss 0.0814 | val loss 0.0947 lr 1.99e-05 | 416 s | GPU peak 11.6 GB | cgroup 30.68 GB (anon 6.45) main 3.07 workers 15.08 GB\n"}
+,{"stream_name":"stdout","time":30847.628028166,"data":"  epoch 73: fresh crops from 250 wells (waited 65 s)\n"}
+,{"stream_name":"stdout","time":30853.8824997,"data":"    step 0/285 loss 0.0742 (71 s)\n"}
+,{"stream_name":"stdout","time":30975.646116452,"data":"    step 100/285 loss 0.0972 (192 s)\n"}
+,{"stream_name":"stdout","time":31097.667764357,"data":"    step 200/285 loss 0.0953 (314 s)\n"}
+,{"stream_name":"stdout","time":31214.833505757,"data":"epoch 73/100 train loss 0.0947 | val loss 0.0906 (best) lr 1.86e-05 | 431 s | GPU peak 11.6 GB | cgroup 30.73 GB (anon 8.84) main 3.07 workers 17.51 GB\n"}
+,{"stream_name":"stdout","time":31261.406772869,"data":"  epoch 74: fresh crops from 250 wells (waited 47 s)\n"}
+,{"stream_name":"stdout","time":31267.609733873,"data":"    step 0/285 loss 0.0838 (53 s)\n"}
+,{"stream_name":"stdout","time":31389.794727133,"data":"    step 100/285 loss 0.0990 (175 s)\n"}
+,{"stream_name":"stdout","time":31511.438636137,"data":"    step 200/285 loss 0.0953 (297 s)\n"}
+,{"stream_name":"stdout","time":31627.243437287,"data":"epoch 74/100 train loss 0.0937 | val loss 0.0904 (best) lr 1.74e-05 | 412 s | GPU peak 11.6 GB | cgroup 31.33 GB (anon 6.24) main 3.07 workers 14.87 GB\n"}
+,{"stream_name":"stdout","time":31689.809453909,"data":"  epoch 75: fresh crops from 250 wells (waited 63 s)\n"}
+,{"stream_name":"stdout","time":31695.298693132,"data":"    step 0/285 loss 0.0867 (68 s)\n"}
+,{"stream_name":"stdout","time":31817.615059863,"data":"    step 100/285 loss 0.0897 (190 s)\n"}
+,{"stream_name":"stdout","time":31939.211081356,"data":"    step 200/285 loss 0.0883 (312 s)\n"}
+,{"stream_name":"stdout","time":32055.30022262,"data":"epoch 75/100 train loss 0.0872 | val loss 0.0906 lr 1.61e-05 | 428 s | GPU peak 11.6 GB | cgroup 30.10 GB (anon 5.53) main 3.07 workers 14.16 GB\n"}
+,{"stream_name":"stdout","time":32125.173756479,"data":"  epoch 76: fresh crops from 250 wells (waited 70 s)\n"}
+,{"stream_name":"stdout","time":32131.45385462,"data":"    step 0/285 loss 0.0735 (76 s)\n"}
+,{"stream_name":"stdout","time":32253.719607334,"data":"    step 100/285 loss 0.0886 (198 s)\n"}
+,{"stream_name":"stdout","time":32375.292649429,"data":"    step 200/285 loss 0.0886 (320 s)\n"}
+,{"stream_name":"stdout","time":32491.460923868,"data":"epoch 76/100 train loss 0.0887 | val loss 0.0916 lr 1.49e-05 | 436 s | GPU peak 11.6 GB | cgroup 29.82 GB (anon 4.89) main 3.07 workers 13.39 GB\n"}
+,{"stream_name":"stdout","time":32533.460454333,"data":"  epoch 77: fresh crops from 250 wells (waited 42 s)\n"}
+,{"stream_name":"stdout","time":32539.942736272,"data":"    step 0/285 loss 0.1089 (49 s)\n"}
+,{"stream_name":"stdout","time":32662.9711099,"data":"    step 100/285 loss 0.0916 (171 s)\n"}
+,{"stream_name":"stdout","time":32783.496397201,"data":"    step 200/285 loss 0.0898 (292 s)\n"}
+,{"stream_name":"stdout","time":32898.255220643,"data":"epoch 77/100 train loss 0.0895 | val loss 0.0921 lr 1.38e-05 | 406 s | GPU peak 11.6 GB | cgroup 29.58 GB (anon 5.05) main 3.07 workers 13.69 GB\n"}
+,{"stream_name":"stdout","time":32935.468610162,"data":"  epoch 78: fresh crops from 250 wells (waited 37 s)\n"}
+,{"stream_name":"stdout","time":32941.442950164,"data":"    step 0/285 loss 0.0719 (43 s)\n"}
+,{"stream_name":"stdout","time":33065.091732907,"data":"    step 100/285 loss 0.0879 (167 s)\n"}
+,{"stream_name":"stdout","time":33187.077071476,"data":"    step 200/285 loss 0.0858 (289 s)\n"}
+,{"stream_name":"stdout","time":33301.534824281,"data":"epoch 78/100 train loss 0.0857 | val loss 0.0913 lr 1.27e-05 | 403 s | GPU peak 11.6 GB | cgroup 29.87 GB (anon 5.86) main 3.07 workers 14.48 GB\n"}
+,{"stream_name":"stdout","time":33345.823000502,"data":"  epoch 79: fresh crops from 250 wells (waited 44 s)\n"}
+,{"stream_name":"stdout","time":33352.345646473,"data":"    step 0/285 loss 0.0772 (51 s)\n"}
+,{"stream_name":"stdout","time":33475.076788114,"data":"    step 100/285 loss 0.0959 (173 s)\n"}
+,{"stream_name":"stdout","time":33598.001771006,"data":"    step 200/285 loss 0.0931 (296 s)\n"}
+,{"stream_name":"stdout","time":33714.597285304,"data":"epoch 79/100 train loss 0.0917 | val loss 0.0912 lr 1.16e-05 | 413 s | GPU peak 11.6 GB | cgroup 30.93 GB (anon 6.71) main 3.07 workers 15.34 GB\n"}
+,{"stream_name":"stdout","time":33774.262542756,"data":"  epoch 80: fresh crops from 250 wells (waited 60 s)\n"}
+,{"stream_name":"stdout","time":33781.53507908,"data":"    step 0/285 loss 0.0950 (67 s)\n"}
+,{"stream_name":"stdout","time":33902.859876305,"data":"    step 100/285 loss 0.0891 (188 s)\n"}
+,{"stream_name":"stdout","time":34024.920966532,"data":"    step 200/285 loss 0.0877 (310 s)\n"}
+,{"stream_name":"stdout","time":34142.769508782,"data":"epoch 80/100 train loss 0.0877 | val loss 0.0903 (best) lr 1.05e-05 | 428 s | GPU peak 11.6 GB | cgroup 27.81 GB (anon 4.58) main 3.07 workers 13.11 GB\n"}
+,{"stream_name":"stdout","time":34187.384248897,"data":"  epoch 81: fresh crops from 250 wells (waited 45 s)\n"}
+,{"stream_name":"stdout","time":34193.95047794,"data":"    step 0/285 loss 0.0943 (51 s)\n"}
+,{"stream_name":"stdout","time":34317.151166493,"data":"    step 100/285 loss 0.0893 (174 s)\n"}
+,{"stream_name":"stdout","time":34439.313690342,"data":"    step 200/285 loss 0.0896 (296 s)\n"}
+,{"stream_name":"stdout","time":34556.287001124,"data":"epoch 81/100 train loss 0.0886 | val loss 0.0914 lr 9.55e-06 | 413 s | GPU peak 11.6 GB | cgroup 29.14 GB (anon 5.89) main 3.07 workers 14.38 GB\n"}
+,{"stream_name":"stdout","time":34600.365848451,"data":"  epoch 82: fresh crops from 250 wells (waited 44 s)\n"}
+,{"stream_name":"stdout","time":34606.238297153,"data":"    step 0/285 loss 0.0876 (50 s)\n"}
+,{"stream_name":"stdout","time":34728.751090227,"data":"    step 100/285 loss 0.0820 (172 s)\n"}
+,{"stream_name":"stdout","time":34851.432686624,"data":"    step 200/285 loss 0.0816 (295 s)\n"}
+,{"stream_name":"stdout","time":34966.541803262,"data":"epoch 82/100 train loss 0.0815 | val loss 0.0907 lr 8.60e-06 | 410 s | GPU peak 11.6 GB | cgroup 31.08 GB (anon 6.93) main 3.07 workers 15.59 GB\n"}
+,{"stream_name":"stdout","time":35017.528884849,"data":"  epoch 83: fresh crops from 250 wells (waited 51 s)\n"}
+,{"stream_name":"stdout","time":35023.984507129,"data":"    step 0/285 loss 0.1034 (57 s)\n"}
+,{"stream_name":"stdout","time":35146.367268051,"data":"    step 100/285 loss 0.0830 (180 s)\n"}
+,{"stream_name":"stdout","time":35268.7287313,"data":"    step 200/285 loss 0.0820 (302 s)\n"}
+,{"stream_name":"stdout","time":35385.386406936,"data":"epoch 83/100 train loss 0.0818 | val loss 0.0904 lr 7.70e-06 | 418 s | GPU peak 11.6 GB | cgroup 30.61 GB (anon 5.06) main 3.07 workers 13.69 GB\n"}
+,{"stream_name":"stdout","time":35427.710187439,"data":"  epoch 84: fresh crops from 250 wells (waited 42 s)\n"}
+,{"stream_name":"stdout","time":35433.77779662,"data":"    step 0/285 loss 0.0920 (48 s)\n"}
+,{"stream_name":"stdout","time":35555.808154107,"data":"    step 100/285 loss 0.0911 (170 s)\n"}
+,{"stream_name":"stdout","time":35678.730698256,"data":"    step 200/285 loss 0.0901 (293 s)\n"}
+,{"stream_name":"stdout","time":35793.606541769,"data":"epoch 84/100 train loss 0.0893 | val loss 0.0905 lr 6.84e-06 | 408 s | GPU peak 11.6 GB | cgroup 29.11 GB (anon 5.55) main 3.07 workers 14.07 GB\n"}
+,{"stream_name":"stdout","time":35851.905004694,"data":"  epoch 85: fresh crops from 250 wells (waited 58 s)\n"}
+,{"stream_name":"stdout","time":35857.888170458,"data":"    step 0/285 loss 0.0923 (64 s)\n"}
+,{"stream_name":"stdout","time":35979.794136848,"data":"    step 100/285 loss 0.0937 (186 s)\n"}
+,{"stream_name":"stdout","time":36101.899779639,"data":"    step 200/285 loss 0.0919 (308 s)\n"}
+,{"stream_name":"stdout","time":36217.910664583,"data":"epoch 85/100 train loss 0.0903 | val loss 0.0906 lr 6.03e-06 | 423 s | GPU peak 11.6 GB | cgroup 31.37 GB (anon 6.43) main 3.07 workers 14.99 GB\n"}
+,{"stream_name":"stdout","time":36266.408908595,"data":"  epoch 86: fresh crops from 250 wells (waited 49 s)\n"}
+,{"stream_name":"stdout","time":36272.166553094,"data":"    step 0/285 loss 0.1128 (54 s)\n"}
+,{"stream_name":"stdout","time":36393.95520495,"data":"    step 100/285 loss 0.0921 (176 s)\n"}
+,{"stream_name":"stdout","time":36515.245428065,"data":"    step 200/285 loss 0.0926 (297 s)\n"}
+,{"stream_name":"stdout","time":36631.302712158,"data":"epoch 86/100 train loss 0.0922 | val loss 0.0899 (best) lr 5.26e-06 | 413 s | GPU peak 11.6 GB | cgroup 30.80 GB (anon 6.77) main 3.07 workers 15.40 GB\n"}
+,{"stream_name":"stdout","time":36671.403271877,"data":"  epoch 87: fresh crops from 250 wells (waited 40 s)\n"}
+,{"stream_name":"stdout","time":36679.505843027,"data":"    step 0/285 loss 0.0956 (48 s)\n"}
+,{"stream_name":"stdout","time":36801.336143588,"data":"    step 100/285 loss 0.1042 (170 s)\n"}
+,{"stream_name":"stdout","time":36924.037500904,"data":"    step 200/285 loss 0.1021 (293 s)\n"}
+,{"stream_name":"stdout","time":37039.719507737,"data":"epoch 87/100 train loss 0.1010 | val loss 0.0897 (best) lr 4.55e-06 | 408 s | GPU peak 11.6 GB | cgroup 30.63 GB (anon 5.62) main 3.07 workers 14.14 GB\n"}
+,{"stream_name":"stdout","time":37075.007709998,"data":"  epoch 88: fresh crops from 250 wells (waited 35 s)\n"}
+,{"stream_name":"stdout","time":37081.547074819,"data":"    step 0/285 loss 0.0906 (42 s)\n"}
+,{"stream_name":"stdout","time":37205.107057887,"data":"    step 100/285 loss 0.0924 (165 s)\n"}
+,{"stream_name":"stdout","time":37326.485632317,"data":"    step 200/285 loss 0.0913 (287 s)\n"}
+,{"stream_name":"stdout","time":37442.356635191,"data":"epoch 88/100 train loss 0.0890 | val loss 0.0902 lr 3.89e-06 | 402 s | GPU peak 11.6 GB | cgroup 31.00 GB (anon 7.55) main 3.07 workers 16.07 GB\n"}
+,{"stream_name":"stdout","time":37504.173135664,"data":"  epoch 89: fresh crops from 250 wells (waited 62 s)\n"}
+,{"stream_name":"stdout","time":37510.502396233,"data":"    step 0/285 loss 0.0891 (68 s)\n"}
+,{"stream_name":"stdout","time":37634.695352264,"data":"    step 100/285 loss 0.0889 (192 s)\n"}
+,{"stream_name":"stdout","time":37758.271705245,"data":"    step 200/285 loss 0.0885 (316 s)\n"}
+,{"stream_name":"stdout","time":37874.704279912,"data":"epoch 89/100 train loss 0.0885 | val loss 0.0904 lr 3.27e-06 | 432 s | GPU peak 11.6 GB | cgroup 30.25 GB (anon 6.48) main 3.07 workers 15.14 GB\n"}
+,{"stream_name":"stdout","time":37923.797375351,"data":"  epoch 90: fresh crops from 250 wells (waited 49 s)\n"}
+,{"stream_name":"stdout","time":37929.948144157,"data":"    step 0/285 loss 0.0839 (55 s)\n"}
+,{"stream_name":"stdout","time":38053.765170209,"data":"    step 100/285 loss 0.0884 (179 s)\n"}
+,{"stream_name":"stdout","time":38175.796687032,"data":"    step 200/285 loss 0.0922 (301 s)\n"}
+,{"stream_name":"stdout","time":38293.660063771,"data":"epoch 90/100 train loss 0.0915 | val loss 0.0903 lr 2.71e-06 | 418 s | GPU peak 11.6 GB | cgroup 31.74 GB (anon 6.22) main 3.07 workers 14.73 GB\n"}
+,{"stream_name":"stdout","time":38352.40082548,"data":"  epoch 91: fresh crops from 250 wells (waited 59 s)\n"}
+,{"stream_name":"stdout","time":38359.731855186,"data":"    step 0/285 loss 0.1200 (66 s)\n"}
+,{"stream_name":"stdout","time":38482.318561036,"data":"    step 100/285 loss 0.0943 (189 s)\n"}
+,{"stream_name":"stdout","time":38605.727626163,"data":"    step 200/285 loss 0.0933 (312 s)\n"}
+,{"stream_name":"stdout","time":38720.288247259,"data":"epoch 91/100 train loss 0.0926 | val loss 0.0905 lr 2.20e-06 | 426 s | GPU peak 11.6 GB | cgroup 29.97 GB (anon 6.89) main 3.07 workers 15.52 GB\n"}
+,{"stream_name":"stdout","time":38763.593015154,"data":"  epoch 92: fresh crops from 250 wells (waited 43 s)\n"}
+,{"stream_name":"stdout","time":38769.953066236,"data":"    step 0/285 loss 0.0947 (50 s)\n"}
+,{"stream_name":"stdout","time":38891.816832036,"data":"    step 100/285 loss 0.0907 (171 s)\n"}
+,{"stream_name":"stdout","time":39013.736655353,"data":"    step 200/285 loss 0.0900 (293 s)\n"}
+,{"stream_name":"stdout","time":39130.384160856,"data":"epoch 92/100 train loss 0.0905 | val loss 0.0901 lr 1.74e-06 | 410 s | GPU peak 11.6 GB | cgroup 30.86 GB (anon 5.10) main 3.07 workers 13.73 GB\n"}
+,{"stream_name":"stdout","time":39175.758924494,"data":"  epoch 93: fresh crops from 250 wells (waited 45 s)\n"}
+,{"stream_name":"stdout","time":39182.876910462,"data":"    step 0/285 loss 0.0987 (53 s)\n"}
+,{"stream_name":"stdout","time":39304.925502793,"data":"    step 100/285 loss 0.0897 (174 s)\n"}
+,{"stream_name":"stdout","time":39427.260032429,"data":"    step 200/285 loss 0.0879 (297 s)\n"}
+,{"stream_name":"stdout","time":39542.434228115,"data":"epoch 93/100 train loss 0.0875 | val loss 0.0902 lr 1.34e-06 | 412 s | GPU peak 11.6 GB | cgroup 30.98 GB (anon 7.07) main 3.07 workers 15.70 GB\n"}
+,{"stream_name":"stdout","time":39591.363447507,"data":"  epoch 94: fresh crops from 250 wells (waited 49 s)\n"}
+,{"stream_name":"stdout","time":39598.270930415,"data":"    step 0/285 loss 0.0991 (56 s)\n"}
+,{"stream_name":"stdout","time":39720.73153716,"data":"    step 100/285 loss 0.0957 (178 s)\n"}
+,{"stream_name":"stdout","time":39842.273590474,"data":"    step 200/285 loss 0.0985 (300 s)\n"}
+,{"stream_name":"stdout","time":39958.816250008,"data":"epoch 94/100 train loss 0.0978 | val loss 0.0898 lr 9.84e-07 | 416 s | GPU peak 11.6 GB | cgroup 28.56 GB (anon 4.22) main 3.07 workers 12.85 GB\n"}
+,{"stream_name":"stdout","time":39984.186926481,"data":"  epoch 95: fresh crops from 250 wells (waited 25 s)\n"}
+,{"stream_name":"stdout","time":39990.471288827,"data":"    step 0/285 loss 0.0841 (32 s)\n"}
+,{"stream_name":"stdout","time":40112.971068504,"data":"    step 100/285 loss 0.0975 (154 s)\n"}
+,{"stream_name":"stdout","time":40235.632417882,"data":"    step 200/285 loss 0.0970 (277 s)\n"}
+,{"stream_name":"stdout","time":40354.731686967,"data":"epoch 95/100 train loss 0.0961 | val loss 0.0894 (best) lr 6.85e-07 | 395 s | GPU peak 11.6 GB | cgroup 30.85 GB (anon 7.58) main 3.07 workers 16.08 GB\n"}
+,{"stream_name":"stdout","time":40406.661996611,"data":"  epoch 96: fresh crops from 250 wells (waited 52 s)\n"}
+,{"stream_name":"stdout","time":40412.465488346,"data":"    step 0/285 loss 0.0742 (58 s)\n"}
+,{"stream_name":"stdout","time":40535.451868828,"data":"    step 100/285 loss 0.0822 (181 s)\n"}
+,{"stream_name":"stdout","time":40656.641919221,"data":"    step 200/285 loss 0.0806 (302 s)\n"}
+,{"stream_name":"stdout","time":40773.447884806,"data":"epoch 96/100 train loss 0.0807 | val loss 0.0894 (best) lr 4.40e-07 | 418 s | GPU peak 11.6 GB | cgroup 29.43 GB (anon 6.07) main 3.07 workers 14.56 GB\n"}
+,{"stream_name":"stdout","time":40828.524820646,"data":"  epoch 97: fresh crops from 250 wells (waited 55 s)\n"}
+,{"stream_name":"stdout","time":40834.653199668,"data":"    step 0/285 loss 0.1060 (61 s)\n"}
+,{"stream_name":"stdout","time":40957.86525793,"data":"    step 100/285 loss 0.0944 (184 s)\n"}
+,{"stream_name":"stdout","time":41080.008077194,"data":"    step 200/285 loss 0.0914 (307 s)\n"}
+,{"stream_name":"stdout","time":41197.6169904,"data":"epoch 97/100 train loss 0.0914 | val loss 0.0893 (best) lr 2.49e-07 | 424 s | GPU peak 11.6 GB | cgroup 32.02 GB (anon 8.29) main 3.07 workers 16.93 GB\n"}
+,{"stream_name":"stdout","time":41250.933007141,"data":"  epoch 98: fresh crops from 250 wells (waited 53 s)\n"}
+,{"stream_name":"stdout","time":41257.062215838,"data":"    step 0/285 loss 0.0690 (60 s)\n"}
+,{"stream_name":"stdout","time":41380.321912258,"data":"    step 100/285 loss 0.0882 (183 s)\n"}
+,{"stream_name":"stdout","time":41503.708116482,"data":"    step 200/285 loss 0.0869 (306 s)\n"}
+,{"stream_name":"stdout","time":41620.706975116,"data":"epoch 98/100 train loss 0.0863 | val loss 0.0892 (best) lr 1.13e-07 | 423 s | GPU peak 11.6 GB | cgroup 31.58 GB (anon 10.82) main 3.07 workers 19.34 GB\n"}
+,{"stream_name":"stdout","time":41620.709191845,"data":"WARNING time guard: training stopped after epoch 98/100\n"}
+,{"stream_name":"stdout","time":41620.711014339,"data":"[E7-mem] slopes GB/epoch (from epoch 2): cg +0.008, cg_anon +0.001, main_anon +0.000, workers_anon +0.001\n"}
+,{"stream_name":"stdout","time":41676.236552424,"data":"[DONOR] inference weights: best.pth (epoch 98, val loss 0.0892)\n"}
+,{"stream_name":"stdout","time":41677.860186928,"data":"[DONOR] training done at 11.57 h\n"}
+,{"stream_name":"stdout","time":41678.285257002,"data":"[OPT] state.pth keys ['best_loss', 'bs', 'epoch', 'epochs', 'model', 'opt', 'scaler', 'sched', 'steps_per_epoch'] epoch 98 of 100\n"}
+,{"stream_name":"stdout","time":41678.383620437,"data":"[OPT] optimizer state loads\n"}
+,{"stream_name":"stdout","time":41678.387403988,"data":"[OPT] done: 98 epochs, mean epoch 414 s, train 11.56 h\n"}
+,{"stream_name":"stderr","time":41686.099765036,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":41686.099792483,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41686.365157555,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41686.365187366,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":41688.049936919,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":41688.192887104,"data":"[NbConvertApp] Writing 182853 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":41690.819630263,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":41691.929067025,"data":"[NbConvertApp] Writing 753548 bytes to __results__.html\n"}
+]
