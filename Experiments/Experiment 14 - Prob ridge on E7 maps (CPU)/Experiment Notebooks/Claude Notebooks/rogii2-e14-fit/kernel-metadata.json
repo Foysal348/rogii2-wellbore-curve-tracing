@@ -1,5 +1,5 @@
 {
- "id": "foysalemonshanto/rogii2-e14-fit",
+ "id": "hosen42/rogii2-e14-fit",
  "title": "rogii2-e14-fit",
  "code_file": "rogii2-e14-fit.ipynb",
  "language": "python",
@@ -13,8 +13,8 @@
  ],
  "competition_sources": [],
  "kernel_sources": [
-  "foysalemonshanto/rogii2-e14-cand-k1",
-  "foysalemonshanto/rogii2-e14-cand-k2",
-  "foysalemonshanto/rogii2-e14-cand-k3"
+  "hosen42/rogii2-e14-cand-k1",
+  "hosen42/rogii2-e14-cand-k2",
+  "hosen42/rogii2-e14-cand-k3"
  ]
 }
