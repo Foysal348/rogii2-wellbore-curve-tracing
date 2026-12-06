@@ -52,3 +52,7 @@ elif __name__ == "__main__" and not sys.argv[1:]:
 if __name__ == "__main__" and sys.argv[1:] == ["sel"]:
     write("rogii2-e14-sel", open(os.path.join(HERE, "e14_sel_src.py"), encoding="utf-8").read(), ("e10_common.py",),
           ["foysalemonshanto/rogii2-e7-full"] + [f"{OWNER}/rogii2-e14-cand-k{k + 1}" for k in range(N)])
+
+if __name__ == "__main__" and sys.argv[1:] == ["selcr"]:   # same selector on CR (no ridge): per-window S of CR+B for the 3-way oracle
+    write("rogii2-e14-sel-cr", open(os.path.join(HERE, "e14_sel_src.py"), encoding="utf-8").read().replace('os.environ.get("E14_CRSET", "CRR")', 'os.environ.get("E14_CRSET", "CR")'), ("e10_common.py",),
+          ["foysalemonshanto/rogii2-e7-full"] + [f"{OWNER}/rogii2-e14-cand-k{k + 1}" for k in range(N)])
