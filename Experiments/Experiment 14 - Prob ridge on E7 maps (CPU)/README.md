@@ -1,6 +1,6 @@
 # Experiment 14: prob ridge in colour_rows, on the E7 maps (CPU)
 
-**Status (2026-12-05):** kernels built, not run on Kaggle yet. Nothing submitted.
+**Status (2026-12-06):** ran on Kaggle (hosen42, CPU) on the E7 maps. **Result: NO.** The gate fails and the selector does not beat E10. Test kernels not run; nothing submitted.
 
 ## Idea
 colour_rows reads curves from the skeleton of the thresholded mask. Where two curves touch, the mask merges them into one
@@ -77,3 +77,35 @@ plumbing check.
 - **Oracle:** CRR 0.711 vs CR 0.692.
 - **Selector:** it picked almost no FIN windows with these small training sets (sel_win m0.05 0.6748 vs CRB 0.6743).
 - The real decision needs the 90-well run on E7 maps.
+
+## Kaggle run on E7 maps (2026-12-06, 90 val wells, kernels `hosen42/rogii2-e14-*`)
+cand: 90/90 wells, 0 failed. Outputs of fit and sel below.
+
+**Filter B (retrained cross-fit):** the gain is small and the gate says NO at every keep.
+
+| keep | B_CR | B_CRR | delta | CI90 | P(gain) |
+|---|---|---|---|---|---|
+| 0.10 | 0.7319 | 0.7376 | +0.006 | [−0.002, +0.012] | 0.90 |
+| 0.15 | 0.7323 | 0.7356 | +0.003 | [−0.003, +0.010] | 0.82 |
+| 0.25 | 0.7252 | 0.7311 | +0.006 | [−0.002, +0.013] | 0.90 |
+
+- Filter A1 (c5 filter, not retrained): +0.006 to +0.009, CI90 above 0, but below the +0.010 bar. A1 also looked better
+  than B locally in E9, yet B won on the LB, so A1 is not used for the decision.
+- Oracle: CRR 0.7574 vs CR 0.7530 (+0.004). On host maps it was +0.019.
+
+**Selector (E10 logic, CR replaced by CRR):**
+
+| policy | all | DEV | CONFIRM |
+|---|---|---|---|
+| E10 sel_win m0.05 (reference) | 0.7460 | 0.7852 | 0.7068 |
+| E14 sel_win m0.05 | 0.7442 | 0.7809 | 0.7075 |
+| E14 sel_win m0.0 | 0.7484 | 0.7875 | 0.7093 |
+| E14 oracle_window | 0.7668 | 0.8080 | 0.7256 |
+
+The chosen policy (m0.05) drops on DEV. m0.0 is higher on both splits, but picking it after seeing the result is
+selection on the validation set, and the margin (+0.002) is far below the 0.04 local-vs-LB optimism.
+
+**Why the gain shrank:** the ridge helped host maps by +0.02, but on E7 maps only by about +0.004. A likely reason is that
+E7 is trained on thin GT (S5), so its skeleton already sits on the ridge and few GT pixels are lost there.
+
+**Decision:** stop E14. Do not build the test or selector-test kernels.
