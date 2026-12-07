@@ -1,0 +1,21 @@
+[{"stream_name":"stderr","time":12.249797887,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.249857237,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.24986459,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.249880027,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.200800199,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.200835982,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.200840152,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.200843656,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.864171391,"data":"Writing e8_ceil.py\n"}
+,{"stream_name":"stdout","time":101.188960532,"data":"wells 152 {'colour': 96, 'pal': 28, 'bin': 28} | native metric: True\n"}
+,{"stream_name":"stdout","time":286.970148689,"data":"  1/152 01751196  | 4.5 min\n"}
+,{"stream_name":"stdout","time":2024.967770382,"data":"  10/152 10e18534 FAILED ValueError('operands could not be broadcast together with shapes (12,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":2024.968033963,"data":"  File \"/tmp/ipykernel_16/2647996403.py\", line 464, in job\n"}
+,{"stream_name":"stdout","time":2024.968046624,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":2024.968051275,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2024.968055655,"data":"  File \"/tmp/ipykernel_16/2647996403.py\", line 389, in heat\n"}
+,{"stream_name":"stdout","time":2024.968060211,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":2024.968074429,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":2024.96807965,"data":"ValueError: operands could not be broadcast together with shapes (12,) (30,) \n"}
+,{"stream_name":"stdout","time":2024.96808482,"data":" | 33.4 min\n"}
+]

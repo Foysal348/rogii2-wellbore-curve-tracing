@@ -1,0 +1,48 @@
+
+===== cell 2 start 16:49:38 =====
+[E4] cgroup RAM at start: 9.64 GB
+'11.6'
+[cell 2] ok in 3 s
+
+===== cell 4 start 16:49:41 =====
+input: /kaggle/input/datasets/asimandia/rogii-wellbore-test
+well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006
+curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]
+[cell 4] ok in 1 s
+
+===== cell 6 start 16:49:42 =====
+[E16-fix3] 100 b12 wells held out for filter/selector
+[E19-split] split_v1: train 5409 | DEV 152 CONFIRM 152 | SEL 200
+[E6] validation wells {('b01', 'CONFIRM'): 14, ('b01', 'DEV'): 14, ('b02', 'CONFIRM'): 16, ('b02', 'DEV'): 9, ('b03', 'CONFIRM'): 12, ('b03', 'DEV'): 11, ('b04', 'CONFIRM'): 15, ('b04', 'DEV'): 18, ('b05', 'CONFIRM'): 15, ('b05', 'DEV'): 9, ('b06', 'CONFIRM'): 8, ('b06', 'DEV'): 14, ('b07', 'CONFIRM'): 17, ('b07', 'DEV'): 10, ('b08', 'CONFIRM'): 12, ('b08', 'DEV'): 13, ('b09', 'CONFIRM'): 13, ('b09', 'DEV'): 11, ('b10', 'CONFIRM'): 11, ('b10', 'DEV'): 14, ('b11', 'CONFIRM'): 12, ('b11', 'DEV'): 8, ('b12', 'CONFIRM'): 7, ('b12', 'DEV'): 21} | training pool 5409 wells (504 b11 validation wells removed)
+[E1v3] zones of 5913 wells and modes of 5409 train + 1000 test images in 17 s
+[E16-render] test palettes 60 | colour wells -> binary 0.19, palette 0.19 (scale U(0.47, 0.58))
+[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)
+[E4b] E3 decoder ready (compile 1.5 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}
+[cell 6] ok in 35 s
+
+===== cell 8 start 16:50:17 =====
+[E1v3-mode] train mix: {'colour': 0.927, '1': 0.041, 'P': 0.033} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}
+[E1v3-mode] epoch-1 mix: {'colour': 0.625, 'P': 0.25, '1': 0.125}
+distinct wells seen over all epochs: 16 of 5409
+[E6-S1] GT polylines of 16 / 16 training wells cached in 19 s
+epoch-1 wells per batch: {'b01': 2, 'b04': 1, 'b08': 2, 'b09': 1, 'b10': 1, 'b11': 1}
+256 crops from 8 wells in 13 s | curve pixels: 0.035
+[cell 8] ok in 32 s
+
+===== cell 10 start 16:50:49 =====
+[DONOR] cfg: backbone convnextv2_tiny.fcmae_ft_in1k coord True lr 0.0001 wd 1e-05 pos_weight 10.0 amp True | donor epochs 30, batch 2 pages
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[E19] ImageNet start (convnextv2_tiny.fcmae_ft_in1k): E11 weights not used, E11 saw most DEV/CONFIRM wells
+[DONOR] Stage2ConvNeXtV2: 32.0 M parameters
+[DONOR] batch 28: fits, GPU peak 11.0 GB
+[0;31m---------------------------------------------------------------------------[0m
+[0;31mValueError[0m                                Traceback (most recent call last)
+[0;32m/tmp/ipykernel_202/4057020354.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m    156[0m [0;32mfor[0m [0m_w[0m[0;34m,[0m [0m_p[0m [0;32min[0m [0mzip[0m[0;34m([0m[0m_vsel[0m[0;34m[[0m[0;34m"id"[0m[0;34m][0m[0;34m,[0m [0m_vsel[0m[0;34m[[0m[0;34m"part"[0m[0;34m][0m[0;34m)[0m[0;34m:[0m                                                  [0;31m#  after the training wells were drawn)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    157[0m     [0mPART_OF[0m[0;34m[[0m[0m_w[0m[0;34m][0m [0;34m=[0m [0m_p[0m[0;34m;[0m [0mMODE_OF[0m[0;34m[[0m[0m_w[0m[0;34m][0m [0;34m=[0m [0m_mode_of[0m[0;34m([0m[0;34mf"{find('train_images_' + _p)}/{_w}.tif"[0m[0;34m)[0m[0;34m;[0m [0m_a[0m[0;34m,[0m [0m_b[0m [0;34m=[0m [0mcrops_of[0m[0;34m([0m[0m_w[0m[0;34m,[0m [0;36m999[0m[0;34m)[0m   [0;31m# [E19-val] MODE_OF had training wells only; _vx.append(_a[:4]); _vy.append(_b[:4]); _vg += [E19_KIND.get(_w, 'colour')] * len(_a[:4]); del PART_OF[_w][0m[0;34m[0m[0;34m[0m[0m
+[0;32m--> 158[0;31m [0mVX[0m[0;34m,[0m [0mVY[0m [0;34m=[0m [0mnp[0m[0;34m.[0m[0mconcatenate[0m[0;34m([0m[0m_vx[0m[0;34m)[0m[0;34m,[0m [0mnp[0m[0;34m.[0m[0mconcatenate[0m[0;34m([0m[0m_vy[0m[0;34m)[0m[0;34m;[0m [0mVG[0m [0;34m=[0m [0mnp[0m[0;34m.[0m[0marray[0m[0;34m([0m[0m_vg[0m[0;34m)[0m[0;34m;[0m [0;32mdel[0m [0m_vx[0m[0;34m,[0m [0m_vy[0m[0;34m,[0m [0m_vg[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m    159[0m [0mE19_VL[0m [0;34m=[0m [0;34m{[0m[0mk[0m[0;34m:[0m [0mDataLoader[0m[0;34m([0m[0mCropDS[0m[0;34m([0m[0mVX[0m[0;34m[[0m[0mVG[0m [0;34m==[0m [0mk[0m[0;34m][0m[0;34m,[0m [0mVY[0m[0;34m[[0m[0mVG[0m [0;34m==[0m [0mk[0m[0;34m][0m[0;34m,[0m [0;32mlambda[0m [0mi[0m[0;34m,[0m [0mm[0m[0;34m:[0m [0;34m([0m[0mi[0m[0;34m,[0m [0mm[0m[0;34m)[0m[0;34m)[0m[0;34m,[0m [0mbatch_size[0m[0;34m=[0m[0mBS[0m[0;34m,[0m [0mshuffle[0m[0;34m=[0m[0;32mFalse[0m[0;34m,[0m [0mnum_workers[0m[0;34m=[0m[0;36m2[0m[0;34m)[0m [0;32mfor[0m [0mk[0m [0;32min[0m [0;34m([0m[0;34m'colour'[0m[0;34m,[0m [0;34m'bin'[0m[0;34m,[0m [0;34m'pal'[0m[0;34m)[0m [0;32mif[0m [0;34m([0m[0mVG[0m [0;34m==[0m [0mk[0m[0;34m)[0m[0;34m.[0m[0many[0m[0;34m([0m[0;34m)[0m[0;34m}[0m[0;34m[0m[0;34m[0m[0m
+[1;32m    160[0m [0mprint[0m[0;34m([0m[0;34m'[E19-val] val crops per kind'[0m[0;34m,[0m [0;34m{[0m[0mk[0m[0;34m:[0m [0mint[0m[0;34m([0m[0;34m([0m[0mVG[0m [0;34m==[0m [0mk[0m[0;34m)[0m[0;34m.[0m[0msum[0m[0;34m([0m[0;34m)[0m[0;34m)[0m [0;32mfor[0m [0mk[0m [0;32min[0m [0;34m([0m[0;34m'colour'[0m[0;34m,[0m [0;34m'bin'[0m[0;34m,[0m [0;34m'pal'[0m[0;34m)[0m[0;34m}[0m[0;34m,[0m [0;34m'| test share bin+pal 0.37'[0m[0;34m,[0m [0mflush[0m[0;34m=[0m[0;32mTrue[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+
+[0;31mValueError[0m: need at least one array to concatenate
+[cell 10] error in 817 s

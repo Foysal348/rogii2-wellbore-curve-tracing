@@ -118,3 +118,27 @@ Effort: L < 1 day, M 1–3 days, H > 3 days. GPU = Kaggle 2×T4 hours for one pr
 | 10 | F10 / C11 | Conditioned tracer + synthetic pages (7th/9th; R1 most-cited lever). Highest ceiling for dense windows, highest cost | 24 h+ |
 
 ECG-specific, low transfer: A2 coords on crops, A7 series model, Einthoven/lead fusion, FFT resampling, 500 Hz GT, rectification stages, output-width upsampling (+4.1 dB in 8th comes from sample count; our τ = 4 px makes sub-pixel gains small, F5).
+
+## H. Source-level re-check for the E19 tracer (2026-12-07)
+Three read-in-full audits of the original write-ups and code (ECG 2nd/3rd/5th/6th/8th/13th/14th; ECG 1st/4th/7th/9th/12th/24th/26th/27th; ROGII-1 0001-0027). Rule: A = cheap + strong evidence + low risk → main run; B = expensive → separate A/B run (A100), compared on DEV/CONFIRM; C = weak → drop or "guess".
+
+| Class | Item | Evidence (file:line, number) | E19 status |
+|---|---|---|---|
+| A | Grad clip norm 1.0 (unscale under AMP) | ECG 5th final_*.yaml:144, 14th config_predictor.yaml:42, 6th engine.py:69; no ablation number | ADDED E19 `[E19-clip]` |
+| A | Adaptive sigma by slope, k 0.4 | 5th ABLATION_STUDY.md:95-106 (+0.07), codecs.py:64-79 | ADDED E19 `[E19-asig]` |
+| A | Guide corruption at measured error rates, not more, not on all crops | 5th ABLATION 177-190 (matched σ +0.06, p=1.0 or larger σ worse); R1 7th 0007:28-40 (copy failure 3.20 vs 9.34) | USED (guide-stats v1, 10 % blank) |
+| A | Soft CE, σ 2 | 5th ABLATION 109-118 (JSD 22.90 ≈ CE 22.88 > BCE 22.72), 79-92 (σ 1.5-2.5 flat) | USED |
+| A (infer) | Checkpoint by Curve-PQ, not val loss | 5th yaml:128-143, 14th, 2nd, 6th by metric; 3rd 3_...md:76; R1 4th 0004:454 | PLAN step 1 (EMA saved every 5 epochs) |
+| A (infer) | Sub-pixel readout sweep (argmax / parabolic / top-k) | 8th 8_...md:192 (+0.28); 3rd postprocess.py:21-35 | PLAN step 1 |
+| A (infer) | Low-confidence rows → NaN → interpolate (instead of a presence head) | 8th 8_...md:193 (+0.13); no top solution trained a presence head | PLAN step 1 |
+| A (infer) | Flip TTA | 6th +0.16, 14th +0.27, 8th +0.28 | PLAN step 1 |
+| A (infer) | Coherent path decode (DP) | R1 13th 0013:57 (-0.36); R1 2nd "Viterbi worse" is RMSE-specific | PLAN step 1, measure |
+| B | Wider decoder (stride-1 channels) | 5th ABLATION 134-148 ([128..32] → [320×4] +0.50); ours [256,128,64,32] | measure memory first |
+| B | Stem stride 4 → 2 | 5th ABLATION 151-162 (+0.21) | – |
+| B | Guide from real first-pass outputs / re-feed | ECG 7th digi_5ch.py (real model probabilities), 24th (+0.2 val / +0.4 LB, mixed), R1 26th k=3 | PLAN step 5 two-pass |
+| B (guess) | Thick / soft guide vs 1-px | no direct A/B anywhere | – |
+| B (guess) | 2× input upsampling | ECG gains come from oversampling a native print; untested for native-res curves | – |
+| B (guess) | lr scaling for batch 28 | 5th sqrt rule; ours 24k steps vs 5th 70k | – |
+| B | Seed ensemble (equal weights) | R1 26th +0.2-0.6, 8th corr 0.992 → 0 | PLAN step 8 |
+| B | Synthetic rendered data | R1 8th 50 % mix (fold gains 0.16-0.49), 4th, 13th; no generator; off-PLAN | needs user OK |
+| C | DCNv2, VGG19 branch, stride-1 encoder, JSD, σ 1.5, presence head, 9th 3-class / gate, blank crops, 4th height attention, decoy / EMA / flip rates, "overfit longer" | no number, noise-level, or ECG/RMSE-specific | dropped / guess |

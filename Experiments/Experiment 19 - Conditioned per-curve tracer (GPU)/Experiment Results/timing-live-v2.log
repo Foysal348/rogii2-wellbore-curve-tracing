@@ -1,0 +1,60 @@
+
+===== cell 2 start 17:52:25 =====
+[E4] cgroup RAM at start: 9.08 GB
+'11.6'
+[cell 2] ok in 5 s
+
+===== cell 4 start 17:52:30 =====
+input: /kaggle/input/datasets/asimandia/rogii-wellbore-test
+well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006
+curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]
+[cell 4] ok in 1 s
+
+===== cell 6 start 17:52:31 =====
+[E16-fix3] 100 b12 wells held out for filter/selector
+[E19-split] split_v1: train 5409 | DEV 152 CONFIRM 152 | SEL 200
+[E6] validation wells {('b01', 'CONFIRM'): 14, ('b01', 'DEV'): 14, ('b02', 'CONFIRM'): 16, ('b02', 'DEV'): 9, ('b03', 'CONFIRM'): 12, ('b03', 'DEV'): 11, ('b04', 'CONFIRM'): 15, ('b04', 'DEV'): 18, ('b05', 'CONFIRM'): 15, ('b05', 'DEV'): 9, ('b06', 'CONFIRM'): 8, ('b06', 'DEV'): 14, ('b07', 'CONFIRM'): 17, ('b07', 'DEV'): 10, ('b08', 'CONFIRM'): 12, ('b08', 'DEV'): 13, ('b09', 'CONFIRM'): 13, ('b09', 'DEV'): 11, ('b10', 'CONFIRM'): 11, ('b10', 'DEV'): 14, ('b11', 'CONFIRM'): 12, ('b11', 'DEV'): 8, ('b12', 'CONFIRM'): 7, ('b12', 'DEV'): 21} | training pool 5409 wells (504 b11 validation wells removed)
+[E1v3] zones of 5913 wells and modes of 5409 train + 1000 test images in 92 s
+[E16-render] test palettes 60 | colour wells -> binary 0.19, palette 0.19 (scale U(0.47, 0.58))
+[E1v2-mem] crop files in /kaggle/temp (overlay, 2697 GB free)
+[E4b] E3 decoder ready (compile 1.5 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}
+[cell 6] ok in 112 s
+
+===== cell 8 start 17:54:24 =====
+[E1v3-mode] train mix: {'colour': 0.927, '1': 0.041, 'P': 0.033} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}
+[E1v3-mode] epoch-1 mix: {'colour': 0.76, 'P': 0.148, '1': 0.092}
+distinct wells seen over all epochs: 486 of 5409
+[E6-S1] GT polylines of 486 / 486 training wells cached in 40 s
+epoch-1 wells per batch: {'b01': 24, 'b02': 18, 'b03': 17, 'b04': 15, 'b05': 19, 'b06': 19, 'b07': 21, 'b08': 22, 'b09': 19, 'b10': 24, 'b11': 24, 'b12': 28}
+8000 crops from 250 wells in 268 s | curve pixels: 0.043
+[cell 8] ok in 312 s
+
+===== cell 10 start 17:59:35 =====
+[DONOR] cfg: backbone convnextv2_tiny.fcmae_ft_in1k coord True lr 0.0001 wd 1e-05 pos_weight 10.0 amp True | donor epochs 30, batch 2 pages
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[E19] ImageNet start (convnextv2_tiny.fcmae_ft_in1k): E11 weights not used, E11 saw most DEV/CONFIRM wells
+[DONOR] Stage2ConvNeXtV2: 32.0 M parameters
+[DONOR] batch 28: fits, GPU peak 11.0 GB
+[E19-val] val crops per kind {'colour': 768, 'bin': 224, 'pal': 224} | test share bin+pal 0.37
+[DONOR] val crops 1216 from 304 validation wells
+    step 0/285 loss 7.0706 (5 s)
+/tmp/ipykernel_732/3721977407.py:202: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scaler.step(optimizer); scaler.update(); optimizer.zero_grad(); scheduler.step(); ema_update()   # [E16-ema]
+    step 100/285 loss 4.8780 (133 s)
+    step 200/285 loss 4.2873 (258 s)
+epoch 1/2 train loss 4.0459 | train unguided within4px 0.579 | val loss 3.3134 unguided within4px 0.728 | ema 6.6365 unguided within4px 0.317 (best ema) | RAW unguided within4px by kind (_g = guided rows) colour 0.753 colour_g 0.829 bin 0.654 bin_g 0.818 pal 0.728 pal_g 0.821 test_w 0.730 | rendered bin 67 pal 67 | decoys 4683/6140 (best) lr 5.38e-05 | 437 s | GPU peak 11.4 GB | cgroup 29.49 GB (anon 8.74) main 4.89 workers 22.53 GB
+  epoch 2: fresh crops from 250 wells (waited 31 s)
+    step 0/285 loss 3.4209 (34 s)
+    step 100/285 loss 3.3401 (151 s)
+    step 200/285 loss 3.3084 (266 s)
+epoch 2/2 train loss 3.2932 | train unguided within4px 0.723 | val loss 3.1898 unguided within4px 0.755 | ema 5.9733 unguided within4px 0.535 (best ema) | RAW unguided within4px by kind (_g = guided rows) colour 0.784 colour_g 0.856 bin 0.658 bin_g 0.838 pal 0.772 pal_g 0.837 test_w 0.758 | rendered bin 74 pal 69 | decoys 4839/6349 (best) lr 4.84e-09 | 426 s | GPU peak 11.5 GB | cgroup 29.85 GB (anon 5.66) main 4.89 workers 19.45 GB
+[E7-mem] slopes GB/epoch (from epoch 2): cg +nan, cg_anon +nan, main_anon +nan, workers_anon +nan
+[DONOR] inference weights: best.pth (epoch 2, val loss 3.1898)
+[DONOR] training done at 0.56 h
+[cell 10] ok in 1573 s
+
+===== cell 11 start 18:25:48 =====
+[OPT] state.pth keys ['best_loss', 'bs', 'epoch', 'epochs', 'model', 'opt', 'scaler', 'sched', 'steps_per_epoch'] epoch 2 of 2
+[OPT] optimizer state loads
+[OPT] done: 2 epochs, mean epoch 426 s, train 0.55 h
+[cell 11] ok in 1 s

@@ -1,0 +1,21 @@
+{
+ "id": "foysalemonshanto/rogii2-e14-mixmerge",
+ "title": "rogii2-e14-mixmerge",
+ "code_file": "rogii2-e14-mixmerge.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "foysalemonshanto/rogii2-e14-mixtest-k1",
+  "foysalemonshanto/rogii2-e14-mixtest-k2",
+  "foysalemonshanto/rogii2-e14-mixtest-k3",
+  "foysalemonshanto/rogii2-e14-mixtest-k4",
+  "foysalemonshanto/rogii2-e14-mixtest-k5"
+ ]
+}

@@ -1,0 +1,226 @@
+[{"stream_name":"stderr","time":9.031158185,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.031237271,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.031244854,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.031255972,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.807206896,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.807267172,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.807273218,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.807278049,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.171115564,"data":"Writing e10_common.py\n"}
+,{"stream_name":"stdout","time":11.193826751,"data":"Writing colour_rows.py\n"}
+,{"stream_name":"stdout","time":11.209708123,"data":"Writing curve_feats.py\n"}
+,{"stream_name":"stdout","time":11.233891076,"data":"Writing e5_decoder.py\n"}
+,{"stream_name":"stdout","time":30.644826031,"data":"FIN source: /kaggle/input/notebooks/foysalemonshanto/rogii2-e11-infer/submission.csv.zip\n"}
+,{"stream_name":"stdout","time":36.827949355,"data":"shard 0 of 5 | wells 200 | maps 200 | E11 maps 200 | images 200 | FIN 200\n"}
+,{"stream_name":"stdout","time":51.943455932,"data":"filter B: wells 90 curves 7366\n"}
+,{"stream_name":"stdout","time":59.629002236,"data":"selector: windows 3876 wells 90\n"}
+,{"stream_name":"stdout","time":135.68556848,"data":"  1/200 9f5a0896 68s fin_windows 0  | 1 min\n"}
+,{"stream_name":"stdout","time":155.836097406,"data":"  2/200 f7c11ae0 20s fin_windows 11  | 1 min\n"}
+,{"stream_name":"stdout","time":157.731883729,"data":"  3/200 5f20f090 90s fin_windows 4  | 2 min\n"}
+,{"stream_name":"stdout","time":158.775283824,"data":"  4/200 d4c29bec 92s fin_windows 1  | 2 min\n"}
+,{"stream_name":"stdout","time":159.230801322,"data":"  5/200 539803a7 92s fin_windows 4  | 2 min\n"}
+,{"stream_name":"stdout","time":224.676806796,"data":"  6/200 0d37cf91 65s fin_windows 0  | 3 min\n"}
+,{"stream_name":"stdout","time":235.770971732,"data":"  7/200 fa9689e5 78s fin_windows 0  | 3 min\n"}
+,{"stream_name":"stdout","time":243.302498542,"data":"  8/200 5853b653 87s fin_windows 0  | 3 min\n"}
+,{"stream_name":"stdout","time":254.532102753,"data":"  9/200 6c68e71f 96s fin_windows 3  | 3 min\n"}
+,{"stream_name":"stdout","time":281.795436128,"data":"  10/200 18b8d4b5 46s fin_windows 2  | 4 min\n"}
+,{"stream_name":"stdout","time":283.937375828,"data":"  11/200 9ae1f09d 29s fin_windows 0  | 4 min\n"}
+,{"stream_name":"stdout","time":289.837458062,"data":"  12/200 4f71f610 65s fin_windows 1  | 4 min\n"}
+,{"stream_name":"stdout","time":302.82377249,"data":"  13/200 705632e1 59s fin_windows 1  | 4 min\n"}
+,{"stream_name":"stdout","time":329.808577889,"data":"  14/200 4d369de0 48s fin_windows 2  | 4 min\n"}
+,{"stream_name":"stdout","time":336.152985785,"data":"  15/200 4b3c2696 52s fin_windows 1  | 4 min\n"}
+,{"stream_name":"stdout","time":355.241153125,"data":"  16/200 64167d9a 65s fin_windows 35  | 5 min\n"}
+,{"stream_name":"stdout","time":359.529064288,"data":"  17/200 bb2fefdb 57s fin_windows 5  | 5 min\n"}
+,{"stream_name":"stdout","time":379.466060377,"data":"  18/200 1f9a38b7 43s fin_windows 18  | 5 min\n"}
+,{"stream_name":"stdout","time":389.784634005,"data":"  19/200 43b1f642 60s fin_windows 5  | 5 min\n"}
+,{"stream_name":"stdout","time":402.471025644,"data":"  20/200 46d2a4ef 47s fin_windows 16  | 6 min\n"}
+,{"stream_name":"stdout","time":451.19226056,"data":"  21/200 6073c0be 72s fin_windows 0  | 6 min\n"}
+,{"stream_name":"stdout","time":455.732807716,"data":"  22/200 83b85bb1 66s fin_windows 2  | 6 min\n"}
+,{"stream_name":"stdout","time":470.897767582,"data":"  23/200 815a1ee2 20s fin_windows 2  | 7 min\n"}
+,{"stream_name":"stdout","time":488.849312157,"data":"  24/200 c73af824 129s fin_windows 1  | 7 min\n"}
+,{"stream_name":"stdout","time":515.035138454,"data":"  25/200 e1132c2e 112s fin_windows 2  | 7 min\n"}
+,{"stream_name":"stdout","time":520.614899975,"data":"  26/200 8a4c521d 50s fin_windows 2  | 8 min\n"}
+,{"stream_name":"stdout","time":578.583618597,"data":"  27/200 e6c7e8c8 123s fin_windows 2  | 9 min\n"}
+,{"stream_name":"stdout","time":580.650795163,"data":"  28/200 66837bd3 66s fin_windows 0  | 9 min\n"}
+,{"stream_name":"stdout","time":615.497696172,"data":"  29/200 17bb36cf 37s fin_windows 2  | 9 min\n"}
+,{"stream_name":"stdout","time":618.011716298,"data":"  30/200 2a5e91dd 97s fin_windows 20  | 9 min\n"}
+,{"stream_name":"stdout","time":640.762980864,"data":"  31/200 995b2c29 25s fin_windows 0  | 10 min\n"}
+,{"stream_name":"stdout","time":642.789793131,"data":"  32/200 e8c97bfa 154s fin_windows 22  | 10 min\n"}
+,{"stream_name":"stdout","time":692.80246068,"data":"  33/200 9858e124 52s fin_windows 1  | 10 min\n"}
+,{"stream_name":"stdout","time":727.816104814,"data":"  34/200 d0e8e547 35s fin_windows 12  | 11 min\n"}
+,{"stream_name":"stdout","time":734.384364204,"data":"  35/200 cf7d6ad4 91s fin_windows 3  | 11 min\n"}
+,{"stream_name":"stdout","time":741.276471089,"data":"  36/200 41f675a3 123s fin_windows 12  | 11 min\n"}
+,{"stream_name":"stdout","time":741.34335482,"data":"  37/200 10d640e2 160s fin_windows 0  | 11 min\n"}
+,{"stream_name":"stdout","time":761.861976296,"data":"  38/200 33c7518f 34s fin_windows 12  | 12 min\n"}
+,{"stream_name":"stdout","time":768.169948455,"data":"  39/200 e3800a5d 34s fin_windows 2  | 12 min\n"}
+,{"stream_name":"stdout","time":796.474162314,"data":"  40/200 bd7a2085 55s fin_windows 3  | 12 min\n"}
+,{"stream_name":"stdout","time":802.415552649,"data":"  41/200 6a52bbf1 34s fin_windows 0  | 12 min\n"}
+,{"stream_name":"stdout","time":820.446992222,"data":"  42/200 77562752 24s fin_windows 1  | 13 min\n"}
+,{"stream_name":"stdout","time":849.947060287,"data":"  43/200 40476165 88s fin_windows 2  | 13 min\n"}
+,{"stream_name":"stdout","time":866.578388666,"data":"  44/200 1dd8c355 64s fin_windows 9  | 13 min\n"}
+,{"stream_name":"stdout","time":868.603642957,"data":"  45/200 8833a2b8 19s fin_windows 0  | 13 min\n"}
+,{"stream_name":"stdout","time":875.467946182,"data":"  46/200 03e73814 134s fin_windows 3  | 13 min\n"}
+,{"stream_name":"stdout","time":895.61646731,"data":"  47/200 df57fb8a 75s fin_windows 49  | 14 min\n"}
+,{"stream_name":"stdout","time":912.197601842,"data":"  48/200 82028c46 46s fin_windows 4  | 14 min\n"}
+,{"stream_name":"stdout","time":919.220838372,"data":"  49/200 491db0fd 51s fin_windows 3  | 14 min\n"}
+,{"stream_name":"stdout","time":923.95050368,"data":"  50/200 25247639 28s fin_windows 0  | 14 min\n"}
+,{"stream_name":"stdout","time":932.992820954,"data":"  51/200 4e78af69 57s fin_windows 2  | 14 min\n"}
+,{"stream_name":"stdout","time":950.260976566,"data":"  52/200 b9179e5f 31s fin_windows 12  | 15 min\n"}
+,{"stream_name":"stdout","time":951.455815746,"data":"  53/200 e6a6a01d 39s fin_windows 17  | 15 min\n"}
+,{"stream_name":"stdout","time":955.172449122,"data":"  54/200 a0f888c0 22s fin_windows 4  | 15 min\n"}
+,{"stream_name":"stdout","time":970.980047825,"data":"  55/200 b61fc7f8 21s fin_windows 2  | 15 min\n"}
+,{"stream_name":"stdout","time":978.341362327,"data":"  56/200 5aea3d41 23s fin_windows 9  | 15 min\n"}
+,{"stream_name":"stdout","time":988.88494112,"data":"  57/200 3857d116 65s fin_windows 17  | 15 min\n"}
+,{"stream_name":"stdout","time":996.738092275,"data":"  58/200 c160318c 8s fin_windows 1  | 15 min\n"}
+,{"stream_name":"stdout","time":998.485806251,"data":"  59/200 8dc68ca2 20s fin_windows 0  | 16 min\n"}
+,{"stream_name":"stdout","time":1000.134061977,"data":"  60/200 bf30ead6 29s fin_windows 22  | 16 min\n"}
+,{"stream_name":"stdout","time":1013.494870307,"data":"  61/200 05cc6d8c 62s fin_windows 0  | 16 min\n"}
+,{"stream_name":"stdout","time":1034.12896688,"data":"  62/200 8f86cb76 34s fin_windows 3  | 16 min\n"}
+,{"stream_name":"stdout","time":1043.263888658,"data":"  63/200 44e606d2 30s fin_windows 14  | 16 min\n"}
+,{"stream_name":"stdout","time":1051.302835778,"data":"  64/200 fdc0d9df 53s fin_windows 2  | 16 min\n"}
+,{"stream_name":"stdout","time":1063.505112829,"data":"  65/200 abe9b572 20s fin_windows 0  | 17 min\n"}
+,{"stream_name":"stdout","time":1077.152780784,"data":"  66/200 3e08c427 43s fin_windows 15  | 17 min\n"}
+,{"stream_name":"stdout","time":1082.701899124,"data":"  67/200 324bf60d 86s fin_windows 9  | 17 min\n"}
+,{"stream_name":"stdout","time":1101.512055788,"data":"  68/200 6bc5786b 19s fin_windows 0  | 17 min\n"}
+,{"stream_name":"stdout","time":1102.559732667,"data":"  69/200 f5305cc7 25s fin_windows 5  | 17 min\n"}
+,{"stream_name":"stdout","time":1105.843831697,"data":"  70/200 6da2ce84 42s fin_windows 23  | 17 min\n"}
+,{"stream_name":"stdout","time":1116.736400844,"data":"  71/200 2fa2959a 65s fin_windows 26  | 17 min\n"}
+,{"stream_name":"stdout","time":1128.820052825,"data":"  72/200 bcc013f5 26s fin_windows 23  | 18 min\n"}
+,{"stream_name":"stdout","time":1140.850201348,"data":"  73/200 3583492c 35s fin_windows 1  | 18 min\n"}
+,{"stream_name":"stdout","time":1147.605774097,"data":"  74/200 f92fb4dd 19s fin_windows 0  | 18 min\n"}
+,{"stream_name":"stdout","time":1149.459844852,"data":"  75/200 8b3c397c 33s fin_windows 5  | 18 min\n"}
+,{"stream_name":"stdout","time":1162.92644323,"data":"  76/200 ed33cf04 13s fin_windows 0  | 18 min\n"}
+,{"stream_name":"stdout","time":1174.848561867,"data":"  77/200 95777b9f 34s fin_windows 0  | 18 min\n"}
+,{"stream_name":"stdout","time":1189.749632022,"data":"  78/200 af31bb77 88s fin_windows 40  | 19 min\n"}
+,{"stream_name":"stdout","time":1195.499119583,"data":"  79/200 d9dd55df 33s fin_windows 1  | 19 min\n"}
+,{"stream_name":"stdout","time":1205.858559867,"data":"  80/200 318660e4 31s fin_windows 13  | 19 min\n"}
+,{"stream_name":"stdout","time":1208.30862338,"data":"  81/200 0216d33d 61s fin_windows 26  | 19 min\n"}
+,{"stream_name":"stdout","time":1213.535546648,"data":"  82/200 5ded8800 18s fin_windows 0  | 19 min\n"}
+,{"stream_name":"stdout","time":1220.388889595,"data":"  83/200 481366d7 14s fin_windows 0  | 19 min\n"}
+,{"stream_name":"stdout","time":1225.817778483,"data":"  84/200 0cd47fc5 12s fin_windows 0  | 19 min\n"}
+,{"stream_name":"stdout","time":1233.451560043,"data":"  85/200 65ad71a4 13s fin_windows 1  | 19 min\n"}
+,{"stream_name":"stdout","time":1234.796251377,"data":"  86/200 72fe22e3 45s fin_windows 16  | 19 min\n"}
+,{"stream_name":"stdout","time":1243.160562629,"data":"  87/200 3adabfd6 35s fin_windows 4  | 20 min\n"}
+,{"stream_name":"stdout","time":1261.28865813,"data":"  88/200 59a6a937 18s fin_windows 0  | 20 min\n"}
+,{"stream_name":"stdout","time":1262.985662054,"data":"  89/200 d6f6b9b8 28s fin_windows 0  | 20 min\n"}
+,{"stream_name":"stdout","time":1274.011866035,"data":"  90/200 7660ac5d 48s fin_windows 23  | 20 min\n"}
+,{"stream_name":"stdout","time":1279.998862883,"data":"  91/200 eb355675 19s fin_windows 0  | 20 min\n"}
+,{"stream_name":"stdout","time":1280.368893517,"data":"  92/200 c51d9c6c 17s fin_windows 14  | 20 min\n"}
+,{"stream_name":"stdout","time":1313.955857865,"data":"  93/200 0b3d79a4 80s fin_windows 24  | 21 min\n"}
+,{"stream_name":"stdout","time":1317.386264942,"data":"  94/200 f6b1e306 37s fin_windows 16  | 21 min\n"}
+,{"stream_name":"stdout","time":1326.30357908,"data":"  95/200 d29af4b5 9s fin_windows 0  | 21 min\n"}
+,{"stream_name":"stdout","time":1331.8112907,"data":"  96/200 12138766 18s fin_windows 2  | 21 min\n"}
+,{"stream_name":"stdout","time":1345.623711849,"data":"  97/200 b4dbf2aa 65s fin_windows 6  | 21 min\n"}
+,{"stream_name":"stdout","time":1348.528956466,"data":"  98/200 84cdfd25 17s fin_windows 4  | 21 min\n"}
+,{"stream_name":"stdout","time":1351.111480831,"data":"  99/200 2e26224d 77s fin_windows 29  | 21 min\n"}
+,{"stream_name":"stdout","time":1361.586177761,"data":"  100/200 b8237a60 16s fin_windows 8  | 22 min\n"}
+,{"stream_name":"stdout","time":1370.003417697,"data":"  101/200 ca9780da 19s fin_windows 25  | 22 min\n"}
+,{"stream_name":"stdout","time":1371.786609791,"data":"  102/200 8cd63bc7 23s fin_windows 0  | 22 min\n"}
+,{"stream_name":"stdout","time":1373.137454911,"data":"  103/200 634da883 47s fin_windows 4  | 22 min\n"}
+,{"stream_name":"stdout","time":1408.514133477,"data":"  104/200 134d2dd9 35s fin_windows 2  | 22 min\n"}
+,{"stream_name":"stdout","time":1417.758896509,"data":"  105/200 7194bc28 46s fin_windows 28  | 23 min\n"}
+,{"stream_name":"stdout","time":1417.948618374,"data":"  106/200 1922d8da 56s fin_windows 25  | 23 min\n"}
+,{"stream_name":"stdout","time":1421.007537616,"data":"  107/200 614f33b3 51s fin_windows 36  | 23 min\n"}
+,{"stream_name":"stdout","time":1426.110123344,"data":"  108/200 cd21f4de 18s fin_windows 4  | 23 min\n"}
+,{"stream_name":"stdout","time":1436.09473323,"data":"  109/200 15eb1f56 18s fin_windows 1  | 23 min\n"}
+,{"stream_name":"stdout","time":1447.288098187,"data":"  110/200 5540d77a 26s fin_windows 1  | 23 min\n"}
+,{"stream_name":"stdout","time":1449.896114566,"data":"  111/200 09700bcd 32s fin_windows 1  | 23 min\n"}
+,{"stream_name":"stdout","time":1451.585750257,"data":"  112/200 5b7da042 15s fin_windows 1  | 23 min\n"}
+,{"stream_name":"stdout","time":1453.350523419,"data":"  113/200 3742b515 27s fin_windows 10  | 23 min\n"}
+,{"stream_name":"stdout","time":1471.068693761,"data":"  114/200 b6606b22 18s fin_windows 1  | 23 min\n"}
+,{"stream_name":"stdout","time":1478.217973954,"data":"  115/200 51f2a74e 28s fin_windows 0  | 24 min\n"}
+,{"stream_name":"stdout","time":1504.485627466,"data":"  116/200 ee77bd52 57s fin_windows 0  | 24 min\n"}
+,{"stream_name":"stdout","time":1505.633250631,"data":"  117/200 67a4897e 54s fin_windows 17  | 24 min\n"}
+,{"stream_name":"stdout","time":1521.223501132,"data":"  118/200 5c98107e 43s fin_windows 32  | 24 min\n"}
+,{"stream_name":"stdout","time":1523.250343683,"data":"  119/200 9129be6e 19s fin_windows 0  | 24 min\n"}
+,{"stream_name":"stdout","time":1537.607916287,"data":"  120/200 941ee797 16s fin_windows 8  | 25 min\n"}
+,{"stream_name":"stdout","time":1544.775873607,"data":"  121/200 28271c6b 21s fin_windows 10  | 25 min\n"}
+,{"stream_name":"stdout","time":1562.795076332,"data":"  122/200 239ab5f5 25s fin_windows 0  | 25 min\n"}
+,{"stream_name":"stdout","time":1567.765338784,"data":"  123/200 d83726e0 23s fin_windows 0  | 25 min\n"}
+,{"stream_name":"stdout","time":1575.795687851,"data":"  124/200 0a1dc88d 8s fin_windows 0  | 25 min\n"}
+,{"stream_name":"stdout","time":1584.579915834,"data":"  125/200 362a318b 79s fin_windows 40  | 25 min\n"}
+,{"stream_name":"stdout","time":1593.331966812,"data":"  126/200 6973d347 30s fin_windows 2  | 25 min\n"}
+,{"stream_name":"stdout","time":1594.926713016,"data":"  127/200 a869c69c 19s fin_windows 0  | 25 min\n"}
+,{"stream_name":"stdout","time":1603.406426756,"data":"  128/200 21503edc 19s fin_windows 1  | 26 min\n"}
+,{"stream_name":"stdout","time":1615.127912203,"data":"  129/200 1c0e1721 12s fin_windows 0  | 26 min\n"}
+,{"stream_name":"stdout","time":1620.984020735,"data":"  130/200 ddc061fd 150s fin_windows 60  | 26 min\n"}
+,{"stream_name":"stdout","time":1622.029403853,"data":"  131/200 c8db90de 27s fin_windows 5  | 26 min\n"}
+,{"stream_name":"stdout","time":1624.730204493,"data":"  132/200 b01212ae 31s fin_windows 12  | 26 min\n"}
+,{"stream_name":"stdout","time":1626.753557907,"data":"  133/200 88eb88e5 12s fin_windows 0  | 26 min\n"}
+,{"stream_name":"stdout","time":1634.781154667,"data":"  134/200 39b980e0 13s fin_windows 1  | 26 min\n"}
+,{"stream_name":"stdout","time":1636.868461912,"data":"  135/200 264985bd 16s fin_windows 9  | 26 min\n"}
+,{"stream_name":"stdout","time":1643.119077636,"data":"  136/200 64be8ad4 16s fin_windows 2  | 26 min\n"}
+,{"stream_name":"stdout","time":1647.456373343,"data":"  137/200 4a552b86 23s fin_windows 5  | 26 min\n"}
+,{"stream_name":"stdout","time":1650.345405954,"data":"  138/200 963c9664 16s fin_windows 11  | 26 min\n"}
+,{"stream_name":"stdout","time":1652.969681069,"data":"  139/200 543750af 10s fin_windows 18  | 26 min\n"}
+,{"stream_name":"stdout","time":1663.816763419,"data":"  140/200 fc6c8a8b 13s fin_windows 3  | 27 min\n"}
+,{"stream_name":"stdout","time":1669.729783386,"data":"  141/200 14cace5b 22s fin_windows 0  | 27 min\n"}
+,{"stream_name":"stdout","time":1671.000732047,"data":"  142/200 e48cfc05 7s fin_windows 5  | 27 min\n"}
+,{"stream_name":"stdout","time":1671.92748487,"data":"  143/200 9cc1c264 35s fin_windows 33  | 27 min\n"}
+,{"stream_name":"stdout","time":1677.10839052,"data":"  144/200 8ac87775 5s fin_windows 4  | 27 min\n"}
+,{"stream_name":"stdout","time":1680.195520085,"data":"  145/200 96fcfeab 9s fin_windows 0  | 27 min\n"}
+,{"stream_name":"stdout","time":1680.931577594,"data":"  146/200 25c0db95 28s fin_windows 14  | 27 min\n"}
+,{"stream_name":"stdout","time":1688.785872446,"data":"  147/200 a9ff136c 12s fin_windows 1  | 27 min\n"}
+,{"stream_name":"stdout","time":1690.836589213,"data":"  148/200 ae4ae4ec 21s fin_windows 0  | 27 min\n"}
+,{"stream_name":"stdout","time":1694.016177982,"data":"  149/200 fe8670cd 13s fin_windows 7  | 27 min\n"}
+,{"stream_name":"stdout","time":1698.640154677,"data":"  150/200 c80b49aa 10s fin_windows 0  | 27 min\n"}
+,{"stream_name":"stdout","time":1705.412317179,"data":"  151/200 e2dcf3b8 11s fin_windows 0  | 27 min\n"}
+,{"stream_name":"stdout","time":1707.740209061,"data":"  152/200 38c2a67b 28s fin_windows 16  | 27 min\n"}
+,{"stream_name":"stdout","time":1715.051045107,"data":"  153/200 416e1266 10s fin_windows 5  | 27 min\n"}
+,{"stream_name":"stdout","time":1715.443455876,"data":"  154/200 0176a9bf 25s fin_windows 17  | 27 min\n"}
+,{"stream_name":"stdout","time":1719.703732482,"data":"  155/200 52a6370f 4s fin_windows 5  | 28 min\n"}
+,{"stream_name":"stdout","time":1725.707720627,"data":"  156/200 003bf3a0 10s fin_windows 5  | 28 min\n"}
+,{"stream_name":"stdout","time":1733.151280997,"data":"  157/200 9087dbca 7s fin_windows 0  | 28 min\n"}
+,{"stream_name":"stdout","time":1740.526409401,"data":"  158/200 a410870f 7s fin_windows 2  | 28 min\n"}
+,{"stream_name":"stdout","time":1750.423543709,"data":"  159/200 f3ad79ac 31s fin_windows 0  | 28 min\n"}
+,{"stream_name":"stdout","time":1756.104989688,"data":"  160/200 c9ca4fe0 57s fin_windows 51  | 28 min\n"}
+,{"stream_name":"stdout","time":1762.756309464,"data":"  161/200 f5fd36eb 22s fin_windows 6  | 28 min\n"}
+,{"stream_name":"stdout","time":1766.641601394,"data":"  162/200 c29b956c 4s fin_windows 0  | 28 min\n"}
+,{"stream_name":"stdout","time":1773.275819136,"data":"  163/200 b0ed18fc 7s fin_windows 0  | 28 min\n"}
+,{"stream_name":"stdout","time":1776.347214888,"data":"  164/200 56e47314 68s fin_windows 17  | 28 min\n"}
+,{"stream_name":"stdout","time":1779.090955245,"data":"  165/200 7bd82060 3s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1780.779533585,"data":"  166/200 75a455be 30s fin_windows 3  | 29 min\n"}
+,{"stream_name":"stdout","time":1782.212794016,"data":"  167/200 7f5f903c 9s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1785.796200749,"data":"  168/200 b2aad001 4s fin_windows 4  | 29 min\n"}
+,{"stream_name":"stdout","time":1787.143420236,"data":"  169/200 04c8bbe5 6s fin_windows 2  | 29 min\n"}
+,{"stream_name":"stdout","time":1790.937339377,"data":"  170/200 1aaebc88 5s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1793.000239076,"data":"  171/200 22c4b87a 2s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1797.811189213,"data":"  172/200 bba69587 5s fin_windows 4  | 29 min\n"}
+,{"stream_name":"stdout","time":1802.596299929,"data":"  173/200 73e58386 15s fin_windows 11  | 29 min\n"}
+,{"stream_name":"stdout","time":1803.537832873,"data":"  174/200 daf22065 24s fin_windows 14  | 29 min\n"}
+,{"stream_name":"stdout","time":1806.41777023,"data":"  175/200 d427e895 50s fin_windows 27  | 29 min\n"}
+,{"stream_name":"stdout","time":1811.51611516,"data":"  176/200 0eef9f90 9s fin_windows 5  | 29 min\n"}
+,{"stream_name":"stdout","time":1812.958233106,"data":"  177/200 a0377773 9s fin_windows 1  | 29 min\n"}
+,{"stream_name":"stdout","time":1816.294524046,"data":"  178/200 c96ad96c 18s fin_windows 3  | 29 min\n"}
+,{"stream_name":"stdout","time":1816.93453914,"data":"  179/200 3d164e88 10s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1818.529404413,"data":"  180/200 a295e048 2s fin_windows 4  | 29 min\n"}
+,{"stream_name":"stdout","time":1822.009034288,"data":"  181/200 f152c029 9s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1823.55842675,"data":"  182/200 2c43fe4e 12s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1826.149815529,"data":"  183/200 305e5ccf 9s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1827.66352563,"data":"  184/200 ad818100 9s fin_windows 1  | 29 min\n"}
+,{"stream_name":"stdout","time":1830.953982733,"data":"  185/200 e97e49fd 9s fin_windows 1  | 29 min\n"}
+,{"stream_name":"stdout","time":1831.308638622,"data":"  186/200 baa722fd 8s fin_windows 0  | 29 min\n"}
+,{"stream_name":"stdout","time":1835.113820648,"data":"  187/200 c403415e 9s fin_windows 3  | 29 min\n"}
+,{"stream_name":"stdout","time":1837.165317277,"data":"  188/200 a50efc96 9s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1839.788466158,"data":"  189/200 50273751 9s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1839.912087326,"data":"  190/200 ebea3093 9s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1843.309688769,"data":"  191/200 c633715c 8s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1846.163891469,"data":"  192/200 9d5d3a0d 9s fin_windows 1  | 30 min\n"}
+,{"stream_name":"stdout","time":1846.651593795,"data":"  193/200 7ce61af4 7s fin_windows 3  | 30 min\n"}
+,{"stream_name":"stdout","time":1847.677459362,"data":"  194/200 6f24ba89 8s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1847.891994119,"data":"  195/200 8706eaed 1s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1849.125735584,"data":"  196/200 e99c5cbb 1s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1849.264830833,"data":"  197/200 e5a6aee0 6s fin_windows 2  | 30 min\n"}
+,{"stream_name":"stdout","time":1849.612984666,"data":"  198/200 14a33b07 1s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1849.926347414,"data":"  199/200 79bc3679 4s fin_windows 0  | 30 min\n"}
+,{"stream_name":"stdout","time":1853.262335532,"data":"  200/200 fb87d269 5s fin_windows 7  | 30 min\n"}
+,{"stream_name":"stdout","time":1858.428591388,"data":"done 200 of 200 | notes 0 | missing map/img 0 | wells with FIN windows 137 | mean 35.6 s/well | total 0.51 h\n"}
+,{"stream_name":"stderr","time":1862.967146524,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1862.967181353,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1863.170547902,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1863.170581536,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1864.093998474,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1864.223022015,"data":"[NbConvertApp] Writing 82738 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1867.466300577,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1868.415234163,"data":"[NbConvertApp] Writing 664556 bytes to __results__.html\n"}
+]

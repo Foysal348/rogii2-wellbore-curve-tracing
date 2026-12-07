@@ -1,0 +1,75 @@
+[{"stream_name":"stderr","time":8.625788408,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.625861424,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.625868922,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.625873296,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.371149462,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.371185243,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.371189668,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.371192799,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.658025496,"data":"Writing e5_decoder.py\n"}
+,{"stream_name":"stdout","time":28.447112321,"data":"E11 maps 90 | E12 maps 30 | common wells 30\n"}
+,{"stream_name":"stdout","time":72.169936095,"data":"  1/30 {'id': 'f1bc2c1e', 'E11': 0.42864929336557756, 'E12': 0.31383524212162484, 'mean': 0.4247953670527794, 'w0.65': 0.4627667624802025, 'max': 0.3553740069996818, 'geo': 0.4191622160032595} | 1.0 min\n"}
+,{"stream_name":"stdout","time":105.945910163,"data":"  2/30 {'id': 'f107033c', 'E11': 0.9883269699876331, 'E12': 0.9995207114594693, 'mean': 0.9998018748728013, 'w0.65': 0.9963844109414808, 'max': 0.9997229037632205, 'geo': 0.9998161970959144} | 1.6 min\n"}
+,{"stream_name":"stdout","time":109.102891909,"data":"  3/30 {'id': 'f0c0bbef', 'E11': 0.578061035506729, 'E12': 0.5656824843210504, 'mean': 0.5818340513182941, 'w0.65': 0.573655274705731, 'max': 0.506120841233738, 'geo': 0.5859246763063277} | 1.6 min\n"}
+,{"stream_name":"stdout","time":155.746461348,"data":"  4/30 {'id': 'f286a821', 'E11': 0.7951991168550572, 'E12': 0.7902341208135636, 'mean': 0.7901979924454644, 'w0.65': 0.7880123259758341, 'max': 0.7780931158567352, 'geo': 0.7883881195351847} | 2.4 min\n"}
+,{"stream_name":"stdout","time":158.269404081,"data":"  5/30 {'id': 'f33e487b', 'E11': 0.9914178308841276, 'E12': 0.9445564815324209, 'mean': 0.9854072573657446, 'w0.65': 0.9910471636194921, 'max': 0.9489584453346709, 'geo': 0.9919210633495383} | 2.4 min\n"}
+,{"stream_name":"stdout","time":188.905259226,"data":"  6/30 {'id': 'f5f09b2c', 'E11': 0.9994836555072683, 'E12': 0.9758541892721421, 'mean': 0.9981885063970432, 'w0.65': 0.9983880412605882, 'max': 0.99247821803384, 'geo': 0.9981861388493369} | 3.0 min\n"}
+,{"stream_name":"stdout","time":208.190892258,"data":"  7/30 {'id': 'f58bfa9d', 'E11': 0.99371299272896, 'E12': 0.9935020863759244, 'mean': 0.9941325716236888, 'w0.65': 0.9942486415661888, 'max': 0.9948554302452118, 'geo': 0.9935701539877306} | 3.3 min\n"}
+,{"stream_name":"stdout","time":210.819882271,"data":"  8/30 {'id': 'f08db1c4', 'E11': 0.7264064943717194, 'E12': 0.6813377808068216, 'mean': 0.7033983221435672, 'w0.65': 0.7066301134952212, 'max': 0.6827938877439967, 'geo': 0.7084594302338569} | 3.3 min\n"}
+,{"stream_name":"stdout","time":225.356190225,"data":"  9/30 {'id': 'f69a67e5', 'E11': 0.9642814247022424, 'E12': 0.9552151192590315, 'mean': 0.9625801120131986, 'w0.65': 0.9634234189523733, 'max': 0.9560817751598886, 'geo': 0.963942035807073} | 3.6 min\n"}
+,{"stream_name":"stdout","time":225.4415584,"data":"  10/30 {'id': 'f2c09b3b', 'E11': 0.845397374000051, 'E12': 0.8215353458238246, 'mean': 0.8402371754088955, 'w0.65': 0.8370103169633003, 'max': 0.8356569673033222, 'geo': 0.8416533220395059} | 3.6 min\n"}
+,{"stream_name":"stdout","time":303.834965073,"data":"  11/30 {'id': 'f8020715', 'E11': 0.7437232760192085, 'E12': 0.7749871048978162, 'mean': 0.8048177550714849, 'w0.65': 0.8421341278287785, 'max': 0.7173649782440351, 'geo': 0.7878359822229214} | 4.9 min\n"}
+,{"stream_name":"stdout","time":305.370169224,"data":"  12/30 {'id': 'f7056751', 'E11': 0.7990682678394759, 'E12': 0.7720758137563305, 'mean': 0.7923058914313766, 'w0.65': 0.7929585527018247, 'max': 0.7793173594029843, 'geo': 0.8082330883097384} | 4.9 min\n"}
+,{"stream_name":"stdout","time":320.389853627,"data":"  13/30 {'id': 'f79429e8', 'E11': 0.2097587443168867, 'E12': 0.12374510899132198, 'mean': 0.164358099634606, 'w0.65': 0.20371669895273553, 'max': 0.12866468601085568, 'geo': 0.16865661678199304} | 5.1 min\n"}
+,{"stream_name":"stdout","time":374.198207621,"data":"  14/30 {'id': 'f8e9202e', 'E11': 0.9653694081138002, 'E12': 0.9502242898070145, 'mean': 0.9525255796517804, 'w0.65': 0.9427829924273249, 'max': 0.9549670716680596, 'geo': 0.9618032405866035} | 6.0 min\n"}
+,{"stream_name":"stdout","time":388.531193376,"data":"  15/30 {'id': 'fa702ab9', 'E11': 0.5812286723570755, 'E12': 0.4767471298420958, 'mean': 0.589628214401542, 'w0.65': 0.5928774449790055, 'max': 0.5108429332683041, 'geo': 0.6024221779456057} | 6.3 min\n"}
+,{"stream_name":"stdout","time":394.564704709,"data":"  16/30 {'id': 'f807a29d', 'E11': 0.39598580421707263, 'E12': 0.33273262880022375, 'mean': 0.3319776997797252, 'w0.65': 0.3478789904691161, 'max': 0.3385191263861909, 'geo': 0.35465060763005596} | 6.4 min\n"}
+,{"stream_name":"stdout","time":429.95028362,"data":"  17/30 {'id': 'fc15a24b', 'E11': 0.741969989829216, 'E12': 0.6605690270611045, 'mean': 0.6999586177180737, 'w0.65': 0.7282022270252844, 'max': 0.6659862457452227, 'geo': 0.7460861976425479} | 7.0 min\n"}
+,{"stream_name":"stdout","time":437.781575079,"data":"  18/30 {'id': 'fc0579f5', 'E11': 0.9500331639369883, 'E12': 0.950333703216682, 'mean': 0.9644775529240514, 'w0.65': 0.9620491158153701, 'max': 0.9424335711077823, 'geo': 0.9651731179860489} | 7.1 min\n"}
+,{"stream_name":"stdout","time":452.39183777,"data":"  19/30 {'id': 'faa07c27', 'E11': 0.5058238891181486, 'E12': 0.4467916653957677, 'mean': 0.4140771563666369, 'w0.65': 0.49250668297982153, 'max': 0.45932963752488193, 'geo': 0.5073971473999116} | 7.3 min\n"}
+,{"stream_name":"stdout","time":468.848845412,"data":"  20/30 {'id': 'fd500561', 'E11': 0.9248474792093889, 'E12': 0.898748661317551, 'mean': 0.926651206545716, 'w0.65': 0.9509338796866353, 'max': 0.9041299777032694, 'geo': 0.9276490580629148} | 7.6 min\n"}
+,{"stream_name":"stdout","time":501.779513303,"data":"  21/30 {'id': 'fce59a97', 'E11': 0.7561002185119532, 'E12': 0.6585442122012058, 'mean': 0.7102690709572339, 'w0.65': 0.7197992511521788, 'max': 0.6067821339146533, 'geo': 0.743261094221557} | 8.2 min\n"}
+,{"stream_name":"stdout","time":503.79067105,"data":"  22/30 {'id': 'fc041068', 'E11': 0.7569059477101903, 'E12': 0.6009501860445439, 'mean': 0.6323439906607541, 'w0.65': 0.6532074904771196, 'max': 0.6305637894597901, 'geo': 0.6914662860527304} | 8.2 min\n"}
+,{"stream_name":"stdout","time":512.972928946,"data":"  23/30 {'id': 'fd72976d', 'E11': 0.949370433752017, 'E12': 0.9452790679580304, 'mean': 0.9660819454857611, 'w0.65': 0.9559844979201065, 'max': 0.9534633971531749, 'geo': 0.9622542461382001} | 8.4 min\n"}
+,{"stream_name":"stdout","time":514.782741788,"data":"  24/30 {'id': 'fde67e61', 'E11': 0.5443833327093818, 'E12': 0.41062661584192045, 'mean': 0.44753404016003684, 'w0.65': 0.53618280942176, 'max': 0.4976911208460518, 'geo': 0.496253297882393} | 8.4 min\n"}
+,{"stream_name":"stdout","time":535.793546226,"data":"  25/30 {'id': 'fd7e327a', 'E11': 0.9886021041096038, 'E12': 0.9857718464071987, 'mean': 0.9880356683094675, 'w0.65': 0.9880833313942777, 'max': 0.9835706856086566, 'geo': 0.9880640058407695} | 8.7 min\n"}
+,{"stream_name":"stdout","time":554.302414078,"data":"  26/30 {'id': 'feba2a60', 'E11': 0.7425803976041334, 'E12': 0.6841183983636819, 'mean': 0.6960074696885596, 'w0.65': 0.7166887699308213, 'max': 0.6816435993669843, 'geo': 0.7494502537385472} | 9.0 min\n"}
+,{"stream_name":"stdout","time":557.020839492,"data":"  27/30 {'id': 'fecd1620', 'E11': 0.20954866565695537, 'E12': 0.15733728040631645, 'mean': 0.15596081633874886, 'w0.65': 0.206802171149166, 'max': 0.16733090198111555, 'geo': 0.1758024206050063} | 9.1 min\n"}
+,{"stream_name":"stdout","time":578.841779976,"data":"  28/30 {'id': 'fdcfaa0f', 'E11': 0.9781506541296011, 'E12': 0.9797196985905808, 'mean': 0.9789385951524762, 'w0.65': 0.9790465444837821, 'max': 0.9769808212478581, 'geo': 0.9792484425325699} | 9.5 min\n"}
+,{"stream_name":"stdout","time":580.259030725,"data":"  29/30 {'id': 'fed320d2', 'E11': 0.9829372364228568, 'E12': 0.9739657238187326, 'mean': 0.9877158008234607, 'w0.65': 0.9881421323843432, 'max': 0.9715789671991302, 'geo': 0.9877740372575652} | 9.5 min\n"}
+,{"stream_name":"stdout","time":626.806679132,"data":"  30/30 {'id': 'ff949511', 'E11': 0.682288154377767, 'E12': 0.5837178412206876, 'mean': 0.6534826092401496, 'w0.65': 0.6490687966757342, 'max': 0.6224148902847283, 'geo': 0.655015180438135} | 10.3 min\n"}
+,{"stream_name":"stdout","time":626.931095513,"data":"{\n"}
+,{"stream_name":"stdout","time":626.931134666,"data":" \"E11\": 0.7573204009283695,\n"}
+,{"stream_name":"stdout","time":626.931141872,"data":" \"E12\": 0.7136086521908227,\n"}
+,{"stream_name":"stdout","time":626.931146976,"data":" \"mean\": 0.7379240336994374,\n"}
+,{"stream_name":"stdout","time":626.931151801,"data":" \"w0.65\": 0.7520204325938534,\n"}
+,{"stream_name":"stdout","time":626.931156663,"data":" \"max\": 0.7181237161932679,\n"}
+,{"stream_name":"stdout","time":626.931161466,"data":" \"geo\": 0.7516506617494515,\n"}
+,{"stream_name":"stdout","time":626.931166403,"data":" \"sanity_E11_ref\": 0.7573201491722885,\n"}
+,{"stream_name":"stdout","time":626.931171305,"data":" \"E12-E11\": -0.04371174873754689,\n"}
+,{"stream_name":"stdout","time":626.93118453,"data":" \"E12-E11_P\u003e0\": 0.0,\n"}
+,{"stream_name":"stdout","time":626.931190151,"data":" \"E12_up/down\": \"2/22\",\n"}
+,{"stream_name":"stdout","time":626.931194172,"data":" \"mean-E11\": -0.019396367228932274,\n"}
+,{"stream_name":"stdout","time":626.931198968,"data":" \"mean-E11_P\u003e0\": 0.0018,\n"}
+,{"stream_name":"stdout","time":626.931203763,"data":" \"mean_up/down\": \"5/16\",\n"}
+,{"stream_name":"stdout","time":626.931208625,"data":" \"w0.65-E11\": -0.005299968334516282,\n"}
+,{"stream_name":"stdout","time":626.931213662,"data":" \"w0.65-E11_P\u003e0\": 0.1782,\n"}
+,{"stream_name":"stdout","time":626.931218838,"data":" \"w0.65_up/down\": \"8/14\",\n"}
+,{"stream_name":"stdout","time":626.931224206,"data":" \"max-E11\": -0.03919668473510174,\n"}
+,{"stream_name":"stdout","time":626.931229619,"data":" \"max-E11_P\u003e0\": 0.0,\n"}
+,{"stream_name":"stdout","time":626.931234581,"data":" \"max_up/down\": \"1/26\",\n"}
+,{"stream_name":"stdout","time":626.931239514,"data":" \"geo-E11\": -0.005669739178918132,\n"}
+,{"stream_name":"stdout","time":626.931244346,"data":" \"geo-E11_P\u003e0\": 0.0842,\n"}
+,{"stream_name":"stdout","time":626.931249191,"data":" \"geo_up/down\": \"8/10\",\n"}
+,{"stream_name":"stdout","time":626.931253753,"data":" \"n\": 30,\n"}
+,{"stream_name":"stdout","time":626.931258445,"data":" \"min\": 10.252673335870107\n"}
+,{"stream_name":"stdout","time":626.931263242,"data":"}\n"}
+,{"stream_name":"stderr","time":630.870459551,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":630.870494633,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":631.046750572,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":631.046777264,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":631.979779664,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":632.075454163,"data":"[NbConvertApp] Writing 39416 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":635.25954813,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":636.010625557,"data":"[NbConvertApp] Writing 461445 bytes to __results__.html\n"}
+]

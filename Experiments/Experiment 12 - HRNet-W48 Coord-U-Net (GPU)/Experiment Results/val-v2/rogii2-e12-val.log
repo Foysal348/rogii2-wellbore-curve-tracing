@@ -1,0 +1,42 @@
+[{"stream_name":"stderr","time":6.558567664,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.558638587,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.558646217,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.558650982,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.108084052,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.108118675,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.108124308,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.108128505,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.829484407,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":17.028133384,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":17.734146186,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":17.734202846,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":26.278803059,"data":"[E6] validation wells {('b11', 'CONFIRM'): 15, ('b11', 'DEV'): 15, ('b12', 'CONFIRM'): 30, ('b12', 'DEV'): 30} | training pool 5468 wells (30 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":191.331253687,"data":"[E1v3] zones of 5498 wells and modes of 5468 train + 1000 test images in 165 s\n"}
+,{"stream_name":"stdout","time":191.816350076,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":194.628888492,"data":"[E4b] E3 decoder ready (compile 1.8 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":207.973743177,"data":"[INFER] weights /kaggle/input/notebooks/foysalemonshanto/rogii2-e12-train/checkpoints/last_raw.pth epoch 34\n"}
+,{"stream_name":"stdout","time":1661.426718882,"data":"  16 / 30\n"}
+,{"stream_name":"stdout","time":2366.950135389,"data":"  30 / 30\n"}
+,{"stream_name":"stdout","time":2382.297056595,"data":"[E6] 30 validation wells traced in 2165 s (72.2 s/well)\n"}
+,{"stream_name":"stdout","time":2383.614273163,"data":"[E6] E12 e3   | all 0.6381 (n 30) | DEV 0.6381 (n 30) | b12 0.6381 (n 30) | median 0.6607 | pairs 2.41 missed 1.27 spurious 2.35\n"}
+,{"stream_name":"stdout","time":2385.002385288,"data":"[E6] E12 e3final | all 0.7135 (n 30) | DEV 0.7135 (n 30) | b12 0.7135 (n 30) | median 0.7800 | pairs 2.55 missed 1.12 spurious 1.55\n"}
+,{"stream_name":"stdout","time":2385.004139436,"data":"[E6] decode CPU s/well: E3 9.4, host 0.0 | failed wells 0 | val prob maps 268 MB in /kaggle/working/val_prob\n"}
+,{"stream_name":"stdout","time":2385.024999299,"data":"[INFER] val e3final {'last_raw.pth': np.float64(0.7135)}\n"}
+,{"stream_name":"stdout","time":2388.810090399,"data":"[INFER] weights /kaggle/input/notebooks/foysalemonshanto/rogii2-e12-train/checkpoints/last_ema.pth epoch 34\n"}
+,{"stream_name":"stdout","time":3834.958569439,"data":"  16 / 30\n"}
+,{"stream_name":"stdout","time":4537.640374088,"data":"  30 / 30\n"}
+,{"stream_name":"stdout","time":4547.665405831,"data":"[E6] 30 validation wells traced in 2150 s (71.7 s/well)\n"}
+,{"stream_name":"stdout","time":4549.037201213,"data":"[E6] E12 e3   | all 0.6293 (n 30) | DEV 0.6293 (n 30) | b12 0.6293 (n 30) | median 0.6657 | pairs 2.38 missed 1.30 spurious 2.40\n"}
+,{"stream_name":"stdout","time":4550.472209338,"data":"[E6] E12 e3final | all 0.7136 (n 30) | DEV 0.7136 (n 30) | b12 0.7136 (n 30) | median 0.7735 | pairs 2.58 missed 1.10 spurious 1.61\n"}
+,{"stream_name":"stdout","time":4550.473423434,"data":"[E6] decode CPU s/well: E3 9.1, host 0.0 | failed wells 0 | val prob maps 261 MB in /kaggle/working/val_prob\n"}
+,{"stream_name":"stdout","time":4550.4928205,"data":"[INFER] val e3final {'last_raw.pth': np.float64(0.7135), 'last_ema.pth': np.float64(0.7136)}\n"}
+,{"stream_name":"stdout","time":4550.507334149,"data":"[INFER] done {'last_raw.pth': np.float64(0.7134728101876359), 'last_ema.pth': np.float64(0.7136085359602571)} 1.26 h\n"}
+,{"stream_name":"stderr","time":4555.389916199,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4555.389972458,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4555.52715538,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4555.527220621,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4556.24123714,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4556.324982067,"data":"[NbConvertApp] Writing 158703 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4558.796685047,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4559.588975626,"data":"[NbConvertApp] Writing 782170 bytes to __results__.html\n"}
+]

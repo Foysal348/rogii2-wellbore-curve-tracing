@@ -1,0 +1,128 @@
+[{"stream_name":"stderr","time":8.383716102,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.383802988,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.383812326,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.383816261,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.019106436,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.019144109,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.019150095,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.019154085,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":21.324201614,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":21.823432717,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":22.295638133,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":22.387826015999998,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":32.228789471,"data":"[E6] validation wells {('b11', 'CONFIRM'): 15, ('b11', 'DEV'): 15, ('b12', 'CONFIRM'): 30, ('b12', 'DEV'): 30} | training pool 5468 wells (30 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":218.015248613,"data":"[E1v3] zones of 5498 wells and modes of 5468 train + 1000 test images in 186 s\n"}
+,{"stream_name":"stdout","time":218.727550552,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":221.767883469,"data":"[E4b] E3 decoder ready (compile 2.0 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":248.085540855,"data":"[INFER] weights best.pth \n"}
+,{"stream_name":"stdout","time":783.84138812,"data":"  16 / 90\n"}
+,{"stream_name":"stdout","time":1082.182504301,"data":"  32 / 90\n"}
+,{"stream_name":"stdout","time":1358.613344811,"data":"  48 / 90\n"}
+,{"stream_name":"stdout","time":1863.132161438,"data":"  64 / 90\n"}
+,{"stream_name":"stdout","time":2263.135244534,"data":"  80 / 90\n"}
+,{"stream_name":"stdout","time":2601.871870711,"data":"  90 / 90\n"}
+,{"stream_name":"stdout","time":2617.678127134,"data":"[E6] 90 validation wells traced in 2360 s (26.2 s/well)\n"}
+,{"stream_name":"stdout","time":2622.07563132,"data":"[E6] E11 e3   | all 0.6034 (n 90) | DEV 0.6608 (n 45) | CONFIRM 0.5460 (n 45) | b12 0.6012 (n 60) | b11 0.6078 (n 30) | median 0.5855 | pairs 2.60 missed 1.79 spurious 2.21\n"}
+,{"stream_name":"stdout","time":2626.667658009,"data":"[E6] E11 e3final | all 0.6924 (n 90) | DEV 0.7453 (n 45) | CONFIRM 0.6394 (n 45) | b12 0.6915 (n 60) | b11 0.6942 (n 30) | median 0.7342 | pairs 2.82 missed 1.56 spurious 1.28\n"}
+,{"stream_name":"stdout","time":2626.668657197,"data":"[E6] decode CPU s/well: E3 8.9, host 0.0 | failed wells 0 | val prob maps 812 MB in /kaggle/working/val_prob\n"}
+,{"stream_name":"stdout","time":2626.694776141,"data":"[INFER] val e3final {'best.pth': np.float64(0.6924)}\n"}
+,{"stream_name":"stdout","time":2631.658508263,"data":"[INFER] weights avg:epoch_0084.pth,epoch_0089.pth,epoch_0094.pth,best.pth (4 checkpoint(s) averaged)\n"}
+,{"stream_name":"stdout","time":3181.554454428,"data":"  16 / 90\n"}
+,{"stream_name":"stdout","time":3501.668415002,"data":"  32 / 90\n"}
+,{"stream_name":"stdout","time":3784.444786268,"data":"  48 / 90\n"}
+,{"stream_name":"stdout","time":4291.659552358,"data":"  64 / 90\n"}
+,{"stream_name":"stdout","time":4692.366261918,"data":"  80 / 90\n"}
+,{"stream_name":"stdout","time":5029.78487988,"data":"  90 / 90\n"}
+,{"stream_name":"stdout","time":5046.680877356,"data":"[E6] 90 validation wells traced in 2407 s (26.7 s/well)\n"}
+,{"stream_name":"stdout","time":5051.429264289,"data":"[E6] E11 e3   | all 0.6052 (n 90) | DEV 0.6647 (n 45) | CONFIRM 0.5457 (n 45) | b12 0.6012 (n 60) | b11 0.6132 (n 30) | median 0.5945 | pairs 2.60 missed 1.78 spurious 2.24\n"}
+,{"stream_name":"stdout","time":5056.239184866,"data":"[E6] E11 e3final | all 0.6906 (n 90) | DEV 0.7405 (n 45) | CONFIRM 0.6408 (n 45) | b12 0.6905 (n 60) | b11 0.6910 (n 30) | median 0.7211 | pairs 2.82 missed 1.57 spurious 1.29\n"}
+,{"stream_name":"stdout","time":5056.242776071,"data":"[E6] decode CPU s/well: E3 8.7, host 0.0 | failed wells 0 | val prob maps 777 MB in /kaggle/working/val_prob\n"}
+,{"stream_name":"stdout","time":5056.2664978,"data":"[INFER] val e3final {'best.pth': np.float64(0.6924), 'avg:epoch_0084.pth,epoch_0089.pth,epoch_0094.pth,best.pth': np.float64(0.6906)}\n"}
+,{"stream_name":"stdout","time":5056.284661665,"data":"[INFER] best set best.pth\n"}
+,{"stream_name":"stdout","time":5056.924897844,"data":"[INFER] weights best.pth \n"}
+,{"stream_name":"stdout","time":5065.799350145,"data":"[E13] palette val wells: 4\n"}
+,{"stream_name":"stdout","time":5138.758775232,"data":"  4 / 4\n"}
+,{"stream_name":"stdout","time":5146.36452604,"data":"[E6] 4 validation wells traced in 81 s (20.1 s/well)\n"}
+,{"stream_name":"stdout","time":5146.698584928,"data":"[E6] E11 e3   | all 0.4471 (n 4) | DEV 0.4471 (n 4) | b12 0.4081 (n 2) | b11 0.4862 (n 2) | median 0.4862 | pairs 2.14 missed 2.30 spurious 3.16\n"}
+,{"stream_name":"stdout","time":5147.076820492,"data":"[E6] E11 e3final | all 0.5001 (n 4) | DEV 0.5001 (n 4) | b12 0.5035 (n 2) | b11 0.4967 (n 2) | median 0.4967 | pairs 2.45 missed 1.99 spurious 2.24\n"}
+,{"stream_name":"stdout","time":5147.079333789,"data":"[E6] decode CPU s/well: E3 3.0, host 0.0 | failed wells 0 | val prob maps 14 MB in /kaggle/working/val_prob\n"}
+,{"stream_name":"stdout","time":5147.10386006,"data":"[INFER] val e3final {'best.pth': np.float64(0.6924), 'avg:epoch_0084.pth,epoch_0089.pth,epoch_0094.pth,best.pth': np.float64(0.5001)}\n"}
+,{"stream_name":"stdout","time":5147.147766613,"data":"[E13] palette 2x on 4 wells: up 0.5001 vs base 0.6015 -\u003e gain -0.1015\n"}
+,{"stream_name":"stdout","time":5147.176592767,"data":"[INFER] test with best.pth | palette 2x: False\n"}
+,{"stream_name":"stdout","time":5528.212638927,"data":"  16 / 1000\n"}
+,{"stream_name":"stdout","time":6126.601822715,"data":"  32 / 1000\n"}
+,{"stream_name":"stdout","time":6313.492496356,"data":"  48 / 1000\n"}
+,{"stream_name":"stdout","time":6708.629006559,"data":"  64 / 1000\n"}
+,{"stream_name":"stdout","time":6991.528155513,"data":"  80 / 1000\n"}
+,{"stream_name":"stdout","time":7406.046840399,"data":"  96 / 1000\n"}
+,{"stream_name":"stdout","time":7654.082318387,"data":"  112 / 1000\n"}
+,{"stream_name":"stdout","time":7927.531525978,"data":"  128 / 1000\n"}
+,{"stream_name":"stdout","time":8227.876864572,"data":"  144 / 1000\n"}
+,{"stream_name":"stdout","time":8571.794533722,"data":"  160 / 1000\n"}
+,{"stream_name":"stdout","time":9031.902836154,"data":"  176 / 1000\n"}
+,{"stream_name":"stdout","time":9336.164132335,"data":"  192 / 1000\n"}
+,{"stream_name":"stdout","time":9826.277201663,"data":"  208 / 1000\n"}
+,{"stream_name":"stdout","time":10236.345520666,"data":"  224 / 1000\n"}
+,{"stream_name":"stdout","time":10760.640279451,"data":"  240 / 1000\n"}
+,{"stream_name":"stdout","time":11241.516385571,"data":"  256 / 1000\n"}
+,{"stream_name":"stdout","time":11483.259944698,"data":"  272 / 1000\n"}
+,{"stream_name":"stdout","time":11772.173682071,"data":"  288 / 1000\n"}
+,{"stream_name":"stdout","time":12148.102472654,"data":"  304 / 1000\n"}
+,{"stream_name":"stdout","time":12426.972873443,"data":"  320 / 1000\n"}
+,{"stream_name":"stdout","time":12780.992608212,"data":"  336 / 1000\n"}
+,{"stream_name":"stdout","time":13178.428194515,"data":"  352 / 1000\n"}
+,{"stream_name":"stdout","time":13465.501137334,"data":"  368 / 1000\n"}
+,{"stream_name":"stdout","time":13812.80218089,"data":"  384 / 1000\n"}
+,{"stream_name":"stdout","time":14144.130318098,"data":"  400 / 1000\n"}
+,{"stream_name":"stdout","time":14394.538006088,"data":"  416 / 1000\n"}
+,{"stream_name":"stdout","time":14739.71141238,"data":"  432 / 1000\n"}
+,{"stream_name":"stdout","time":15117.380621214,"data":"  448 / 1000\n"}
+,{"stream_name":"stdout","time":15473.364656868,"data":"  464 / 1000\n"}
+,{"stream_name":"stdout","time":15848.024323145,"data":"  480 / 1000\n"}
+,{"stream_name":"stdout","time":16091.744870594,"data":"  496 / 1000\n"}
+,{"stream_name":"stdout","time":16374.107109923,"data":"  512 / 1000\n"}
+,{"stream_name":"stdout","time":16761.032251929,"data":"  528 / 1000\n"}
+,{"stream_name":"stdout","time":17046.638700424,"data":"  544 / 1000\n"}
+,{"stream_name":"stdout","time":17361.967828449,"data":"  560 / 1000\n"}
+,{"stream_name":"stdout","time":17825.592742139,"data":"  576 / 1000\n"}
+,{"stream_name":"stdout","time":18255.710815592,"data":"  592 / 1000\n"}
+,{"stream_name":"stdout","time":18640.280634051,"data":"  608 / 1000\n"}
+,{"stream_name":"stdout","time":19147.957165872,"data":"  624 / 1000\n"}
+,{"stream_name":"stdout","time":19575.69634244,"data":"  640 / 1000\n"}
+,{"stream_name":"stdout","time":19863.320355208,"data":"  656 / 1000\n"}
+,{"stream_name":"stdout","time":20299.07352776,"data":"  672 / 1000\n"}
+,{"stream_name":"stdout","time":20652.608213694,"data":"  688 / 1000\n"}
+,{"stream_name":"stdout","time":21000.753636388,"data":"  704 / 1000\n"}
+,{"stream_name":"stdout","time":21311.798508621,"data":"  720 / 1000\n"}
+,{"stream_name":"stdout","time":21577.790830137,"data":"  736 / 1000\n"}
+,{"stream_name":"stdout","time":21998.748953684,"data":"  752 / 1000\n"}
+,{"stream_name":"stdout","time":22218.711474795,"data":"  768 / 1000\n"}
+,{"stream_name":"stdout","time":22692.26384082,"data":"  784 / 1000\n"}
+,{"stream_name":"stdout","time":23035.870880462,"data":"  800 / 1000\n"}
+,{"stream_name":"stdout","time":23460.208847403,"data":"  816 / 1000\n"}
+,{"stream_name":"stdout","time":23695.46885786,"data":"  832 / 1000\n"}
+,{"stream_name":"stdout","time":24164.258526882,"data":"  848 / 1000\n"}
+,{"stream_name":"stdout","time":24649.595891502,"data":"  864 / 1000\n"}
+,{"stream_name":"stdout","time":25126.852258543,"data":"  880 / 1000\n"}
+,{"stream_name":"stdout","time":25491.771207693,"data":"  896 / 1000\n"}
+,{"stream_name":"stdout","time":25795.73472885,"data":"  912 / 1000\n"}
+,{"stream_name":"stdout","time":26111.37186379,"data":"  928 / 1000\n"}
+,{"stream_name":"stdout","time":26355.709176814,"data":"  944 / 1000\n"}
+,{"stream_name":"stdout","time":26685.812030751,"data":"  960 / 1000\n"}
+,{"stream_name":"stdout","time":26895.591885606,"data":"  976 / 1000\n"}
+,{"stream_name":"stdout","time":27160.265107028,"data":"  992 / 1000\n"}
+,{"stream_name":"stdout","time":27334.80466691,"data":"  1000 / 1000\n"}
+,{"stream_name":"stdout","time":27344.284900201,"data":"1000 test wells traced in 22197 s ([E4] 22.2 s/well with flip TTA, [E4b] E3 decoder)\n"}
+,{"stream_name":"stdout","time":27344.284938723,"data":"[E4] cgroup RAM 20.94 GB\n"}
+,{"stream_name":"stdout","time":27377.489188276,"data":"submission.csv.zip: 107 MB, 1000 wells\n"}
+,{"stream_name":"stdout","time":27377.489222362,"data":"[E1v2-budget] total 7.60 h, 254 min of the 11 h 50 min budget left\n"}
+,{"stream_name":"stdout","time":27377.49011321,"data":"[E7] done: train 0.00 h, validation 0.02 h, test 6.18 h, total 7.60 h | end memory {'cg': 21.335343104, 'cg_anon': 7.102287872, 'cg_file': 14.043631616, 'cg_shmem': 0.029425664, 'main_anon': 2.410573824, 'workers_anon': 13.379325952, 'n_workers': 4}\n"}
+,{"stream_name":"stderr","time":27383.583339882,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27383.583368547,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27383.85636154,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27383.856390191,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27385.780707633,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27385.877849906,"data":"[NbConvertApp] Writing 139843 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":27388.352152181,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27389.570159625,"data":"[NbConvertApp] Writing 780422 bytes to __results__.html\n"}
+]

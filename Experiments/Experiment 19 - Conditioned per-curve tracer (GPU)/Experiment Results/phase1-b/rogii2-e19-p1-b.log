@@ -1,0 +1,32 @@
+[{"stream_name":"stderr","time":8.923805941,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.923877128,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.923885415,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.923890965,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.687685056,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.687723594,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.687730048,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.687743338,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.012981162,"data":"Writing e8_ceil.py\n"}
+,{"stream_name":"stdout","time":11.03276032,"data":"Writing donor_aug.py\n"}
+,{"stream_name":"stdout","time":92.227750955,"data":"wells 304 {'colour': 192, 'pal': 56, 'bin': 56} | native metric: True\n"}
+,{"stream_name":"stdout","time":94.127561624,"data":"  B 1/60 8af5f4cb  | 1.3 min\n"}
+,{"stream_name":"stdout","time":104.121931774,"data":"  B 16/60 bd97c902  | 1.5 min\n"}
+,{"stream_name":"stdout","time":117.50999815,"data":"  B 31/60 d4a096e1  | 1.7 min\n"}
+,{"stream_name":"stdout","time":130.445454204,"data":"  B 46/60 06fd9c8b  | 1.9 min\n"}
+,{"stream_name":"stdout","time":138.828686197,"data":"[B] bin    img : isolated rows 35806 | no ink within 6 px 0.0488 | bias (median) +0.00 px | mean -0.15 | |off|\u003c=1 0.569 | |off|\u003e2 0.205\n"}
+,{"stream_name":"stdout","time":138.828727836,"data":"[B] bin    mask: isolated rows 35806 | no ink within 6 px 0.0001 | bias (median) +0.00 px | mean -0.00 | |off|\u003c=1 0.948 | |off|\u003e2 0.014\n"}
+,{"stream_name":"stdout","time":138.828735377,"data":"[B] colour img : isolated rows 40335 | no ink within 6 px 0.1239 | bias (median) +0.00 px | mean -0.19 | |off|\u003c=1 0.720 | |off|\u003e2 0.149\n"}
+,{"stream_name":"stdout","time":138.828741414,"data":"[B] colour mask: isolated rows 40335 | no ink within 6 px 0.0000 | bias (median) +0.00 px | mean -0.01 | |off|\u003c=1 0.936 | |off|\u003e2 0.023\n"}
+,{"stream_name":"stdout","time":138.82874721,"data":"[B] pal    img : isolated rows 33491 | no ink within 6 px 0.0402 | bias (median) +0.00 px | mean -0.11 | |off|\u003c=1 0.680 | |off|\u003e2 0.147\n"}
+,{"stream_name":"stdout","time":138.828752905,"data":"[B] pal    mask: isolated rows 33491 | no ink within 6 px 0.0011 | bias (median) +0.00 px | mean -0.00 | |off|\u003c=1 0.905 | |off|\u003e2 0.030\n"}
+,{"stream_name":"stdout","time":138.828758421,"data":"[B] curves (image) with \u003e30 % rows off-ink or \u003e2 px: 0.268 of 365\n"}
+,{"stream_name":"stdout","time":138.830053226,"data":"phase1 done in 2.1 min\n"}
+,{"stream_name":"stderr","time":142.664212349,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":142.664252954,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":142.849671585,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":142.849704656,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":143.764645518,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":143.856504411,"data":"[NbConvertApp] Writing 75926 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":146.983479049,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":147.837940018,"data":"[NbConvertApp] Writing 573749 bytes to __results__.html\n"}
+]

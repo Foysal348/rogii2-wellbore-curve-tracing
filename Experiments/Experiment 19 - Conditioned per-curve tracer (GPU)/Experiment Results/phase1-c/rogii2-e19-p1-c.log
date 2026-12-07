@@ -1,0 +1,57 @@
+[{"stream_name":"stderr","time":10.068771195,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.068819878,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.068827188,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.068831931,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.877478993,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.87751668,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.877523147,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.877527862,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.314535429,"data":"Writing e8_ceil.py\n"}
+,{"stream_name":"stdout","time":12.330809182,"data":"Writing donor_aug.py\n"}
+,{"stream_name":"stdout","time":138.45991896,"data":"wells 60 {'bin': 20, 'colour': 20, 'pal': 20} | native metric: True\n"}
+,{"stream_name":"stderr","time":178.207220241,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/check_version.py:147: UserWarning: Error fetching version info \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":178.207256392,"data":"  data = fetch_version_info()\n"}
+,{"stream_name":"stderr","time":178.207262891,"data":"\n"}
+,{"stream_name":"stderr","time":178.207268386,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/check_version.py:147: UserWarning: Error fetching version info \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":178.207274822,"data":"  data = fetch_version_info()\n"}
+,{"stream_name":"stderr","time":178.207280231,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/check_version.py:147: UserWarning: Error fetching version info \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":178.207286872,"data":"  data = fetch_version_info()\n"}
+,{"stream_name":"stderr","time":178.207292956,"data":"\n"}
+,{"stream_name":"stderr","time":178.20729844,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/check_version.py:147: UserWarning: Error fetching version info \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":178.207304355,"data":"  data = fetch_version_info()\n"}
+,{"stream_name":"stderr","time":178.207309795,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/check_version.py:147: UserWarning: Error fetching version info \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":178.207316127,"data":"  data = fetch_version_info()\n"}
+,{"stream_name":"stderr","time":178.207321476,"data":"\n"}
+,{"stream_name":"stderr","time":178.207327037,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/check_version.py:147: UserWarning: Error fetching version info \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":178.207333178,"data":"  data = fetch_version_info()\n"}
+,{"stream_name":"stderr","time":178.20848779,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/check_version.py:147: UserWarning: Error fetching version info \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":178.208544357,"data":"  data = fetch_version_info()\n"}
+,{"stream_name":"stderr","time":178.208550468,"data":"\n"}
+,{"stream_name":"stderr","time":178.208668338,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/check_version.py:147: UserWarning: Error fetching version info \u003curlopen error [Errno -3] Temporary failure in name resolution\u003e\n"}
+,{"stream_name":"stderr","time":178.208676582,"data":"  data = fetch_version_info()\n"}
+,{"stream_name":"stdout","time":182.370310835,"data":"  C 1/60 613f0631  | 2.8 min\n"}
+,{"stream_name":"stdout","time":193.195487307,"data":"  C 11/60 c4c31ba1  | 2.9 min\n"}
+,{"stream_name":"stdout","time":204.336874456,"data":"  C 21/60 613f228c  | 3.1 min\n"}
+,{"stream_name":"stdout","time":219.599345158,"data":"  C 31/60 6ba126ee  | 3.4 min\n"}
+,{"stream_name":"stdout","time":232.749094244,"data":"  C 41/60 64d5f03f  | 3.6 min\n"}
+,{"stream_name":"stdout","time":240.414930813,"data":"  C 51/60 9617f557  | 3.7 min\n"}
+,{"stream_name":"stdout","time":251.322500407,"data":"[C] colour    crops 350 | target rows kept 1.0000 | rows split \u003e1 run 0.0000 | guide==target after aug 1.000 | label on ink before 0.937 after 0.948 | label rows with ink erased 0.0359\n"}
+,{"stream_name":"stdout","time":251.322541589,"data":"[C] degrade   crops 350 | target rows kept 1.0000 | rows split \u003e1 run 0.0000 | guide==target after aug 1.000 | label on ink before 0.937 after 0.926 | label rows with ink erased 0.0514\n"}
+,{"stream_name":"stdout","time":251.322549514,"data":"[C] dropout   crops 350 | target rows kept 1.0000 | rows split \u003e1 run 0.0000 | guide==target after aug 1.000 | label on ink before 0.937 after 0.937 | label rows with ink erased 0.0437\n"}
+,{"stream_name":"stdout","time":251.322556322,"data":"[C] elastic   crops 350 | target rows kept 1.0000 | rows split \u003e1 run 0.0001 | guide==target after aug 1.000 | label on ink before 0.937 after 0.937 | label rows with ink erased 0.0438\n"}
+,{"stream_name":"stdout","time":251.322562055,"data":"[C] full      crops 350 | target rows kept 1.0000 | rows split \u003e1 run 0.0000 | guide==target after aug 1.000 | label on ink before 0.937 after 0.924 | label rows with ink erased 0.0607\n"}
+,{"stream_name":"stdout","time":251.322568276,"data":"[C] hflip     crops 350 | target rows kept 1.0000 | rows split \u003e1 run 0.0000 | guide==target after aug 1.000 | label on ink before 0.937 after 0.937 | label rows with ink erased 0.0436\n"}
+,{"stream_name":"stdout","time":251.322574182,"data":"[C] perlin    crops 350 | target rows kept 1.0000 | rows split \u003e1 run 0.0000 | guide==target after aug 1.000 | label on ink before 0.937 after 0.942 | label rows with ink erased 0.0403\n"}
+,{"stream_name":"stdout","time":251.322579789,"data":"[C] vflip     crops 350 | target rows kept 1.0000 | rows split \u003e1 run 0.0000 | guide==target after aug 1.000 | label on ink before 0.937 after 0.937 | label rows with ink erased 0.0436\n"}
+,{"stream_name":"stdout","time":251.322585563,"data":"[C] dropout holes: black-filled area 0.0376, target label px inside black holes 0.0259 | white-filled area 0.0006, label px inside white holes 0.0022\n"}
+,{"stream_name":"stdout","time":251.322591528,"data":"[C] by kind (full pipeline): {'on_ink0': {'bin': 0.939, 'colour': 0.891, 'pal': 0.979}, 'on_ink': {'bin': 0.941, 'colour': 0.877, 'pal': 0.952}}\n"}
+,{"stream_name":"stdout","time":251.323690446,"data":"phase1 done in 3.9 min\n"}
+,{"stream_name":"stderr","time":255.287586022,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":255.287630076,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":255.478127733,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":255.478167347,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":256.400418021,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":256.493847045,"data":"[NbConvertApp] Writing 63011 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":259.652641798,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":260.503071718,"data":"[NbConvertApp] Writing 557659 bytes to __results__.html\n"}
+]

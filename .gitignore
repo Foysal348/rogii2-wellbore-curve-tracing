@@ -31,3 +31,6 @@ Resources/ECG_digitization_code/physionet_4th_place/
 **/partial.jsonl
 **/submission*.csv
 **/augmentation_cache/
+
+# live Kaggle session URL (signed JWT): secret, never commit
+Tools/kaggle_live/channels_url.txt

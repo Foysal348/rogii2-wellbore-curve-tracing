@@ -158,3 +158,9 @@ LightGBM regressor of S_FIN − S_CRB per 1600-row window on label-free features
 - Local ≈ LB for decoder changes; filter gains are overestimated locally by ~0.04–0.06.
 - Native-heap leaks need allocator control (mallopt/malloc_trim) and no per-step thread creation; tracemalloc alone won't show them.
 - 6-epoch screens on 200 wells have seed noise (~0.016) as large as most training effects: run two seeds before believing a screen.
+
+## E19 phase 1 CPU checks (2026-12-07, split_v1 DEV/CONFIRM, no model)
+- **Training-label round-trip ceiling:** DEV 0.9937, CONFIRM 0.9934. Label error: mean 0.26 px; more than 2 px on 1.1–1.4 % of rows.
+- **GT against the mask ink:** bias 0 px; 90–95 % of rows within 1 px.
+- **Donor augmentation:** label-safe. Black GridDropout affects about 0.5 % of label pixels overall.
+- **Close curves:** another curve within 3 px on 33–37 % of colour curve-rows (pal 14 %, bin 7–12 %). This is where the old map + linking path loses: its ceiling is 0.851 (E8).

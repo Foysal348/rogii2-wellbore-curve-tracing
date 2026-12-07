@@ -1,0 +1,12 @@
+[{"stream_name":"stderr","time":10.450527768,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.450589306,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.450597092,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.450602078,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.401576673,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.401619821,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.401625907,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.401630434,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.941535815,"data":"Writing e8_ceil.py\n"}
+,{"stream_name":"stdout","time":100.326905811,"data":"wells 152 {'colour': 96, 'bin': 28, 'pal': 28} | native metric: True\n"}
+,{"stream_name":"stdout","time":150.901680001,"data":"  1/152 0200d7f8  | 2.2 min\n"}
+]

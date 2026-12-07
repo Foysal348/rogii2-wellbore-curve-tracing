@@ -1,0 +1,16 @@
+{
+ "id": "foysalemonshanto/rogii2-e19-p1-a-conf",
+ "title": "rogii2-e19-p1-a-conf",
+ "code_file": "rogii2-e19-p1-a-conf.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

@@ -1,0 +1,69 @@
+[{"stream_name":"stderr","time":8.577025202,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.577122194,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.577133798,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.577144625,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.299951561,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.30000871,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.300015251,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.30001987,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.52652694,"data":"shard files 5 | wells 1000 unique 1000 | sample 1000 | missing 0\n"}
+,{"stream_name":"stderr","time":23.155763389,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":23.15656766,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":23.156598054,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":23.156610301,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":23.156613739,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":23.156616924,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":23.15661969,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":23.15662238,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":23.156625292,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":23.156628706,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":23.156631418,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":23.156634266,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":23.156637036,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":23.156639828,"data":"AttributeError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":23.156642621,"data":"/tmp/ipykernel_16/777581415.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":23.156645499,"data":"      8 samp = pd.read_csv(find(\"sample_submission.csv\"), dtype={\"id\": str})\n"}
+,{"stream_name":"stderr","time":23.156648494,"data":"      9 print(\"shard files\", len(glob.glob(f\"{ROOT}/**/shard_SEL.csv\", recursive=True)), \"| wells\", len(S), \"unique\", S.id.nunique(), \"| sample\", len(samp), \"| missing\", len(set(samp.id) - set(S.id)))\n"}
+,{"stream_name":"stderr","time":23.156652017,"data":"---\u003e 10 print(\"processed\", len(L), \"| notes\", int((L.note.fillna(\"\") != \"\").sum()), L.note.dropna().str[:40].value_counts().head(5).to_dict(),\n"}
+,{"stream_name":"stderr","time":23.156667076,"data":"     11       \"| wells with FIN windows\", int((L.nfin \u003e 0).sum()), \"| mean s/well\", round(L.sec.mean(), 1))\n"}
+,{"stream_name":"stderr","time":23.156670274,"data":"     12 out = samp[[\"id\"]].merge(S.drop_duplicates(\"id\"), on=\"id\", how=\"left\"); assert out.curves.notna().all(), \"missing wells\"\n"}
+,{"stream_name":"stderr","time":23.15667352,"data":"\n"}
+,{"stream_name":"stderr","time":23.156676105,"data":"/usr/local/lib/python3.13/dist-packages/pandas/core/generic.py in __getattr__(self, name)\n"}
+,{"stream_name":"stderr","time":23.156678889,"data":"   6319         ):\n"}
+,{"stream_name":"stderr","time":23.156681535,"data":"   6320             return self[name]\n"}
+,{"stream_name":"stderr","time":23.156684242,"data":"-\u003e 6321         return object.__getattribute__(self, name)\n"}
+,{"stream_name":"stderr","time":23.156687005,"data":"   6322 \n"}
+,{"stream_name":"stderr","time":23.156689662,"data":"   6323     @final\n"}
+,{"stream_name":"stderr","time":23.156692334,"data":"\n"}
+,{"stream_name":"stderr","time":23.156695872,"data":"/usr/local/lib/python3.13/dist-packages/pandas/core/accessor.py in __get__(self, obj, cls)\n"}
+,{"stream_name":"stderr","time":23.156698767,"data":"    222             # we're accessing the attribute of the class, i.e., Dataset.geo\n"}
+,{"stream_name":"stderr","time":23.156701532,"data":"    223             return self._accessor\n"}
+,{"stream_name":"stderr","time":23.156704181,"data":"--\u003e 224         accessor_obj = self._accessor(obj)\n"}
+,{"stream_name":"stderr","time":23.156706988,"data":"    225         # Replace the property with the accessor object. Inspired by:\n"}
+,{"stream_name":"stderr","time":23.156709777,"data":"    226         # https://www.pydanny.com/cached-property.html\n"}
+,{"stream_name":"stderr","time":23.156712492,"data":"\n"}
+,{"stream_name":"stderr","time":23.156715025,"data":"/usr/local/lib/python3.13/dist-packages/pandas/core/strings/accessor.py in __init__(self, data)\n"}
+,{"stream_name":"stderr","time":23.156717756,"data":"    192         from pandas.core.arrays.string_ import StringDtype\n"}
+,{"stream_name":"stderr","time":23.156720458,"data":"    193 \n"}
+,{"stream_name":"stderr","time":23.156723048,"data":"--\u003e 194         self._inferred_dtype = self._validate(data)\n"}
+,{"stream_name":"stderr","time":23.156725761,"data":"    195         self._is_categorical = isinstance(data.dtype, CategoricalDtype)\n"}
+,{"stream_name":"stderr","time":23.156728495,"data":"    196         self._is_string = isinstance(data.dtype, StringDtype)\n"}
+,{"stream_name":"stderr","time":23.156731218,"data":"\n"}
+,{"stream_name":"stderr","time":23.156733726,"data":"/usr/local/lib/python3.13/dist-packages/pandas/core/strings/accessor.py in _validate(data)\n"}
+,{"stream_name":"stderr","time":23.156736467,"data":"    246 \n"}
+,{"stream_name":"stderr","time":23.156739031,"data":"    247         if inferred_dtype not in allowed_types:\n"}
+,{"stream_name":"stderr","time":23.156741669,"data":"--\u003e 248             raise AttributeError(\"Can only use .str accessor with string values!\")\n"}
+,{"stream_name":"stderr","time":23.156744642,"data":"    249         return inferred_dtype\n"}
+,{"stream_name":"stderr","time":23.156747279,"data":"    250 \n"}
+,{"stream_name":"stderr","time":23.156749858,"data":"\n"}
+,{"stream_name":"stderr","time":23.156752407,"data":"AttributeError: Can only use .str accessor with string values!\n"}
+,{"stream_name":"stderr","time":23.156755088,"data":"\n"}
+,{"stream_name":"stderr","time":25.999647892,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25.99968425,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":26.181878206,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":26.181904592,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":27.086522039,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":27.174715268,"data":"[NbConvertApp] Writing 11796 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":30.412855431,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":31.061169986,"data":"[NbConvertApp] Writing 292300 bytes to __results__.html\n"}
+]

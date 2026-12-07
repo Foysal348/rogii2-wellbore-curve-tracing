@@ -1,0 +1,108 @@
+{
+ "SX": 0.5347058823529411,
+ "SXg": 0.5319148936170213,
+ "SY": 0.51,
+ "n_pals": 60,
+ "verdict": {
+  "R_binary": {
+   "ink": {
+    "real_q25": 0.08953508280091367,
+    "real_q75": 0.15871303276936735,
+    "render_med": 0.12563883463541667,
+    "inside": true
+   },
+   "n_colours": {
+    "real_q25": 2.0,
+    "real_q75": 2.0,
+    "render_med": 2.0,
+    "inside": true
+   },
+   "run_med": {
+    "real_q25": 1.0,
+    "real_q75": 2.0,
+    "render_med": 1.5,
+    "inside": true
+   },
+   "run_p90": {
+    "real_q25": 4.0,
+    "real_q75": 7.0,
+    "render_med": 5.0,
+    "inside": true
+   },
+   "iso": {
+    "real_q25": 0.0,
+    "real_q75": 0.00025609715829601133,
+    "render_med": 1.3416679033958455e-06,
+    "inside": true
+   },
+   "gray_mean": {
+    "real_q25": 214.52817664381132,
+    "real_q75": 232.168553885767,
+    "render_med": 222.96209716796875,
+    "inside": true
+   },
+   "sat_ink": {
+    "real_q25": 0.0,
+    "real_q75": 0.0,
+    "render_med": 0.0,
+    "inside": true
+   },
+   "frac_white": {
+    "real_q25": 0.8412869672306327,
+    "real_q75": 0.9104649171990864,
+    "render_med": 0.8743611653645833,
+    "inside": true
+   }
+  },
+  "R_palette": {
+   "ink": {
+    "real_q25": 0.03045233711661324,
+    "real_q75": 0.14345677308731408,
+    "render_med": 0.07222370409642691,
+    "inside": true
+   },
+   "n_colours": {
+    "real_q25": 22.75,
+    "real_q75": 23.0,
+    "render_med": 21.0,
+    "inside": false
+   },
+   "run_med": {
+    "real_q25": 1.0,
+    "real_q75": 2.0,
+    "render_med": 1.75,
+    "inside": true
+   },
+   "run_p90": {
+    "real_q25": 3.0,
+    "real_q75": 5.0,
+    "render_med": 4.0,
+    "inside": true
+   },
+   "iso": {
+    "real_q25": 0.010815338525481446,
+    "real_q75": 0.06948565368104842,
+    "render_med": 0.010390569026402476,
+    "inside": false
+   },
+   "gray_mean": {
+    "real_q25": 220.9118058135311,
+    "real_q75": 239.83538949267137,
+    "render_med": 227.77370058333702,
+    "inside": true
+   },
+   "sat_ink": {
+    "real_q25": 90.39768352455903,
+    "real_q75": 135.911522102638,
+    "render_med": 83.77590529821899,
+    "inside": false
+   },
+   "frac_white": {
+    "real_q25": 0.7371099821239592,
+    "real_q75": 0.8551552863609393,
+    "render_med": 0.7740168498147202,
+    "inside": true
+   }
+  }
+ }
+}

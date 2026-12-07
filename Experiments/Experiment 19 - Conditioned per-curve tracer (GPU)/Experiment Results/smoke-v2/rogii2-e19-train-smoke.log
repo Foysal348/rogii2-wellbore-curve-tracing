@@ -1,0 +1,91 @@
+[{"stream_name":"stderr","time":6.829005583,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.829039712,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.82904561,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.829049337,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.382531767,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.382585447,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.382591504,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.382595488,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.9462228,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":17.407764143,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":17.68913534,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":17.689165422,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":26.265590394,"data":"[E16-fix3] 100 b12 wells held out for filter/selector\n"}
+,{"stream_name":"stdout","time":26.550830522,"data":"[E19-split] split_v1: train 5409 | DEV 152 CONFIRM 152 | SEL 200\n"}
+,{"stream_name":"stdout","time":26.55953576,"data":"[E6] validation wells {('b01', 'CONFIRM'): 14, ('b01', 'DEV'): 14, ('b02', 'CONFIRM'): 16, ('b02', 'DEV'): 9, ('b03', 'CONFIRM'): 12, ('b03', 'DEV'): 11, ('b04', 'CONFIRM'): 15, ('b04', 'DEV'): 18, ('b05', 'CONFIRM'): 15, ('b05', 'DEV'): 9, ('b06', 'CONFIRM'): 8, ('b06', 'DEV'): 14, ('b07', 'CONFIRM'): 17, ('b07', 'DEV'): 10, ('b08', 'CONFIRM'): 12, ('b08', 'DEV'): 13, ('b09', 'CONFIRM'): 13, ('b09', 'DEV'): 11, ('b10', 'CONFIRM'): 11, ('b10', 'DEV'): 14, ('b11', 'CONFIRM'): 12, ('b11', 'DEV'): 8, ('b12', 'CONFIRM'): 7, ('b12', 'DEV'): 21} | training pool 5409 wells (504 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":271.105345909,"data":"[E1v3] zones of 5913 wells and modes of 5409 train + 1000 test images in 245 s\n"}
+,{"stream_name":"stdout","time":285.67549288,"data":"[E16-render] test palettes 60 | colour wells -\u003e binary 0.19, palette 0.19 (scale U(0.47, 0.58))\n"}
+,{"stream_name":"stdout","time":285.9240201,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":288.999889994,"data":"[E4b] E3 decoder ready (compile 2.1 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":289.100784826,"data":"[E1v3-mode] train mix: {'colour': 0.927, '1': 0.041, 'P': 0.033} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}\n"}
+,{"stream_name":"stdout","time":289.108117229,"data":"[E1v3-mode] epoch-1 mix: {'colour': 0.76, 'P': 0.148, '1': 0.092}\n"}
+,{"stream_name":"stdout","time":289.110312089,"data":"distinct wells seen over all epochs: 702 of 5409\n"}
+,{"stream_name":"stdout","time":336.086116262,"data":"[E6-S1] GT polylines of 702 / 702 training wells cached in 47 s\n"}
+,{"stream_name":"stdout","time":336.275196429,"data":"epoch-1 wells per batch: {'b01': 24, 'b02': 18, 'b03': 17, 'b04': 15, 'b05': 19, 'b06': 19, 'b07': 21, 'b08': 22, 'b09': 19, 'b10': 24, 'b11': 24, 'b12': 28}\n"}
+,{"stream_name":"stdout","time":655.679193347,"data":"8000 crops from 250 wells in 317 s | curve pixels: 0.037\n"}
+,{"stream_name":"stdout","time":676.107582817,"data":"[DONOR] cfg: backbone convnextv2_tiny.fcmae_ft_in1k coord True lr 0.0001 wd 1e-05 pos_weight 10.0 amp True | donor epochs 30, batch 2 pages\n"}
+,{"stream_name":"stderr","time":676.681958354,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":676.681982306,"data":"\n"}
+,{"stream_name":"stderr","time":676.681987869,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":678.839496359,"data":"[E19] ImageNet start (convnextv2_tiny.fcmae_ft_in1k): E11 weights not used, E11 saw most DEV/CONFIRM wells\n"}
+,{"stream_name":"stdout","time":679.383006546,"data":"[DONOR] Stage2ConvNeXtV2: 32.0 M parameters\n"}
+,{"stream_name":"stderr","time":682.056664334,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":682.056690794,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":682.056697651,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":682.056705449,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":682.056711438,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":682.056716164,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":682.056720267,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":682.056724389,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":682.056728783,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":682.056732788,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":682.056736851,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":682.056740998,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":682.056745168,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":682.05674933,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":682.056753456,"data":"/tmp/ipykernel_23/3630377845.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":682.056759436,"data":"    132 NUM_WORKERS = cfg.num_workers\n"}
+,{"stream_name":"stderr","time":682.05676786,"data":"    133 model = DPPool(LossWrap(net), device_ids=GPUS) if len(GPUS) \u003e 1 else LossWrap(net)\n"}
+,{"stream_name":"stderr","time":682.056771131,"data":"--\u003e 134 BS = pick_bs([56, 40, 28, 20, 14])                   # [DONOR-ADAPT 4] donor: 2 pages x 7.4 Mpx = 56 crops of 512^2; largest that fits 2 x T4\n"}
+,{"stream_name":"stderr","time":682.056774183,"data":"    135 steps_per_epoch = (TRAIN_WELLS * CROPS) // BS\n"}
+,{"stream_name":"stderr","time":682.056777618,"data":"    136 optimizer = opt = torch.optim.AdamW(net.parameters(), lr=cfg.learning_rate, weight_decay=cfg.weight_decay)\n"}
+,{"stream_name":"stderr","time":682.05680527,"data":"\n"}
+,{"stream_name":"stderr","time":682.05680945,"data":"/tmp/ipykernel_23/3630377845.py in pick_bs(cands)\n"}
+,{"stream_name":"stderr","time":682.056812825,"data":"     62     for b in cands:\n"}
+,{"stream_name":"stderr","time":682.05681653,"data":"     63         try:\n"}
+,{"stream_name":"stderr","time":682.056819943,"data":"---\u003e 64             l = model(torch.full((b, 5, C, C), 255, device=dev, dtype=torch.uint8), torch.ones(b, 1, C, C, device=dev, dtype=torch.uint8))[:, 0].mean(); l.backward()\n"}
+,{"stream_name":"stderr","time":682.056823678,"data":"     65             net.zero_grad(set_to_none=True); del l; torch.cuda.synchronize()\n"}
+,{"stream_name":"stderr","time":682.056828855,"data":"     66             print(f\"[DONOR] batch {b}: fits, GPU peak {max(torch.cuda.max_memory_allocated(g) for g in GPUS) / 1e9:.1f} GB\", flush=True)\n"}
+,{"stream_name":"stderr","time":682.05683257,"data":"\n"}
+,{"stream_name":"stderr","time":682.056835641,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":682.056839176,"data":"   1777             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]\n"}
+,{"stream_name":"stderr","time":682.056842532,"data":"   1778         else:\n"}
+,{"stream_name":"stderr","time":682.056845704,"data":"-\u003e 1779             return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":682.056849158,"data":"   1780 \n"}
+,{"stream_name":"stderr","time":682.056852309,"data":"   1781     # torchrec tests the code consistency with the following code\n"}
+,{"stream_name":"stderr","time":682.056855602,"data":"\n"}
+,{"stream_name":"stderr","time":682.056858715,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":682.056862228,"data":"   1788                 or _global_backward_pre_hooks or _global_backward_hooks\n"}
+,{"stream_name":"stderr","time":682.05686718,"data":"   1789                 or _global_forward_hooks or _global_forward_pre_hooks):\n"}
+,{"stream_name":"stderr","time":682.056870682,"data":"-\u003e 1790             return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":682.056892255,"data":"   1791 \n"}
+,{"stream_name":"stderr","time":682.056896251,"data":"   1792         result = None\n"}
+,{"stream_name":"stderr","time":682.056900045,"data":"\n"}
+,{"stream_name":"stderr","time":682.056904082,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/parallel/data_parallel.py in forward(self, *inputs, **kwargs)\n"}
+,{"stream_name":"stderr","time":682.056907666,"data":"    179             for t in chain(self.module.parameters(), self.module.buffers()):\n"}
+,{"stream_name":"stderr","time":682.056911532,"data":"    180                 if t.device != self.src_device_obj:\n"}
+,{"stream_name":"stderr","time":682.056914883,"data":"--\u003e 181                     raise RuntimeError(\n"}
+,{"stream_name":"stderr","time":682.056918267,"data":"    182                         \"module must have its parameters and buffers \"\n"}
+,{"stream_name":"stderr","time":682.056921768,"data":"    183                         f\"on device {self.src_device_obj} (device_ids[0]) but found one of \"\n"}
+,{"stream_name":"stderr","time":682.056925297,"data":"\n"}
+,{"stream_name":"stderr","time":682.05692833,"data":"RuntimeError: module must have its parameters and buffers on device cuda:0 (device_ids[0]) but found one of them on device: cpu\n"}
+,{"stream_name":"stderr","time":682.056936174,"data":"\n"}
+,{"stream_name":"stderr","time":684.257458321,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":684.257489854,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":684.394293566,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":684.394334545,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":685.110132193,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":685.195442947,"data":"[NbConvertApp] Writing 187395 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":687.651927494,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":688.514756337,"data":"[NbConvertApp] Writing 877264 bytes to __results__.html\n"}
+]

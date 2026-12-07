@@ -1,0 +1,40 @@
+[{"stream_name":"stderr","time":13.145562101,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.145749286,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.145765183,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.145769816,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":14.116582787,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":14.116642709,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":14.116649101,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":14.11667319,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.797011556,"data":"Writing e8_ceil.py\n"}
+,{"stream_name":"stdout","time":15.819293556,"data":"Writing donor_aug.py\n"}
+,{"stream_name":"stdout","time":113.863802694,"data":"wells 152 {'colour': 96, 'bin': 28, 'pal': 28} | native metric: True\n"}
+,{"stream_name":"stdout","time":117.707003615,"data":"  A 1/152 0200d7f8  | 1.6 min\n"}
+,{"stream_name":"stdout","time":656.17605596,"data":"  A 51/152 57db1476  | 10.6 min\n"}
+,{"stream_name":"stdout","time":1318.027581901,"data":"  A 101/152 ae4ed741  | 21.6 min\n"}
+,{"stream_name":"stdout","time":1861.761077998,"data":"  A 151/152 ffa00be1  | 30.7 min\n"}
+,{"stream_name":"stdout","time":1916.505728342,"data":"\n"}
+,{"stream_name":"stdout","time":1916.505771122,"data":"[A] round-trip Curve-PQ (mean over wells) by kind:\n"}
+,{"stream_name":"stdout","time":1916.505779679,"data":"          exact  label_mean  label_argmax\n"}
+,{"stream_name":"stdout","time":1916.505785946,"data":"kind                                    \n"}
+,{"stream_name":"stdout","time":1916.505791829,"data":"bin     0.9996      0.9992        0.9992\n"}
+,{"stream_name":"stdout","time":1916.505797802,"data":"colour  1.0000      0.9908        0.9908\n"}
+,{"stream_name":"stdout","time":1916.505803236,"data":"pal     1.0000      0.9985        0.9985 \n"}
+,{"stream_name":"stdout","time":1916.505808932,"data":" all: {'exact': 0.9999, 'label_mean': 0.9937, 'label_argmax': 0.9937} \n"}
+,{"stream_name":"stdout","time":1916.505822742,"data":" DEV: {'exact': 0.9999, 'label_mean': 0.9937, 'label_argmax': 0.9937} \n"}
+,{"stream_name":"stdout","time":1916.505828291,"data":" CONFIRM: {'exact': nan, 'label_mean': nan, 'label_argmax': nan}\n"}
+,{"stream_name":"stdout","time":1916.512155231,"data":"[A] label rows: GT rows 36351050 | missing in label 0.0119 | extra 0.0000 | mean |label x - GT x| 0.275 px | \u003e1 px 0.0246 | \u003e2 px 0.0140\n"}
+,{"stream_name":"stdout","time":1916.512219414,"data":"[D] bin: curve-rows with another curve within 3 px 0.1179, within 5 px 0.1437\n"}
+,{"stream_name":"stdout","time":1916.512227554,"data":"[D] colour: curve-rows with another curve within 3 px 0.3295, within 5 px 0.3771\n"}
+,{"stream_name":"stdout","time":1916.512234996,"data":"[D] pal: curve-rows with another curve within 3 px 0.1396, within 5 px 0.1676\n"}
+,{"stream_name":"stdout","time":1916.5122418,"data":"[D] all: within 3 px 0.2970, within 5 px 0.3413\n"}
+,{"stream_name":"stdout","time":1916.513242543,"data":"phase1 done in 31.6 min\n"}
+,{"stream_name":"stderr","time":1921.583115896,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1921.583201557,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1921.83209708,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1921.832139601,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1922.957354332,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1923.087384764,"data":"[NbConvertApp] Writing 76034 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1927.159779065,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1928.171530444,"data":"[NbConvertApp] Writing 573800 bytes to __results__.html\n"}
+]

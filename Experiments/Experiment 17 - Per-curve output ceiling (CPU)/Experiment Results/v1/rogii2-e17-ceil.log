@@ -1,0 +1,43 @@
+[{"stream_name":"stderr","time":9.289105719,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.289159488,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.2891649,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.289167976,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.042374919,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.042411492,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.042416963,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.042421314,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.409279706,"data":"Writing e8_ceil.py\n"}
+,{"stream_name":"stdout","time":29.686062702,"data":"wells 90 | native metric: True\n"}
+,{"stream_name":"stdout","time":51.628013923,"data":"  1/90 fde67e61  | 0.6 min\n"}
+,{"stream_name":"stdout","time":684.61780808,"data":"  16/90 f33e487b  | 11.2 min\n"}
+,{"stream_name":"stdout","time":983.763976737,"data":"  31/90 f3934b03  | 16.1 min\n"}
+,{"stream_name":"stdout","time":1695.680635413,"data":"  46/90 f2c15f2a  | 28.0 min\n"}
+,{"stream_name":"stdout","time":2591.15418403,"data":"  61/90 f06260f9  | 42.9 min\n"}
+,{"stream_name":"stdout","time":3035.175123142,"data":"  76/90 e227c639  | 50.3 min\n"}
+,{"stream_name":"stdout","time":4050.701454367,"data":"    config  n    all    dev   conf  missed  spurious  win[1]  win[2]  win[3-4]  win[5-8]  win[\u003e8]\n"}
+,{"stream_name":"stdout","time":4050.701501337,"data":"     exact 90 0.9999 0.9999 1.0000  0.0000    0.0000  1.0000  0.9999    1.0000    1.0000   1.0000\n"}
+,{"stream_name":"stdout","time":4050.701508662,"data":"      s2q2 90 0.9957 0.9963 0.9950  0.0000    0.0011  0.9979  0.9978    0.9981    0.9983   0.9998\n"}
+,{"stream_name":"stdout","time":4050.70151357,"data":"      s4q4 90 0.9817 0.9847 0.9787  0.0002    0.0002  0.9888  0.9878    0.9898    0.9946   0.9993\n"}
+,{"stream_name":"stdout","time":4050.701519055,"data":"      s8q8 90 0.9110 0.9205 0.9014  0.0115    0.0108  0.9295  0.9260    0.9271    0.9470   0.9709\n"}
+,{"stream_name":"stdout","time":4050.701523826,"data":"   s4_err1 90 0.9815 0.9845 0.9785  0.0002    0.0000  0.9886  0.9877    0.9897    0.9947   0.9994\n"}
+,{"stream_name":"stdout","time":4050.701529008,"data":"   s4_err2 90 0.9669 0.9699 0.9639  0.0002    0.0005  0.9745  0.9745    0.9727    0.9748   0.9754\n"}
+,{"stream_name":"stdout","time":4050.701533696,"data":"   s4_err4 90 0.8521 0.8529 0.8513  0.0029    0.0043  0.8579  0.8663    0.8373    0.8235   0.7913\n"}
+,{"stream_name":"stdout","time":4050.701538903,"data":"        K8 90 0.9552 0.9761 0.9343  0.5231    0.0000  0.9891  0.9882    0.9900    0.9949   0.8452\n"}
+,{"stream_name":"stdout","time":4050.701543967,"data":"       K16 90 0.9816 0.9848 0.9783  0.0160    0.0000  0.9891  0.9882    0.9900    0.9949   0.9969\n"}
+,{"stream_name":"stdout","time":4050.701549792,"data":"       K32 90 0.9820 0.9850 0.9790  0.0002    0.0000  0.9891  0.9882    0.9900    0.9949   0.9995\n"}
+,{"stream_name":"stdout","time":4050.701555099,"data":"    brk512 90 0.9816 0.9845 0.9788  0.0006    0.0000  0.9891  0.9882    0.9899    0.9940   0.9988\n"}
+,{"stream_name":"stdout","time":4050.701560188,"data":"    brk256 90 0.9813 0.9840 0.9786  0.0006    0.0000  0.9891  0.9881    0.9899    0.9931   0.9980\n"}
+,{"stream_name":"stdout","time":4050.701575096,"data":"    swap10 90 0.9123 0.9196 0.9051  0.1076    0.1082  0.9891  0.9790    0.9202    0.8942   0.8072\n"}
+,{"stream_name":"stdout","time":4050.70157922,"data":"    swap30 90 0.8843 0.8850 0.8837  0.1953    0.1959  0.9891  0.9705    0.8806    0.8400   0.7617\n"}
+,{"stream_name":"stdout","time":4050.701582975,"data":"    swap50 90 0.8728 0.8710 0.8745  0.2425    0.2438  0.9891  0.9670    0.8712    0.8058   0.7461\n"}
+,{"stream_name":"stdout","time":4050.701587065,"data":"real_guess 90 0.8958 0.9033 0.8883  0.1262    0.1273  0.9745  0.9658    0.9011    0.8733   0.7775\n"}
+,{"stream_name":"stdout","time":4050.701590612,"data":"reference E8: T0b (thin GT + our linking decoder) 0.851, \u003e8 windows 0.588 | failures: 0 | total 67.3 min\n"}
+,{"stream_name":"stderr","time":4054.9481536,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4054.948186044,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4055.160217057,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4055.160256336,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4056.129410609,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4056.223933658,"data":"[NbConvertApp] Writing 37896 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4059.37127289,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4060.16529658,"data":"[NbConvertApp] Writing 456559 bytes to __results__.html\n"}
+]

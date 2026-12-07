@@ -1,0 +1,18 @@
+{
+ "id": "foysalemonshanto/rogii2-e19-guide-stats",
+ "title": "rogii2-e19-guide-stats",
+ "code_file": "rogii2-e19-guide-stats.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "foysalemonshanto/rogii2-e11-infer"
+ ]
+}
