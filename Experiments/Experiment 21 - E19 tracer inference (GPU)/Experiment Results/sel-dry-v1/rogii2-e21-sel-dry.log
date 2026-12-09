@@ -1,0 +1,69 @@
+[{"stream_name":"stderr","time":7.347620829,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.347671754,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.347676008,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.347678539,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.916934118,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.9170053209999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.917016232,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.917020007,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.9604946,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":18.156411415,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":18.987253014,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":18.987292042,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":27.884385794,"data":"[E16-fix3] 100 b12 wells held out for filter/selector\n"}
+,{"stream_name":"stdout","time":28.19063715,"data":"[E19-split] split_v1: train 5409 | DEV 152 CONFIRM 152 | SEL 200\n"}
+,{"stream_name":"stdout","time":28.197041027,"data":"[E6] validation wells {('b01', 'CONFIRM'): 14, ('b01', 'DEV'): 14, ('b02', 'CONFIRM'): 16, ('b02', 'DEV'): 9, ('b03', 'CONFIRM'): 12, ('b03', 'DEV'): 11, ('b04', 'CONFIRM'): 15, ('b04', 'DEV'): 18, ('b05', 'CONFIRM'): 15, ('b05', 'DEV'): 9, ('b06', 'CONFIRM'): 8, ('b06', 'DEV'): 14, ('b07', 'CONFIRM'): 17, ('b07', 'DEV'): 10, ('b08', 'CONFIRM'): 12, ('b08', 'DEV'): 13, ('b09', 'CONFIRM'): 13, ('b09', 'DEV'): 11, ('b10', 'CONFIRM'): 11, ('b10', 'DEV'): 14, ('b11', 'CONFIRM'): 12, ('b11', 'DEV'): 8, ('b12', 'CONFIRM'): 7, ('b12', 'DEV'): 21} | training pool 5409 wells (504 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":291.016049743,"data":"[E1v3] zones of 5913 wells and modes of 5409 train + 1000 test images in 263 s\n"}
+,{"stream_name":"stdout","time":305.963574145,"data":"[E16-render] test palettes 60 | colour wells -\u003e binary 0.19, palette 0.19 (scale U(0.47, 0.58))\n"}
+,{"stream_name":"stdout","time":306.175148775,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":309.192592969,"data":"[E4b] E3 decoder ready (compile 2.1 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":329.707965683,"data":"[DONOR] cfg: backbone convnextv2_tiny.fcmae_ft_in1k coord True lr 0.0001 wd 1e-05 pos_weight 10.0 amp True | donor epochs 30, batch 2 pages\n"}
+,{"stream_name":"stderr","time":330.554279419,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":330.554310296,"data":"\n"}
+,{"stream_name":"stderr","time":330.554317532,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":333.126187654,"data":"[E19] ImageNet start (convnextv2_tiny.fcmae_ft_in1k): E11 weights not used, E11 saw most DEV/CONFIRM wells\n"}
+,{"stream_name":"stdout","time":333.410849785,"data":"[DONOR] Stage2ConvNeXtV2: 32.0 M parameters\n"}
+,{"stream_name":"stdout","time":337.519224827,"data":"[E21] weights /kaggle/input/notebooks/foysalemonshanto/rogii2-e19-train/checkpoints/best_w2_ema.pth (epoch 78, w2 0.7786)\n"}
+,{"stream_name":"stdout","time":352.257400032,"data":"  sel map 1/3 | 0.2 min\n"}
+,{"stream_name":"stdout","time":433.379495453,"data":"  [E21-sel] grid 28 {'MIN_TRACK': 1200, 'ACCEPT': 12.0, 'DX_BASE': 90.0}: SEL 0.8969\n"}
+,{"stream_name":"stdout","time":433.380640869,"data":"  [E21-sel] grid 38 {'MIN_TRACK': 1600, 'ACCEPT': 12.0, 'DX_BASE': 90.0}: SEL 0.8969\n"}
+,{"stream_name":"stdout","time":433.381738171,"data":"  [E21-sel] grid 18 {'MIN_TRACK': 800, 'ACCEPT': 12.0, 'DX_BASE': 90.0}: SEL 0.8969\n"}
+,{"stream_name":"stdout","time":433.382782982,"data":"  [E21-sel] grid 8 {'MIN_TRACK': 400, 'ACCEPT': 12.0, 'DX_BASE': 90.0}: SEL 0.8969\n"}
+,{"stream_name":"stdout","time":433.383744667,"data":"  [E21-sel] grid 9 {'MIN_TRACK': 400, 'ACCEPT': 12.0, 'DX_BASE': 120.0}: SEL 0.8911\n"}
+,{"stream_name":"stdout","time":433.384705135,"data":"  [E21-sel] grid 19 {'MIN_TRACK': 800, 'ACCEPT': 12.0, 'DX_BASE': 120.0}: SEL 0.8911\n"}
+,{"stream_name":"stdout","time":433.385687982,"data":"  [E21-sel] grid 39 {'MIN_TRACK': 1600, 'ACCEPT': 12.0, 'DX_BASE': 120.0}: SEL 0.8743\n"}
+,{"stream_name":"stdout","time":433.386713979,"data":"  [E21-sel] grid 29 {'MIN_TRACK': 1200, 'ACCEPT': 12.0, 'DX_BASE': 120.0}: SEL 0.8743\n"}
+,{"stream_name":"stdout","time":433.387663887,"data":"[E21-sel] A) guide decoder on 3 SEL wells: best {'MIN_TRACK': 400, 'ACCEPT': 12.0, 'DX_BASE': 90.0} 0.8969 | E3 default 0.6071 | old E6_FINAL 0.8969\n"}
+,{"stream_name":"stdout","time":485.98409287,"data":"  sel trace 1 | 0.9 min\n"}
+,{"stream_name":"stdout","time":572.874650418,"data":"[E21-sel] B) readouts on 3 SEL wells:\n"}
+,{"stream_name":"stdout","time":572.874703373,"data":" top5@0.04      0.8713\n"}
+,{"stream_name":"stdout","time":572.874710443,"data":"top10@0.04     0.8711\n"}
+,{"stream_name":"stdout","time":572.8747155,"data":"top5@0.06      0.8696\n"}
+,{"stream_name":"stdout","time":572.874720048,"data":"top10@0.06     0.8693\n"}
+,{"stream_name":"stdout","time":572.874724105,"data":"top5@0.02      0.8682\n"}
+,{"stream_name":"stdout","time":572.874728181,"data":"top10@0.02     0.8680\n"}
+,{"stream_name":"stdout","time":572.874732288,"data":"argmax@0.06    0.8653\n"}
+,{"stream_name":"stdout","time":572.874736348,"data":"argmax@0.02    0.8638\n"}
+,{"stream_name":"stdout","time":572.87474435,"data":"argmax         0.8635\n"}
+,{"stream_name":"stdout","time":572.874747782,"data":"top5           0.8631\n"}
+,{"stream_name":"stdout","time":572.87475054,"data":"top10          0.8627\n"}
+,{"stream_name":"stdout","time":572.874753306,"data":"argmax@0.04    0.8623\n"}
+,{"stream_name":"stdout","time":572.874756056,"data":"argmax@0.08    0.8581\n"}
+,{"stream_name":"stdout","time":572.874758903,"data":"top5@0.08      0.8575\n"}
+,{"stream_name":"stdout","time":572.874761681,"data":"top10@0.08     0.8572\n"}
+,{"stream_name":"stdout","time":572.874764448,"data":"argmax@0.12    0.8247\n"}
+,{"stream_name":"stdout","time":572.8747671900001,"data":"top5@0.12      0.8242\n"}
+,{"stream_name":"stdout","time":572.874769953,"data":"top10@0.12     0.8239\n"}
+,{"stream_name":"stdout","time":572.874772716,"data":"top5@0.16      0.7007\n"}
+,{"stream_name":"stdout","time":572.874775966,"data":"argmax@0.16    0.6924\n"}
+,{"stream_name":"stdout","time":572.874779228,"data":"top10@0.16     0.6915\n"}
+,{"stream_name":"stdout","time":572.875622731,"data":"[E21-sel] CHOICE {'decoder': {'MIN_TRACK': 400, 'ACCEPT': 12.0, 'DX_BASE': 90.0}, 'readout': 'top5@0.04', 'sel_wells_A': 3, 'sel_wells_B': 3, 'sel_baseline': 0.8968729648883477, 'sel_readout': 0.8713479022411922, 'ckpt': 'best_w2_ema.pth'} | SEL tracer - baseline -0.0255\n"}
+,{"stream_name":"stderr","time":577.78249003,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":577.782525168,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":577.924324389,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":577.924348607,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":578.661506609,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":578.743745172,"data":"[NbConvertApp] Writing 180430 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":581.345591323,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":582.23300099,"data":"[NbConvertApp] Writing 881176 bytes to __results__.html\n"}
+]

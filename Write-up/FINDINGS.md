@@ -164,3 +164,31 @@ LightGBM regressor of S_FIN − S_CRB per 1600-row window on label-free features
 - **GT against the mask ink:** bias 0 px; 90–95 % of rows within 1 px.
 - **Donor augmentation:** label-safe. Black GridDropout affects about 0.5 % of label pixels overall.
 - **Close curves:** another curve within 3 px on 33–37 % of colour curve-rows (pal 14 %, bin 7–12 %). This is where the old map + linking path loses: its ceiling is 0.851 (E8).
+
+## E19 full run + E20/E21 inference path (2026-12-08, no LB yet)
+- **E19 v2** (hard stop inside the epoch at 11.75 h): epoch 16 unguided within-2px RAW 0.732 / EMA 0.732; bin weakest 0.615. Gain slows from about epoch 12; epochs take 495–524 s (crop prefetch waits). v1 cancelled: the guard only acted between epochs.
+- **E20 v3** cancelled (no time guard, results saved only at the end; short segments n < 30 crashed). v4 = 4 kernels with a guard at 11.3 h and partial saves.
+- **E21 local oracle** (12 real wells, GT guides + GT heatmap): top5 0.9861 → 0.9900 with adaptive crop rows for steep curves; top5_cut 1.0000 (real null gaps kept).
+- **Rule gap found and fixed:** the guide decoder setting `E6_FINAL` was tuned on E7-era maps and on DEV (E5). Decoder and readout are now chosen on SEL only (`rogii2-e21-sel`: 40 E3 configs + 21 readouts); DEV/CONFIRM are measured once in `rogii2-e21-infer`.
+- **CPU smoke:** whole path ran, no error. A CPU ink map takes 1,467 s/well, so the GPU is needed.
+
+- **E20 v4 (304 wells):** gate PASS (S0 0.998–0.999). top5 is best in S2–S4 on both splits (S4: 0.885 / 0.883 vs argmax 0.874 / 0.872); dp_l1 is worst (0.69–0.76).
+
+
+### E19 v2 final (2026-12-08)
+- COMPLETE; time guard stopped training at epoch 78/200 (11.57 h, ~515 s/epoch). Cosine LR had reached ~5e-9, so stopping early cost little.
+- Final validation (TRAIN-only model, val = held-out crops): EMA unguided within-2px 0.779, within-4px 0.876. Guided within-2px: colour 0.949, bin 0.937, pal 0.954. Unguided bin is weakest (0.646).
+- Gain from epoch 55 to 78 was small (+0.004 w2): the run has plateaued.
+- RAM flat (cgroup 28–31 GB, anon 7–13 GB). Weights: best.pth (ep 77), best_ema.pth, best_w2_ema.pth.
+- Curve-PQ on DEV/CONFIRM is not measured yet: that is E21 (SEL choice, then infer).
+
+### E21 SEL dry-run + tracer diagnosis (2026-12-09)
+- GPU dry-run `rogii2-e21-sel-dry` (3 SEL wells, best_w2_ema): E3 baseline on E19 aux map **0.897** (E3 default 0.607); tracer best 0.871 (−0.026). Timing: map ~15 s/well, 40-config decode ~80 s/well (CPU pool, overlapped), tracer ~47 s/well (×2 with GT guides).
+- Local CPU diagnosis on 013504bb (real weights): **GT guides → tracer 1.000** (1 wrong row of 36k; errors flat over crop offset) = no crop / offset bug. E3 guides → 0.9415, spurious 0.17. Cause: E3 also finds a line at x≈495 outside the zone (x ≤ 305), which the metric ignores; the tracer (a) filled guide null gaps and (b) wandered from these guides into the zone.
+- Fixes: `[E21-gap]` keep the guide's null gaps (0.9415 → 0.9849); `[E21-dev]` drop tracer points > D px from the guide (D 8/16/32 all → **0.9994** = baseline). D is a guess grid, chosen on SEL (84 readouts).
+
+### E21 SEL full run v1 (2026-12-09, `rogii2-e21-sel`, best_w2_ema)
+- A) E3 guide decoder on 200 SEL wells (E19 aux map): best MIN_TRACK 800 / ACCEPT 12 / DX_BASE 90 **0.6145**; E3 default 0.5200; old E6_FINAL 0.6135. The 3-well dry-run (0.897) was not representative.
+- Decode of 40 configs took ~6.6 h (planning error: estimate 1.5–2 h from 3 wells). MIN_TRACK only filters at the end (e3_decoder.py:241), so 40 decodes could have been 10. Tracer phase reached only **19 wells**.
+- B) on 19 wells: tracer best (top5~32) 0.6208 vs baseline 0.6213 (**−0.0005**). Tracer on **GT guides 0.9970** (top5 / argmax), 0.9648 (top5@0.08).
+- **Conclusion: the E19 tracer is near the ceiling when the guide is right; the E3 guide decoder costs +0.38.** Guide/curve finding is the bottleneck, not the tracer. (19 wells: direction is clear, size not exact.)

@@ -1,0 +1,50 @@
+[{"stream_name":"stderr","time":9.082042351,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.082162689,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.082171447,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.082176632,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.816022412,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.816063141,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.816068015,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.816091774,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.549988349,"data":"[E4] cgroup RAM at start: 0.72 GB\n"}
+,{"stream_name":"stdout","time":19.992413483,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":20.303989107,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":20.304026819,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":30.662481115,"data":"[E16-fix3] 100 b12 wells held out for filter/selector\n"}
+,{"stream_name":"stdout","time":31.004070669,"data":"[E19-split] split_v1: train 5409 | DEV 152 CONFIRM 152 | SEL 200\n"}
+,{"stream_name":"stdout","time":31.018114176,"data":"[E6] validation wells {('b01', 'CONFIRM'): 14, ('b01', 'DEV'): 14, ('b02', 'CONFIRM'): 16, ('b02', 'DEV'): 9, ('b03', 'CONFIRM'): 12, ('b03', 'DEV'): 11, ('b04', 'CONFIRM'): 15, ('b04', 'DEV'): 18, ('b05', 'CONFIRM'): 15, ('b05', 'DEV'): 9, ('b06', 'CONFIRM'): 8, ('b06', 'DEV'): 14, ('b07', 'CONFIRM'): 17, ('b07', 'DEV'): 10, ('b08', 'CONFIRM'): 12, ('b08', 'DEV'): 13, ('b09', 'CONFIRM'): 13, ('b09', 'DEV'): 11, ('b10', 'CONFIRM'): 11, ('b10', 'DEV'): 14, ('b11', 'CONFIRM'): 12, ('b11', 'DEV'): 8, ('b12', 'CONFIRM'): 7, ('b12', 'DEV'): 21} | training pool 5409 wells (504 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":226.520041267,"data":"[E1v3] zones of 5913 wells and modes of 5409 train + 1000 test images in 195 s\n"}
+,{"stream_name":"stdout","time":244.242563794,"data":"[E16-render] test palettes 60 | colour wells -\u003e binary 0.19, palette 0.19 (scale U(0.47, 0.58))\n"}
+,{"stream_name":"stdout","time":244.655497426,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":248.76959552,"data":"[E4b] E3 decoder ready (compile 2.8 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":277.642963793,"data":"[DONOR] cfg: backbone convnextv2_tiny.fcmae_ft_in1k coord True lr 0.0001 wd 1e-05 pos_weight 10.0 amp True | donor epochs 30, batch 2 pages\n"}
+,{"stream_name":"stderr","time":278.580367697,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":278.580398629,"data":"\n"}
+,{"stream_name":"stderr","time":278.580406242,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":280.898642782,"data":"[E19] ImageNet start (convnextv2_tiny.fcmae_ft_in1k): E11 weights not used, E11 saw most DEV/CONFIRM wells\n"}
+,{"stream_name":"stdout","time":280.93628523,"data":"[DONOR] Stage2ConvNeXtV2: 32.0 M parameters\n"}
+,{"stream_name":"stdout","time":281.019701762,"data":"[E21] ImageNet-start net (path test only, scores mean nothing)\n"}
+,{"stream_name":"stdout","time":2255.451253626,"data":"  1/2 0049f949 colour chains 1 | base 0.0000 top5 0.0000 argmax 0.0000 cut 0.0000 | s ink 1516 dec 0 trace 388 | 31.8 min\n"}
+,{"stream_name":"stdout","time":4036.916492994,"data":"  2/2 0142dc71 colour chains 1 | base 0.0000 top5 0.0000 argmax 0.0000 cut 0.0000 | s ink 1417 dec 0 trace 363 | 61.5 min\n"}
+,{"stream_name":"stdout","time":4036.931732375,"data":"[E21] Curve-PQ by split and kind:\n"}
+,{"stream_name":"stdout","time":4036.931767467,"data":"          baseline  top5  argmax  top5_cut\n"}
+,{"stream_name":"stdout","time":4036.931775607,"data":"split                                    \n"}
+,{"stream_name":"stdout","time":4036.931780984,"data":"CONFIRM       0.0   0.0     0.0       0.0\n"}
+,{"stream_name":"stdout","time":4036.931788097,"data":"DEV           0.0   0.0     0.0       0.0 \n"}
+,{"stream_name":"stdout","time":4036.931793011,"data":"         baseline  top5  argmax  top5_cut\n"}
+,{"stream_name":"stdout","time":4036.931798572,"data":"kind                                    \n"}
+,{"stream_name":"stdout","time":4036.931804228,"data":"colour       0.0   0.0     0.0       0.0\n"}
+,{"stream_name":"stdout","time":4036.933455186,"data":"[E21] seconds per well: ink 1467.0 decoder 0.3 tracer 375.7 | chains 1.0\n"}
+,{"stream_name":"stdout","time":4036.934507594,"data":"[E21] GATE step 5 DEV: top5 - baseline = +0.0000 (needs \u003e= +0.03)\n"}
+,{"stream_name":"stdout","time":4036.935512653,"data":"[E21] GATE step 5 CONFIRM: top5 - baseline = +0.0000 (needs \u003e= +0.03)\n"}
+,{"stream_name":"stdout","time":4215.727527194,"data":"  test 1/1 | 3.0 min\n"}
+,{"stream_name":"stdout","time":4215.787337888,"data":"[E21] submission.csv.zip 0 MB, 1 / 1000 wells, readout top5 | total 1.17 h\n"}
+,{"stream_name":"stderr","time":4222.291815309,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4222.291851946,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4222.549031796,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4222.549086681,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4223.558849336,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4223.684946976,"data":"[NbConvertApp] Writing 178833 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4226.752975298,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4227.962025616,"data":"[NbConvertApp] Writing 880068 bytes to __results__.html\n"}
+]

@@ -1,0 +1,55 @@
+[{"stream_name":"stderr","time":11.168373184,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.168429207,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.168435027,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.168438239,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.077790147,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.077830423,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.077836683,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.077841047,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.518658738,"data":"Writing e8_ceil.py\n"}
+,{"stream_name":"stdout","time":99.435860355,"data":"wells 152 {'colour': 96, 'pal': 28, 'bin': 28} | native metric: True\n"}
+,{"stream_name":"stdout","time":281.694390714,"data":"  1/152 01751196  | 4.4 min\n"}
+,{"stream_name":"stdout","time":1934.26643446,"data":"  10/152 10e18534 FAILED ValueError('operands could not be broadcast together with shapes (12,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1934.266711099,"data":"  File \"/tmp/ipykernel_16/2028678567.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":1934.266722545,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":1934.266728166,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1934.266733218,"data":"  File \"/tmp/ipykernel_16/2028678567.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":1934.266738066,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":1934.266743236,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":1934.266748202,"data":"ValueError: operands could not be broadcast together with shapes (12,) (30,) \n"}
+,{"stream_name":"stdout","time":1934.266753578,"data":" | 31.9 min\n"}
+,{"stream_name":"stdout","time":4800.223217672,"data":"  21/152 24237acd  | 79.7 min\n"}
+,{"stream_name":"stdout","time":6242.262940994,"data":"  25/152 2afe9922 FAILED ValueError('operands could not be broadcast together with shapes (14,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":6242.263024607,"data":"  File \"/tmp/ipykernel_16/2028678567.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":6242.26303271,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":6242.263038353,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":6242.263043725,"data":"  File \"/tmp/ipykernel_16/2028678567.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":6242.263049202,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":6242.263054346,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":6242.263059356,"data":"ValueError: operands could not be broadcast together with shapes (14,) (30,) \n"}
+,{"stream_name":"stdout","time":6242.263064749,"data":" | 103.7 min\n"}
+,{"stream_name":"stdout","time":7381.723236796,"data":"  27/152 1fb4132a FAILED ValueError('operands could not be broadcast together with shapes (18,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":7381.723297219,"data":"  File \"/tmp/ipykernel_16/2028678567.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":7381.723326756,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":7381.723331866,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":7381.723336427,"data":"  File \"/tmp/ipykernel_16/2028678567.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":7381.72334169,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":7381.723346447,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":7381.723351949,"data":"ValueError: operands could not be broadcast together with shapes (18,) (30,) \n"}
+,{"stream_name":"stdout","time":7381.723357697,"data":" | 122.7 min\n"}
+,{"stream_name":"stdout","time":10732.44424659,"data":"  41/152 448b62e5  | 178.6 min\n"}
+,{"stream_name":"stdout","time":15425.570923963,"data":"  56/152 553e54e1 FAILED ValueError('operands could not be broadcast together with shapes (3,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":15425.571348402,"data":"  File \"/tmp/ipykernel_16/2028678567.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":15425.571361059,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":15425.571366386,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":15425.571371945,"data":"  File \"/tmp/ipykernel_16/2028678567.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":15425.571377351,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":15425.571381914,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":15425.571386876,"data":"ValueError: operands could not be broadcast together with shapes (3,) (30,) \n"}
+,{"stream_name":"stdout","time":15425.571391797,"data":" | 256.8 min\n"}
+,{"stream_name":"stdout","time":16858.720852487,"data":"  61/152 65b621d8  | 280.7 min\n"}
+,{"stream_name":"stdout","time":23551.614928342,"data":"  81/152 7d9fdc65  | 392.2 min\n"}
+,{"stream_name":"stdout","time":32654.336172864,"data":"  101/152 9969bc34  | 543.9 min\n"}
+,{"stream_name":"stdout","time":36825.394011038,"data":"  121/152 c14e4a6b  | 613.5 min\n"}
+,{"stream_name":"stdout","time":41741.19958179,"data":"  141/152 ef1bb271  | 695.4 min\n"}
+]

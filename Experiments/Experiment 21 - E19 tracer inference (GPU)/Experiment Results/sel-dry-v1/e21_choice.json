@@ -1,0 +1,13 @@
+{
+ "decoder": {
+  "MIN_TRACK": 400,
+  "ACCEPT": 12.0,
+  "DX_BASE": 90.0
+ },
+ "readout": "top5@0.04",
+ "sel_wells_A": 3,
+ "sel_wells_B": 3,
+ "sel_baseline": 0.8968729648883477,
+ "sel_readout": 0.8713479022411922,
+ "ckpt": "best_w2_ema.pth"
+}

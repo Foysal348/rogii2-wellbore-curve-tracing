@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.dirname(find("metric.py"))); import metric
 sys.path.insert(0, "/kaggle/working"); import e8_ceil as C
 WELLS = pd.read_csv(io.StringIO(WELLS_CSV), dtype={"id": str})            # embedded by build_e20.py (split_v1)
 SHARD = "SHARD_VALUE"
-WELLS = WELLS[WELLS.split == SHARD].reset_index(drop=True)
+HALF = int("HALF_VALUE")   # [E20-v4] each split in 2 kernels (measured 5.4 min/well on Kaggle: 152 wells > 12 h)
+WELLS = WELLS[WELLS.split == SHARD].sort_values("id").iloc[HALF::2].reset_index(drop=True)
 _GT = {}
 for p in sorted(WELLS.part.unique()):
     df = pd.read_csv(find(f"train_curves_{p}.csv"), dtype={"id": str}); df = df[df.id.isin(WELLS.id)]
@@ -82,7 +83,7 @@ def heat(xt, near, rng, sc):
         st[y:y + L] = 1 if u < ps else (2 if u < ps + pl else 0); y += L
     jt = rng.normal(0, 1, n) if sd > 0 else np.zeros(n)
     if cr > 0 and n > 1:                                                # correlated jitter: moving average over cr rows, rescaled to sd 1
-        jt = np.convolve(jt, np.ones(cr) / cr, mode="same"); jt /= max(jt.std(), 1e-9)
+        jt = np.convolve(jt, np.ones(min(cr, n)) / min(cr, n), mode="same"); jt /= max(jt.std(), 1e-9)   # [E20-fix4] window <= n: mode "same" returned max(n, cr) values for short segments
     pk = xt + sd * jt
     far = rng.choice([-1, 1], n) * rng.uniform(5, 20, n)
     sw = np.where(np.isfinite(near) & (np.abs(near - xt) <= 10), near, xt + far)
@@ -185,6 +186,8 @@ if True:
             RS += [dict(id=w.id, kind=w.kind, scen=a, dec=b, score=v) for (a, b), v in sc.items() if a != "splits"]; NSPL = NSPL + sc.get(("splits", "all"), 0)
             RW += [dict(kind=w.kind, scen=t[0], dec=t[1], dec_rows=t[2], rows=t[3], w1=t[4], w2=t[5], w4=t[6], close=t[7], close_w2=t[8]) for t in rs]
             if note or n % 20 == 0: print(f"  {n + 1}/{len(WELLS)} {w.id} {note} | {(time.time() - T0) / 60:.1f} min", flush=True)
+            if n % 10 == 0: pd.DataFrame(RS).to_csv(f"{OUT}/scores.csv", index=False); pd.DataFrame(RW).to_csv(f"{OUT}/rows.csv", index=False)   # [E20-v4] partial save
+            if time.time() - T0 > 11.3 * 3600: print(f"WARNING time guard: stopped after {n + 1}/{len(WELLS)} wells", flush=True); pool.terminate(); break   # [E20-v4]
     RS = pd.DataFrame(RS); RW = pd.DataFrame(RW); RS.to_csv(f"{OUT}/scores.csv", index=False); RW.to_csv(f"{OUT}/rows.csv", index=False)
     print(f"\n[E20] {SHARD}: Curve-PQ (mean over wells), scenario x readout:\n", RS.pivot_table(index="dec", columns="scen", values="score").round(4).loc[DEC].to_string(), flush=True)
     for sc in SCEN:

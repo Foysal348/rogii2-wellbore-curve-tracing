@@ -72,6 +72,9 @@ Decoder changes: local ≈ LB. Filter: local overestimates LB by ~0.04–0.06.
 | 8 | Representation ceiling test (CPU) | 2026-12-01 | done, 3 kernels | GT mask 0.811, thin GT 0.851 | — | >8-curve windows stay 0.45–0.59; C2 (slope/crossing head) rejected; C1 tracer undecided (geometric stand-in too weak) |
 | 9 | Teammate colour_rows + LightGBM filter on E7 maps (CPU) | 2026-12-02/03 | done; test v1 deadlocked (fork after OpenMP), v2 OK | A1 0.741, B 0.732 | A1 0.6830, **B 0.6942** | Filter is the gain; it must be trained on our own maps; filter local overestimates LB by ~0.04–0.06 |
 | 10 | colour_rows tuning + miss analysis + selector (CPU) | 2026-12-03/05 | sel done; fit2 hung 12 h (Pool deadlock after child LightGBM), adapt hung, miss died | sel_win m0.05 0.746 (DEV +0.018, CONF +0.010 vs CRB) | **0.7221** | Choosing FIN vs CR+B per 1600-row window helps; LB gain (+0.028) above local (+0.014) |
+| 19 | Conditioned per-curve tracer (GPU) | 2026-12-07/08 | v2 full run running (v1 cancelled: no stop inside an epoch) | ep16 unguided within-2px 0.732 | — | split_v1 from here; no old artefacts |
+| 20 | Readout oracle (CPU) | 2026-12-08 | done (v4, 304 wells; v3 cancelled) | gate PASS; top5 best, S4 0.885 / 0.883 | — | dp_l1 worst even on clean data |
+| 21 | E19 tracer inference (GPU) | 2026-12-08 | built; CPU smoke PASS; decoder + readout chosen on SEL (`e21-sel`) before DEV/CONFIRM (`e21-infer`) | oracle top5_cut 1.000 | — | old E6_FINAL was tuned on old maps + DEV: replaced by a SEL grid |
 
 ## Known baselines (from AGENTS.md)
 - Official U-Net + skeleton linking baseline ≈ 0.42 public (one training batch). More batches help.

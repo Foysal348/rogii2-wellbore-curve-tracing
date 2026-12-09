@@ -1,0 +1,33 @@
+{
+ "ckpt": "none",
+ "wells": 2,
+ "s_per_well": 1842.9796456098557,
+ "baseline": {
+  "DEV": 0.0,
+  "CONFIRM": 0.0,
+  "colour": 0.0,
+  "bin": NaN,
+  "pal": NaN
+ },
+ "top5": {
+  "DEV": 0.0,
+  "CONFIRM": 0.0,
+  "colour": 0.0,
+  "bin": NaN,
+  "pal": NaN
+ },
+ "argmax": {
+  "DEV": 0.0,
+  "CONFIRM": 0.0,
+  "colour": 0.0,
+  "bin": NaN,
+  "pal": NaN
+ },
+ "top5_cut": {
+  "DEV": 0.0,
+  "CONFIRM": 0.0,
+  "colour": 0.0,
+  "bin": NaN,
+  "pal": NaN
+ }
+}

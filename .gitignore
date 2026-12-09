@@ -34,3 +34,7 @@ Resources/ECG_digitization_code/physionet_4th_place/
 
 # live Kaggle session URL (signed JWT): secret, never commit
 Tools/kaggle_live/channels_url.txt
+# model checkpoints and derived prob-map images (kept on Kaggle kernel outputs)
+*.pth
+**/selmaps/
+**/donor/

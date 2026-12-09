@@ -1,0 +1,20 @@
+{
+ "id": "foysalemonshanto/rogii2-e21-infer",
+ "title": "rogii2-e21-infer",
+ "code_file": "rogii2-e21-infer.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "foysalemonshanto/rogii2-e19-train",
+  "foysalemonshanto/rogii2-e21-sel"
+ ],
+ "machine_shape": "NvidiaTeslaT4"
+}

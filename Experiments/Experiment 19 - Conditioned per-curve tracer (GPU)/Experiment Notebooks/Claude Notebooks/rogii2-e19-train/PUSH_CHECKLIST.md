@@ -1,0 +1,12 @@
+# PUSH_CHECKLIST: rogii2-e19-train (E19 full run, GPU 2xT4)
+
+- experiment: E19 conditioned per-curve tracer, full run (PLAN step 4)
+- what changes: full training of the E19 notebook. ConvNeXtV2-tiny Coord-U-Net (ECG 3rd), 5-ch input (RGB + guide + others, ECG 7th), per-row Gaussian heatmap soft CE with adaptive sigma 0.4 (ECG 5th) + aux all-curves BCE, EMA 0.999, grad clip 1.0, test-like renders, 10 % blank crops. Time-based: trains until the 11.7 h guard (EPOCHS cap 200, ~95 epochs at 425 s), LR = OneCycle shape over wall time. GPT-review fixes [E19-rev]: complete aux label (bit 8), length-biased guide first run (gap 36.6 % vs measured 36.0 %), zero-fill guide shift, EMA in resume state, donor CoordConv dim=0, no-candidate crops -> aux. v2 adds [E19-hard]: hard stop inside an epoch at 11.75 h (batch loop breaks, epoch validated + saved, training ends; Kaggle kills at 12 h)
+- proven source (file:line): see build_e19.py header and tags; TECHNIQUES_MASTER section H; E19_CODE_REVIEW_RESPONSE.md
+- measured vs guessed: epoch time 425 s and GPU peak 11.5 GB measured live 2026-12-08 (timing-live-v3.log, with all fixes); guide stats measured (guide-stats v1); E20 oracle gate passed on 15 real wells (S0 0.9994). Guess: the final score
+- leakage check: ImageNet start (no E11 weights); val = split_v1 DEV + CONFIRM only, never trained on; guide stats from E11 chains on 90 old val wells (5 DEV/CONFIRM) = 9 aggregate numbers, user OK 2026-12-07
+- open gaps: E20 on all 304 wells still running (readout choice only, not needed for training); host cgroup RAM 28.9 GB in the live run (page cache incl.; anon 5.9 GB), same as v2 which was safe
+- smoke / local test: build parses (train + smoke notebooks); notebook diff vs v1 = exactly the 3 [E19-hard] lines; control-flow test: hard stop -> epoch saved, E7_STOPPED set, loop ends; unit tests: aux label 0 % missing, shift no wrap, time LR vs OneCycle max diff 1.7 %, resume prog; live 2 epochs with all fixes: no error, val unguided w2 0.574 -> 0.644, w4 0.693 -> 0.761
+- expected run time: ~11 h 45 min; per-epoch guard ends training by 11.7 h; hard stop at 11.75 h even inside an epoch; then val + save + summary (15 min to Kaggle's 12 h)
+- success criteria: RAM flat; val unguided w2 (EMA) rises; best_w2_ema.pth + state.pth saved; then PLAN step 5 measures DEV/CONFIRM Curve-PQ vs the baseline (+0.03)
+- user OK: GIVEN in chat 2026-12-08 ("ঠিক করে পুশ করো") for the v2 GPU full run with the hard stop; v1 cancelled by the user

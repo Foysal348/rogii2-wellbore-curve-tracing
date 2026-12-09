@@ -56,3 +56,19 @@
 
 ## Key lessons
 ## Next steps
+
+
+## E20 v4 result (2026-12-08, all 152 DEV + 152 CONFIRM wells, 4 kernels, all COMPLETE)
+Gate PASS: S0 argmax 0.998–0.999 (>= 0.95). Mean Curve-PQ (CONFIRM / DEV):
+
+| Readout | S2 | S3 | S4 |
+|---|---|---|---|
+| **top5** | **0.9463 / 0.9454** | **0.8980 / 0.8947** | **0.8850 / 0.8831** |
+| centroid | 0.9418 / 0.9418 | 0.8905 / 0.8877 | 0.8653 / 0.8679 |
+| argmax | 0.9413 / 0.9402 | 0.8833 / 0.8798 | 0.8739 / 0.8718 |
+| parabolic | 0.9406 / 0.9396 | 0.8833 / 0.8799 | 0.8735 / 0.8711 |
+| lowconf_interp | 0.9363 / 0.9354 | 0.8624 / 0.8590 | 0.8465 / 0.8445 |
+| dp_l1 | 0.7177 / 0.7523 | 0.7060 / 0.7393 | 0.6932 / 0.7254 |
+
+- top5 is best in every noisy scenario on both splits; this confirms the local run. E21-sel keeps top5 / top10 / argmax (+ cuts); centroid, parabolic, lowconf_interp and dp_l1 are not added.
+- These are simulated errors, so the final choice is still made on SEL with the real E19 heatmap (E21-sel).

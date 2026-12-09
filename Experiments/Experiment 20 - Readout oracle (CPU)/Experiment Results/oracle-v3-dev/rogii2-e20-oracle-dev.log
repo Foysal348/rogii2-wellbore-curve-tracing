@@ -1,0 +1,70 @@
+[{"stream_name":"stderr","time":9.377669020999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.37775086,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.37776234,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.377766915,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.160961552,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.161008656,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.161014881,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.161019385,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.510703938,"data":"Writing e8_ceil.py\n"}
+,{"stream_name":"stdout","time":89.9782448,"data":"wells 152 {'colour': 96, 'bin': 28, 'pal': 28} | native metric: True\n"}
+,{"stream_name":"stdout","time":138.308041889,"data":"  1/152 0200d7f8  | 2.1 min\n"}
+,{"stream_name":"stdout","time":8284.868262086,"data":"  21/152 2c9b91a8  | 137.8 min\n"}
+,{"stream_name":"stdout","time":10426.364229554,"data":"  35/152 4b9bd4e3 FAILED ValueError('operands could not be broadcast together with shapes (2,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":10426.364463671,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":10426.364478807,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":10426.364484212,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":10426.364489022,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":10426.364493944,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":10426.364498372,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":10426.364502886,"data":"ValueError: operands could not be broadcast together with shapes (2,) (30,) \n"}
+,{"stream_name":"stdout","time":10426.364507777,"data":" | 173.5 min\n"}
+,{"stream_name":"stdout","time":10730.346038763,"data":"  41/152 523ca4fa  | 178.6 min\n"}
+,{"stream_name":"stdout","time":15372.369198846,"data":"  61/152 705d2248  | 256.0 min\n"}
+,{"stream_name":"stdout","time":19783.243051545,"data":"  79/152 924b12cb FAILED ValueError('operands could not be broadcast together with shapes (4,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":19783.243693675,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":19783.243754565,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":19783.243761798,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":19783.243766779,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":19783.243772053,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":19783.243776881,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":19783.243781859,"data":"ValueError: operands could not be broadcast together with shapes (4,) (30,) \n"}
+,{"stream_name":"stdout","time":19783.243787105,"data":" | 329.5 min\n"}
+,{"stream_name":"stdout","time":20073.844916942,"data":"  81/152 932cc828 FAILED ValueError('operands could not be broadcast together with shapes (19,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":20073.845015057,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":20073.845022832,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":20073.845026999,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":20073.845031118,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":20073.845034874,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":20073.845038378,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":20073.845042636,"data":"ValueError: operands could not be broadcast together with shapes (19,) (30,) \n"}
+,{"stream_name":"stdout","time":20073.845046866,"data":" | 334.3 min\n"}
+,{"stream_name":"stdout","time":25713.145389189,"data":"  92/152 a5a00479 FAILED ValueError('operands could not be broadcast together with shapes (7,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":25713.145520205,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":25713.145530415,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":25713.145536052,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":25713.145541579,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":25713.145547022,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":25713.145551645,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":25713.14555613,"data":"ValueError: operands could not be broadcast together with shapes (7,) (30,) \n"}
+,{"stream_name":"stdout","time":25713.145561028,"data":" | 428.3 min\n"}
+,{"stream_name":"stdout","time":27285.966764519,"data":"  101/152 b1b4cc2f  | 454.5 min\n"}
+,{"stream_name":"stdout","time":33178.809113416,"data":"  121/152 d61723a0 FAILED ValueError('operands could not be broadcast together with shapes (8,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":33178.809330268,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":33178.80934204,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":33178.809347424,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":33178.809352442,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":33178.80935795,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":33178.809362812,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":33178.80936764,"data":"ValueError: operands could not be broadcast together with shapes (8,) (30,) \n"}
+,{"stream_name":"stdout","time":33178.809372194,"data":" | 552.7 min\n"}
+,{"stream_name":"stdout","time":34168.714166819,"data":"  128/152 db07e0e7 FAILED ValueError('operands could not be broadcast together with shapes (19,) (30,) ')Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":34168.7149267,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 463, in job\n"}
+,{"stream_name":"stdout","time":34168.714944321,"data":"    s, lp, st = heat(xe[ok], bx[ok], rng, sc)\n"}
+,{"stream_name":"stdout","time":34168.714950353,"data":"                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":34168.714955384,"data":"  File \"/tmp/ipykernel_16/2049806128.py\", line 388, in heat\n"}
+,{"stream_name":"stdout","time":34168.714960595,"data":"    pk = xt + sd * jt\n"}
+,{"stream_name":"stdout","time":34168.715015642,"data":"         ~~~^~~~~~~~~\n"}
+,{"stream_name":"stdout","time":34168.71502197,"data":"ValueError: operands could not be broadcast together with shapes (19,) (30,) \n"}
+,{"stream_name":"stdout","time":34168.715026235,"data":" | 569.2 min\n"}
+]

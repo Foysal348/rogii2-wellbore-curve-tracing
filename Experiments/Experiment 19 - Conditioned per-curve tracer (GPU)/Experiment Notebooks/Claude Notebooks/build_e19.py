@@ -262,6 +262,21 @@ s = R(s, "scaler.load_state_dict(_st[\"scaler\"])", "scaler.load_state_dict(_st[
 s = R(s, "coordxy = torch.stack([coordx, coordy], dim=1).reshape(1, 2, h, w)", "coordxy = torch.stack([coordx, coordy], dim=0).reshape(1, 2, h, w)")   # [E19-rev] donor CoordConv bug: dim=1 + reshape interleaved the x / y planes (GPT review H5, user OK 2026-12-07)
 c[10]["source"] = s
 c[9]["source"] = "## 4. E19 tracer: E11 net + 5-ch input (ECG 7th) + per-row heatmap soft CE (ECG 5th) + aux all-curves BCE (ECG 9th)\n"
+# [E19-hard] hard stop INSIDE an epoch (user 2026-12-08): at 11 h 45 min the batch loop breaks, the epoch is validated + saved, training ends
+# (Kaggle kills at 12 h; validation + save + summary fit in the 15 min left). The per-epoch guard (GUARD_H 11.7) stays as is.
+_hits = 0
+for _i in range(len(c)):
+    _s = S(_i)
+    if "        if batch_idx >= steps_per_epoch: break\n" in _s:
+        _s = R(_s, "        if batch_idx >= steps_per_epoch: break\n",
+               "        if batch_idx >= steps_per_epoch: break\n"
+               "        if time.time() > E19_HARD_T: E19_HARD = True; print(f\"WARNING hard stop at {(time.time() - T_START) / 3600:.2f} h inside epoch {ep + 1} (step {batch_idx})\", flush=True); break   # [E19-hard]\n")
+        _s = R(_s, "for ep in range(START_EP, EPOCHS):\n",
+               "E19_HARD_T = T_START + float(os.environ.get(\"E19_HARD_H\", 11.75)) * 3600; E19_HARD = False   # [E19-hard]\nfor ep in range(START_EP, EPOCHS):\n")
+        _s = R(_s, "    _need_s = ep_time + ",
+               "    if E19_HARD: E7_STOPPED = ep + 1; break   # [E19-hard] epoch cut by the hard stop: already validated + saved\n    _need_s = ep_time + ")
+        c[_i]["source"] = _s; _hits += 1
+assert _hits == 1, _hits
 c[0]["source"] = "# E19 tracer train" + (" (SMOKE)" if SMOKE else "") + ": E11 ConvNeXtV2 Coord-U-Net, 5 ch (RGB + guide + others), per-row heatmap CE, from E11 weights\n"
 slug = "rogii2-e19-train" + ("-smoke" if SMOKE else "")
 bd.write(c, HERE, slug)

@@ -1,0 +1,439 @@
+[{"stream_name":"stderr","time":6.553291675,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.553340434,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.553346754,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.553350934,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.099197788,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.09925439,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.099260891,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.099264277,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.144247154,"data":"[E4] cgroup RAM at start: 1.08 GB\n"}
+,{"stream_name":"stdout","time":17.64017312,"data":"input: /kaggle/input/datasets/asimandia/rogii-wellbore-test\n"}
+,{"stream_name":"stdout","time":17.957550566,"data":"well 0018ca82: image 1125 x 25596 px (RGBA), mask share of curve pixels 0.006\n"}
+,{"stream_name":"stdout","time":17.957595538,"data":"curves: 1 | first points of curve 0: [[18.0, 14.0], [19.0, 15.0], [37.0, 16.0]] | zone: [[-22.6,0.4,377.2,25594.9]]\n"}
+,{"stream_name":"stdout","time":26.61113666,"data":"[E16-fix3] 100 b12 wells held out for filter/selector\n"}
+,{"stream_name":"stdout","time":26.915370708,"data":"[E19-split] split_v1: train 5409 | DEV 152 CONFIRM 152 | SEL 200\n"}
+,{"stream_name":"stdout","time":26.924914949,"data":"[E6] validation wells {('b01', 'CONFIRM'): 14, ('b01', 'DEV'): 14, ('b02', 'CONFIRM'): 16, ('b02', 'DEV'): 9, ('b03', 'CONFIRM'): 12, ('b03', 'DEV'): 11, ('b04', 'CONFIRM'): 15, ('b04', 'DEV'): 18, ('b05', 'CONFIRM'): 15, ('b05', 'DEV'): 9, ('b06', 'CONFIRM'): 8, ('b06', 'DEV'): 14, ('b07', 'CONFIRM'): 17, ('b07', 'DEV'): 10, ('b08', 'CONFIRM'): 12, ('b08', 'DEV'): 13, ('b09', 'CONFIRM'): 13, ('b09', 'DEV'): 11, ('b10', 'CONFIRM'): 11, ('b10', 'DEV'): 14, ('b11', 'CONFIRM'): 12, ('b11', 'DEV'): 8, ('b12', 'CONFIRM'): 7, ('b12', 'DEV'): 21} | training pool 5409 wells (504 b11 validation wells removed)\n"}
+,{"stream_name":"stdout","time":171.202987431,"data":"[E1v3] zones of 5913 wells and modes of 5409 train + 1000 test images in 144 s\n"}
+,{"stream_name":"stdout","time":187.004857945,"data":"[E16-render] test palettes 60 | colour wells -\u003e binary 0.19, palette 0.19 (scale U(0.47, 0.58))\n"}
+,{"stream_name":"stdout","time":187.242221143,"data":"[E1v2-mem] crop files in /kaggle/temp (overlay, 2698 GB free)\n"}
+,{"stream_name":"stdout","time":190.584388697,"data":"[E4b] E3 decoder ready (compile 2.3 s), defaults: {'THRESHOLD': 0.35, 'ACCEPT': 8.0, 'DX_BASE': 15.0, 'MIN_TRACK': 400}\n"}
+,{"stream_name":"stdout","time":190.701057609,"data":"[E1v3-mode] train mix: {'colour': 0.927, '1': 0.041, 'P': 0.033} | test mix: {'colour': 0.624, '1': 0.192, 'P': 0.184}\n"}
+,{"stream_name":"stdout","time":191.081769077,"data":"[E1v3-mode] epoch-1 mix: {'colour': 0.76, 'P': 0.148, '1': 0.092}\n"}
+,{"stream_name":"stdout","time":191.1328224,"data":"distinct wells seen over all epochs: 5409 of 5409\n"}
+,{"stream_name":"stdout","time":445.0229074,"data":"[E6-S1] GT polylines of 5409 / 5409 training wells cached in 254 s\n"}
+,{"stream_name":"stdout","time":445.209512794,"data":"epoch-1 wells per batch: {'b01': 24, 'b02': 18, 'b03': 17, 'b04': 15, 'b05': 19, 'b06': 19, 'b07': 21, 'b08': 22, 'b09': 19, 'b10': 24, 'b11': 24, 'b12': 28}\n"}
+,{"stream_name":"stdout","time":737.305437177,"data":"8000 crops from 250 wells in 290 s | curve pixels: 0.134\n"}
+,{"stream_name":"stdout","time":758.949954039,"data":"[DONOR] cfg: backbone convnextv2_tiny.fcmae_ft_in1k coord True lr 0.0001 wd 1e-05 pos_weight 10.0 amp True | donor epochs 30, batch 2 pages\n"}
+,{"stream_name":"stderr","time":759.569759004,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":759.569793623,"data":"\n"}
+,{"stream_name":"stderr","time":759.569799956,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":761.93924328,"data":"[E19] ImageNet start (convnextv2_tiny.fcmae_ft_in1k): E11 weights not used, E11 saw most DEV/CONFIRM wells\n"}
+,{"stream_name":"stdout","time":762.498792447,"data":"[DONOR] Stage2ConvNeXtV2: 32.0 M parameters\n"}
+,{"stream_name":"stdout","time":774.602760499,"data":"[DONOR] batch 28: fits, GPU peak 11.0 GB\n"}
+,{"stream_name":"stdout","time":1495.689141804,"data":"[E19-val] val crops per kind {'colour': 768, 'bin': 224, 'pal': 224} | test share bin+pal 0.37\n"}
+,{"stream_name":"stdout","time":1495.690320205,"data":"[DONOR] val crops 1216 from 304 validation wells\n"}
+,{"stream_name":"stdout","time":1501.775263228,"data":"    step 0/285 loss 7.0884 (6 s)\n"}
+,{"stream_name":"stdout","time":1624.120601547,"data":"    step 100/285 loss 5.0650 (128 s)\n"}
+,{"stream_name":"stdout","time":1744.955961219,"data":"    step 200/285 loss 4.5958 (249 s)\n"}
+,{"stream_name":"stdout","time":1922.142656084,"data":"epoch 1/200 train loss 4.3481 | train unguided w2 0.416 w4 0.535 | val loss 3.5757 unguided w1 0.433 w2 0.570 w4 0.689 | ema 6.6410 unguided w1 0.073 w2 0.123 w4 0.207 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.597 colour_g 0.662 colour_w4 0.705 bin 0.499 bin_g 0.623 bin_w4 0.651 pal 0.559 pal_g 0.680 pal_w4 0.679 test_w 0.571 | rendered bin 65 pal 67 | decoys 4749/6113 (best) lr 5.57e-05 | 426 s | GPU peak 11.4 GB | cgroup 27.84 GB (anon 7.67) main 4.95 workers 21.51 GB\n"}
+,{"stream_name":"stdout","time":1964.206614551,"data":"  epoch 2: fresh crops from 250 wells (waited 42 s)\n"}
+,{"stream_name":"stdout","time":1969.736174691,"data":"    step 0/285 loss 3.7343 (48 s)\n"}
+,{"stream_name":"stdout","time":2093.54890727,"data":"    step 100/285 loss 3.5754 (171 s)\n"}
+,{"stream_name":"stdout","time":2219.135616802,"data":"    step 200/285 loss 3.5054 (297 s)\n"}
+,{"stream_name":"stdout","time":2396.261760458,"data":"epoch 2/200 train loss 3.4560 | train unguided w2 0.563 w4 0.690 | val loss 3.2092 unguided w1 0.505 w2 0.647 w4 0.765 | ema 6.1986 unguided w1 0.221 w2 0.340 w4 0.482 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.684 colour_g 0.739 colour_w4 0.788 bin 0.536 bin_g 0.692 bin_w4 0.692 pal 0.649 pal_g 0.759 pal_w4 0.773 test_w 0.649 | rendered bin 106 pal 93 | decoys 6146/7900 (best) lr 8.66e-05 | 473 s | GPU peak 11.5 GB | cgroup 28.90 GB (anon 8.80) main 4.95 workers 23.06 GB\n"}
+,{"stream_name":"stdout","time":2488.86476124,"data":"  epoch 3: fresh crops from 250 wells (waited 93 s)\n"}
+,{"stream_name":"stdout","time":2495.148853521,"data":"    step 0/285 loss 3.3205 (99 s)\n"}
+,{"stream_name":"stdout","time":2616.837950687,"data":"    step 100/285 loss 3.2240 (221 s)\n"}
+,{"stream_name":"stdout","time":2737.942659352,"data":"    step 200/285 loss 3.1875 (342 s)\n"}
+,{"stream_name":"stdout","time":2913.905021227,"data":"epoch 3/200 train loss 3.1481 | train unguided w2 0.617 w4 0.745 | val loss 2.9821 unguided w1 0.531 w2 0.673 w4 0.790 | ema 5.4301 unguided w1 0.308 w2 0.442 w4 0.580 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.712 colour_g 0.783 colour_w4 0.814 bin 0.555 bin_g 0.750 bin_w4 0.709 pal 0.679 pal_g 0.808 pal_w4 0.802 test_w 0.676 | rendered bin 149 pal 135 | decoys 7755/9984 (best) lr 1.00e-04 | 517 s | GPU peak 11.5 GB | cgroup 30.63 GB (anon 8.41) main 4.95 workers 22.54 GB\n"}
+,{"stream_name":"stdout","time":2993.622315255,"data":"  epoch 4: fresh crops from 250 wells (waited 80 s)\n"}
+,{"stream_name":"stdout","time":3000.093995965,"data":"    step 0/285 loss 3.0256 (86 s)\n"}
+,{"stream_name":"stdout","time":3123.250179412,"data":"    step 100/285 loss 3.0083 (209 s)\n"}
+,{"stream_name":"stdout","time":3248.146848612,"data":"    step 200/285 loss 2.9730 (334 s)\n"}
+,{"stream_name":"stdout","time":3427.503447707,"data":"epoch 4/200 train loss 2.9410 | train unguided w2 0.656 w4 0.779 | val loss 2.8644 unguided w1 0.548 w2 0.691 w4 0.806 | ema 4.7013 unguided w1 0.364 w2 0.501 w4 0.637 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.726 colour_g 0.811 colour_w4 0.827 bin 0.573 bin_g 0.787 bin_w4 0.725 pal 0.710 pal_g 0.840 pal_w4 0.832 test_w 0.694 | rendered bin 185 pal 167 | decoys 9253/11896 (best) lr 1.00e-04 | 513 s | GPU peak 11.5 GB | cgroup 28.28 GB (anon 12.77) main 4.95 workers 26.80 GB\n"}
+,{"stream_name":"stdout","time":3511.578514497,"data":"  epoch 5: fresh crops from 250 wells (waited 84 s)\n"}
+,{"stream_name":"stdout","time":3517.595270272,"data":"    step 0/285 loss 2.7432 (90 s)\n"}
+,{"stream_name":"stdout","time":3640.615139731,"data":"    step 100/285 loss 2.8763 (213 s)\n"}
+,{"stream_name":"stdout","time":3764.090556353,"data":"    step 200/285 loss 2.8692 (337 s)\n"}
+,{"stream_name":"stdout","time":3942.600073332,"data":"epoch 5/200 train loss 2.8588 | train unguided w2 0.651 w4 0.775 | val loss 2.7697 unguided w1 0.552 w2 0.697 w4 0.815 | ema 4.1238 unguided w1 0.449 w2 0.591 w4 0.719 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.737 colour_g 0.833 colour_w4 0.839 bin 0.579 bin_g 0.809 bin_w4 0.738 pal 0.699 pal_g 0.853 pal_w4 0.827 test_w 0.699 | rendered bin 221 pal 208 | decoys 10937/13998 (best) lr 9.98e-05 | 515 s | GPU peak 11.5 GB | cgroup 30.41 GB (anon 8.10) main 4.95 workers 22.13 GB\n"}
+,{"stream_name":"stdout","time":4040.327697125,"data":"  epoch 6: fresh crops from 250 wells (waited 98 s)\n"}
+,{"stream_name":"stdout","time":4045.988148647,"data":"    step 0/285 loss 2.8107 (103 s)\n"}
+,{"stream_name":"stdout","time":4168.181920699,"data":"    step 100/285 loss 2.7690 (226 s)\n"}
+,{"stream_name":"stdout","time":4294.068155343,"data":"    step 200/285 loss 2.7701 (351 s)\n"}
+,{"stream_name":"stdout","time":4472.092003542,"data":"epoch 6/200 train loss 2.7662 | train unguided w2 0.672 w4 0.794 | val loss 2.7255 unguided w1 0.564 w2 0.703 w4 0.818 | ema 3.5478 unguided w1 0.511 w2 0.652 w4 0.770 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.739 colour_g 0.843 colour_w4 0.841 bin 0.588 bin_g 0.819 bin_w4 0.736 pal 0.717 pal_g 0.861 pal_w4 0.840 test_w 0.706 | rendered bin 270 pal 244 | decoys 12511/16037 (best) lr 9.96e-05 | 529 s | GPU peak 11.5 GB | cgroup 30.03 GB (anon 7.85) main 4.95 workers 21.99 GB\n"}
+,{"stream_name":"stdout","time":4552.16319682,"data":"  epoch 7: fresh crops from 250 wells (waited 80 s)\n"}
+,{"stream_name":"stdout","time":4558.373059241,"data":"    step 0/285 loss 2.8583 (86 s)\n"}
+,{"stream_name":"stdout","time":4679.726273228,"data":"    step 100/285 loss 2.7424 (208 s)\n"}
+,{"stream_name":"stdout","time":4803.461552944,"data":"    step 200/285 loss 2.7427 (331 s)\n"}
+,{"stream_name":"stdout","time":4978.823925004,"data":"epoch 7/200 train loss 2.7354 | train unguided w2 0.685 w4 0.805 | val loss 2.7002 unguided w1 0.571 w2 0.711 w4 0.822 | ema 3.2594 unguided w1 0.540 w2 0.681 w4 0.798 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.750 colour_g 0.852 colour_w4 0.845 bin 0.590 bin_g 0.826 bin_w4 0.741 pal 0.717 pal_g 0.871 pal_w4 0.839 test_w 0.713 | rendered bin 298 pal 288 | decoys 14005/17931 (best) lr 9.93e-05 | 506 s | GPU peak 11.5 GB | cgroup 29.61 GB (anon 7.34) main 4.95 workers 21.34 GB\n"}
+,{"stream_name":"stdout","time":5048.513925936,"data":"  epoch 8: fresh crops from 250 wells (waited 70 s)\n"}
+,{"stream_name":"stdout","time":5054.327935824,"data":"    step 0/285 loss 2.9012 (75 s)\n"}
+,{"stream_name":"stdout","time":5176.661962506,"data":"    step 100/285 loss 2.7613 (198 s)\n"}
+,{"stream_name":"stdout","time":5299.39966031,"data":"    step 200/285 loss 2.7684 (321 s)\n"}
+,{"stream_name":"stdout","time":5475.281520909,"data":"epoch 8/200 train loss 2.7640 | train unguided w2 0.653 w4 0.785 | val loss 2.6811 unguided w1 0.569 w2 0.710 w4 0.823 | ema 3.0394 unguided w1 0.556 w2 0.697 w4 0.811 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.742 colour_g 0.853 colour_w4 0.839 bin 0.595 bin_g 0.831 bin_w4 0.747 pal 0.737 pal_g 0.873 pal_w4 0.858 test_w 0.713 | rendered bin 340 pal 319 | decoys 15635/20042 (best) lr 9.89e-05 | 496 s | GPU peak 11.5 GB | cgroup 30.79 GB (anon 9.20) main 4.95 workers 23.23 GB\n"}
+,{"stream_name":"stdout","time":5558.973578888,"data":"  epoch 9: fresh crops from 250 wells (waited 84 s)\n"}
+,{"stream_name":"stdout","time":5565.334477376,"data":"    step 0/285 loss 2.7743 (90 s)\n"}
+,{"stream_name":"stdout","time":5685.955569972,"data":"    step 100/285 loss 2.7604 (211 s)\n"}
+,{"stream_name":"stdout","time":5811.628223955,"data":"    step 200/285 loss 2.7411 (336 s)\n"}
+,{"stream_name":"stdout","time":5987.136864845,"data":"epoch 9/200 train loss 2.7324 | train unguided w2 0.670 w4 0.793 | val loss 2.6516 unguided w1 0.576 w2 0.718 w4 0.830 | ema 2.9223 unguided w1 0.566 w2 0.705 w4 0.819 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.754 colour_g 0.864 colour_w4 0.850 bin 0.600 bin_g 0.842 bin_w4 0.752 pal 0.732 pal_g 0.880 pal_w4 0.857 test_w 0.721 | rendered bin 373 pal 360 | decoys 17161/21921 (best) lr 9.84e-05 | 511 s | GPU peak 11.5 GB | cgroup 31.22 GB (anon 8.96) main 4.95 workers 22.98 GB\n"}
+,{"stream_name":"stdout","time":6062.405606441,"data":"  epoch 10: fresh crops from 250 wells (waited 75 s)\n"}
+,{"stream_name":"stdout","time":6067.978571189,"data":"    step 0/285 loss 2.7745 (81 s)\n"}
+,{"stream_name":"stdout","time":6189.678768469,"data":"    step 100/285 loss 2.7479 (203 s)\n"}
+,{"stream_name":"stdout","time":6312.773125024,"data":"    step 200/285 loss 2.7407 (326 s)\n"}
+,{"stream_name":"stdout","time":6487.853292539,"data":"epoch 10/200 train loss 2.7319 | train unguided w2 0.648 w4 0.777 | val loss 2.6189 unguided w1 0.584 w2 0.726 w4 0.838 | ema 2.7875 unguided w1 0.577 w2 0.715 w4 0.826 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.761 colour_g 0.873 colour_w4 0.856 bin 0.613 bin_g 0.848 bin_w4 0.769 pal 0.736 pal_g 0.885 pal_w4 0.862 test_w 0.728 | rendered bin 412 pal 392 | decoys 18686/23849 (best) lr 9.79e-05 | 500 s | GPU peak 11.5 GB | cgroup 29.12 GB (anon 8.27) main 4.95 workers 22.27 GB\n"}
+,{"stream_name":"stdout","time":6600.218597854,"data":"  epoch 11: fresh crops from 250 wells (waited 112 s)\n"}
+,{"stream_name":"stdout","time":6605.275368682,"data":"    step 0/285 loss 2.7411 (117 s)\n"}
+,{"stream_name":"stdout","time":6726.047781761,"data":"    step 100/285 loss 2.6570 (238 s)\n"}
+,{"stream_name":"stdout","time":6848.475073885,"data":"    step 200/285 loss 2.6527 (361 s)\n"}
+,{"stream_name":"stdout","time":7028.663348933,"data":"epoch 11/200 train loss 2.6529 | train unguided w2 0.687 w4 0.808 | val loss 2.6234 unguided w1 0.579 w2 0.717 w4 0.831 | ema 2.7329 unguided w1 0.584 w2 0.722 w4 0.833 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.755 colour_g 0.874 colour_w4 0.851 bin 0.602 bin_g 0.853 bin_w4 0.757 pal 0.723 pal_g 0.894 pal_w4 0.849 test_w 0.719 | rendered bin 462 pal 438 | decoys 20413/25984 lr 9.72e-05 | 540 s | GPU peak 11.5 GB | cgroup 29.43 GB (anon 10.35) main 4.95 workers 24.39 GB\n"}
+,{"stream_name":"stdout","time":7120.442416838,"data":"  epoch 12: fresh crops from 250 wells (waited 92 s)\n"}
+,{"stream_name":"stdout","time":7126.227191892,"data":"    step 0/285 loss 2.6745 (98 s)\n"}
+,{"stream_name":"stdout","time":7248.193944162,"data":"    step 100/285 loss 2.6685 (220 s)\n"}
+,{"stream_name":"stdout","time":7372.545636812,"data":"    step 200/285 loss 2.6542 (344 s)\n"}
+,{"stream_name":"stdout","time":7546.280097744,"data":"epoch 12/200 train loss 2.6477 | train unguided w2 0.692 w4 0.812 | val loss 2.6167 unguided w1 0.584 w2 0.723 w4 0.835 | ema 2.7082 unguided w1 0.587 w2 0.724 w4 0.834 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.757 colour_g 0.882 colour_w4 0.854 bin 0.608 bin_g 0.855 bin_w4 0.759 pal 0.740 pal_g 0.902 pal_w4 0.864 test_w 0.726 | rendered bin 494 pal 473 | decoys 22100/28135 (best) lr 9.65e-05 | 517 s | GPU peak 11.5 GB | cgroup 30.02 GB (anon 8.24) main 4.95 workers 22.27 GB\n"}
+,{"stream_name":"stdout","time":7638.296611501,"data":"  epoch 13: fresh crops from 250 wells (waited 92 s)\n"}
+,{"stream_name":"stdout","time":7644.128454441,"data":"    step 0/285 loss 2.5694 (98 s)\n"}
+,{"stream_name":"stdout","time":7767.960548697,"data":"    step 100/285 loss 2.6151 (222 s)\n"}
+,{"stream_name":"stdout","time":7890.755927335,"data":"    step 200/285 loss 2.6086 (344 s)\n"}
+,{"stream_name":"stdout","time":8067.872969828,"data":"epoch 13/200 train loss 2.6102 | train unguided w2 0.707 w4 0.825 | val loss 2.5902 unguided w1 0.592 w2 0.732 w4 0.842 | ema 2.6769 unguided w1 0.587 w2 0.726 w4 0.837 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.768 colour_g 0.892 colour_w4 0.862 bin 0.617 bin_g 0.863 bin_w4 0.768 pal 0.746 pal_g 0.909 pal_w4 0.864 test_w 0.735 | rendered bin 532 pal 512 | decoys 23645/30134 (best) lr 9.57e-05 | 521 s | GPU peak 11.5 GB | cgroup 30.28 GB (anon 7.86) main 4.95 workers 21.87 GB\n"}
+,{"stream_name":"stdout","time":8148.796004782,"data":"  epoch 14: fresh crops from 250 wells (waited 81 s)\n"}
+,{"stream_name":"stdout","time":8154.069450977,"data":"    step 0/285 loss 2.5731 (86 s)\n"}
+,{"stream_name":"stdout","time":8277.441369144,"data":"    step 100/285 loss 2.6443 (210 s)\n"}
+,{"stream_name":"stdout","time":8399.407574216,"data":"    step 200/285 loss 2.6504 (332 s)\n"}
+,{"stream_name":"stdout","time":8575.535090943,"data":"epoch 14/200 train loss 2.6553 | train unguided w2 0.692 w4 0.808 | val loss 2.5901 unguided w1 0.591 w2 0.730 w4 0.841 | ema 2.6455 unguided w1 0.590 w2 0.727 w4 0.837 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.767 colour_g 0.890 colour_w4 0.860 bin 0.613 bin_g 0.861 bin_w4 0.766 pal 0.744 pal_g 0.905 pal_w4 0.867 test_w 0.733 | rendered bin 568 pal 554 | decoys 25102/31990 (best) lr 9.48e-05 | 507 s | GPU peak 11.5 GB | cgroup 30.45 GB (anon 8.45) main 4.95 workers 22.49 GB\n"}
+,{"stream_name":"stdout","time":8672.635246703,"data":"  epoch 15: fresh crops from 250 wells (waited 97 s)\n"}
+,{"stream_name":"stdout","time":8678.074644249,"data":"    step 0/285 loss 2.4296 (103 s)\n"}
+,{"stream_name":"stdout","time":8802.480986449,"data":"    step 100/285 loss 2.6228 (227 s)\n"}
+,{"stream_name":"stdout","time":8922.910647577,"data":"    step 200/285 loss 2.6194 (347 s)\n"}
+,{"stream_name":"stdout","time":9099.799977171,"data":"epoch 15/200 train loss 2.6172 | train unguided w2 0.692 w4 0.815 | val loss 2.5698 unguided w1 0.597 w2 0.734 w4 0.844 | ema 2.6128 unguided w1 0.594 w2 0.731 w4 0.840 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.771 colour_g 0.898 colour_w4 0.863 bin 0.614 bin_g 0.871 bin_w4 0.767 pal 0.752 pal_g 0.912 pal_w4 0.870 test_w 0.737 | rendered bin 610 pal 602 | decoys 26779/34127 (best) lr 9.38e-05 | 524 s | GPU peak 11.5 GB | cgroup 30.31 GB (anon 8.40) main 4.95 workers 22.45 GB\n"}
+,{"stream_name":"stdout","time":9168.850616044,"data":"  epoch 16: fresh crops from 250 wells (waited 69 s)\n"}
+,{"stream_name":"stdout","time":9174.809827227,"data":"    step 0/285 loss 2.5332 (75 s)\n"}
+,{"stream_name":"stdout","time":9297.278997866,"data":"    step 100/285 loss 2.6721 (197 s)\n"}
+,{"stream_name":"stdout","time":9421.224414301,"data":"    step 200/285 loss 2.6560 (321 s)\n"}
+,{"stream_name":"stdout","time":9595.119809231,"data":"epoch 16/200 train loss 2.6558 | train unguided w2 0.684 w4 0.807 | val loss 2.5766 unguided w1 0.593 w2 0.732 w4 0.843 | ema 2.6101 unguided w1 0.596 w2 0.732 w4 0.842 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.769 colour_g 0.897 colour_w4 0.862 bin 0.615 bin_g 0.865 bin_w4 0.770 pal 0.745 pal_g 0.901 pal_w4 0.868 test_w 0.735 | rendered bin 640 pal 637 | decoys 28149/35942 lr 9.28e-05 | 495 s | GPU peak 11.5 GB | cgroup 27.59 GB (anon 7.45) main 4.95 workers 21.49 GB\n"}
+,{"stream_name":"stdout","time":9695.075498572,"data":"  epoch 17: fresh crops from 250 wells (waited 100 s)\n"}
+,{"stream_name":"stdout","time":9700.404458873,"data":"    step 0/285 loss 2.5649 (105 s)\n"}
+,{"stream_name":"stdout","time":9822.289974136,"data":"    step 100/285 loss 2.5990 (227 s)\n"}
+,{"stream_name":"stdout","time":9944.284119695,"data":"    step 200/285 loss 2.6005 (349 s)\n"}
+,{"stream_name":"stdout","time":10122.244070522,"data":"epoch 17/200 train loss 2.6033 | train unguided w2 0.714 w4 0.830 | val loss 2.5664 unguided w1 0.596 w2 0.737 w4 0.846 | ema 2.6055 unguided w1 0.597 w2 0.735 w4 0.844 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.773 colour_g 0.905 colour_w4 0.866 bin 0.617 bin_g 0.878 bin_w4 0.767 pal 0.755 pal_g 0.919 pal_w4 0.874 test_w 0.740 | rendered bin 680 pal 678 | decoys 29845/38132 (best) lr 9.17e-05 | 527 s | GPU peak 11.5 GB | cgroup 26.79 GB (anon 6.42) main 4.95 workers 20.43 GB\n"}
+,{"stream_name":"stdout","time":10215.866105865,"data":"  epoch 18: fresh crops from 250 wells (waited 94 s)\n"}
+,{"stream_name":"stdout","time":10221.270219198,"data":"    step 0/285 loss 2.5730 (99 s)\n"}
+,{"stream_name":"stdout","time":10342.042854232,"data":"    step 100/285 loss 2.6076 (220 s)\n"}
+,{"stream_name":"stdout","time":10464.237427213,"data":"    step 200/285 loss 2.6034 (342 s)\n"}
+,{"stream_name":"stdout","time":10643.814049232,"data":"epoch 18/200 train loss 2.6057 | train unguided w2 0.696 w4 0.819 | val loss 2.5578 unguided w1 0.597 w2 0.738 w4 0.849 | ema 2.5949 unguided w1 0.598 w2 0.735 w4 0.845 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.774 colour_g 0.909 colour_w4 0.868 bin 0.621 bin_g 0.887 bin_w4 0.773 pal 0.754 pal_g 0.923 pal_w4 0.876 test_w 0.741 | rendered bin 730 pal 710 | decoys 31432/40153 (best) lr 9.05e-05 | 521 s | GPU peak 11.5 GB | cgroup 30.65 GB (anon 10.44) main 4.95 workers 24.46 GB\n"}
+,{"stream_name":"stdout","time":10717.739948951,"data":"  epoch 19: fresh crops from 250 wells (waited 74 s)\n"}
+,{"stream_name":"stdout","time":10723.78577043,"data":"    step 0/285 loss 2.7619 (80 s)\n"}
+,{"stream_name":"stdout","time":10844.389267618,"data":"    step 100/285 loss 2.6069 (201 s)\n"}
+,{"stream_name":"stdout","time":10967.402946394,"data":"    step 200/285 loss 2.6122 (324 s)\n"}
+,{"stream_name":"stdout","time":11142.50656341,"data":"epoch 19/200 train loss 2.6105 | train unguided w2 0.684 w4 0.815 | val loss 2.5635 unguided w1 0.597 w2 0.736 w4 0.847 | ema 2.5734 unguided w1 0.601 w2 0.738 w4 0.847 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.773 colour_g 0.912 colour_w4 0.866 bin 0.620 bin_g 0.883 bin_w4 0.772 pal 0.750 pal_g 0.922 pal_w4 0.870 test_w 0.739 | rendered bin 770 pal 751 | decoys 32936/42065 lr 8.93e-05 | 498 s | GPU peak 11.5 GB | cgroup 31.27 GB (anon 10.45) main 4.95 workers 24.50 GB\n"}
+,{"stream_name":"stdout","time":11243.991269536,"data":"  epoch 20: fresh crops from 250 wells (waited 102 s)\n"}
+,{"stream_name":"stdout","time":11250.188404322,"data":"    step 0/285 loss 2.5963 (108 s)\n"}
+,{"stream_name":"stdout","time":11371.698973618,"data":"    step 100/285 loss 2.5879 (229 s)\n"}
+,{"stream_name":"stdout","time":11495.089516802,"data":"    step 200/285 loss 2.6065 (353 s)\n"}
+,{"stream_name":"stdout","time":11674.722788778,"data":"epoch 20/200 train loss 2.6056 | train unguided w2 0.700 w4 0.818 | val loss 2.5630 unguided w1 0.595 w2 0.732 w4 0.843 | ema 2.5713 unguided w1 0.601 w2 0.739 w4 0.848 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.767 colour_g 0.909 colour_w4 0.862 bin 0.613 bin_g 0.882 bin_w4 0.767 pal 0.753 pal_g 0.920 pal_w4 0.872 test_w 0.735 | rendered bin 818 pal 788 | decoys 34712/44331 lr 8.79e-05 | 532 s | GPU peak 11.5 GB | cgroup 28.01 GB (anon 9.03) main 4.95 workers 23.04 GB\n"}
+,{"stream_name":"stdout","time":11742.532360841,"data":"  epoch 21: fresh crops from 250 wells (waited 68 s)\n"}
+,{"stream_name":"stdout","time":11747.418236594,"data":"    step 0/285 loss 2.6077 (73 s)\n"}
+,{"stream_name":"stdout","time":11869.211817461,"data":"    step 100/285 loss 2.5961 (194 s)\n"}
+,{"stream_name":"stdout","time":11990.874429175,"data":"    step 200/285 loss 2.5921 (316 s)\n"}
+,{"stream_name":"stdout","time":12164.301006232,"data":"epoch 21/200 train loss 2.5894 | train unguided w2 0.696 w4 0.818 | val loss 2.5496 unguided w1 0.597 w2 0.737 w4 0.849 | ema 2.5574 unguided w1 0.603 w2 0.740 w4 0.849 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.772 colour_g 0.913 colour_w4 0.868 bin 0.622 bin_g 0.893 bin_w4 0.774 pal 0.750 pal_g 0.924 pal_w4 0.874 test_w 0.739 | rendered bin 850 pal 833 | decoys 36225/46244 (best) lr 8.66e-05 | 489 s | GPU peak 11.5 GB | cgroup 29.18 GB (anon 7.89) main 4.95 workers 21.93 GB\n"}
+,{"stream_name":"stdout","time":12237.771576778,"data":"  epoch 22: fresh crops from 250 wells (waited 73 s)\n"}
+,{"stream_name":"stdout","time":12244.115488811,"data":"    step 0/285 loss 2.6229 (80 s)\n"}
+,{"stream_name":"stdout","time":12365.573404366,"data":"    step 100/285 loss 2.6032 (201 s)\n"}
+,{"stream_name":"stdout","time":12489.845853618,"data":"    step 200/285 loss 2.5939 (326 s)\n"}
+,{"stream_name":"stdout","time":12668.888392445,"data":"epoch 22/200 train loss 2.5883 | train unguided w2 0.710 w4 0.825 | val loss 2.5419 unguided w1 0.604 w2 0.742 w4 0.853 | ema 2.5537 unguided w1 0.604 w2 0.740 w4 0.849 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.779 colour_g 0.916 colour_w4 0.871 bin 0.623 bin_g 0.896 bin_w4 0.780 pal 0.755 pal_g 0.930 pal_w4 0.878 test_w 0.745 | rendered bin 881 pal 869 | decoys 37605/47997 (best) lr 8.52e-05 | 504 s | GPU peak 11.5 GB | cgroup 28.42 GB (anon 7.33) main 4.95 workers 21.34 GB\n"}
+,{"stream_name":"stdout","time":12767.807838234,"data":"  epoch 23: fresh crops from 250 wells (waited 99 s)\n"}
+,{"stream_name":"stdout","time":12773.871505565,"data":"    step 0/285 loss 2.5988 (105 s)\n"}
+,{"stream_name":"stdout","time":12895.800062977,"data":"    step 100/285 loss 2.5763 (227 s)\n"}
+,{"stream_name":"stdout","time":13019.422591066,"data":"    step 200/285 loss 2.5720 (351 s)\n"}
+,{"stream_name":"stdout","time":13199.641911138,"data":"epoch 23/200 train loss 2.5586 | train unguided w2 0.715 w4 0.837 | val loss 2.5373 unguided w1 0.604 w2 0.742 w4 0.851 | ema 2.5466 unguided w1 0.605 w2 0.742 w4 0.851 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.778 colour_g 0.921 colour_w4 0.871 bin 0.622 bin_g 0.901 bin_w4 0.772 pal 0.758 pal_g 0.933 pal_w4 0.876 test_w 0.745 | rendered bin 914 pal 912 | decoys 39293/50211 (best) lr 8.36e-05 | 530 s | GPU peak 11.5 GB | cgroup 30.27 GB (anon 12.50) main 4.95 workers 26.64 GB\n"}
+,{"stream_name":"stdout","time":13267.284917677,"data":"  epoch 24: fresh crops from 250 wells (waited 68 s)\n"}
+,{"stream_name":"stdout","time":13273.52917268,"data":"    step 0/285 loss 2.4805 (74 s)\n"}
+,{"stream_name":"stdout","time":13396.022032711,"data":"    step 100/285 loss 2.5686 (196 s)\n"}
+,{"stream_name":"stdout","time":13517.369886609,"data":"    step 200/285 loss 2.5770 (318 s)\n"}
+,{"stream_name":"stdout","time":13693.629475727,"data":"epoch 24/200 train loss 2.5761 | train unguided w2 0.726 w4 0.838 | val loss 2.5415 unguided w1 0.599 w2 0.740 w4 0.850 | ema 2.5391 unguided w1 0.606 w2 0.743 w4 0.851 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.776 colour_g 0.922 colour_w4 0.870 bin 0.623 bin_g 0.895 bin_w4 0.775 pal 0.755 pal_g 0.931 pal_w4 0.873 test_w 0.743 | rendered bin 955 pal 954 | decoys 40824/52160 lr 8.21e-05 | 493 s | GPU peak 11.5 GB | cgroup 30.92 GB (anon 9.01) main 4.95 workers 23.16 GB\n"}
+,{"stream_name":"stdout","time":13779.856100442,"data":"  epoch 25: fresh crops from 250 wells (waited 86 s)\n"}
+,{"stream_name":"stdout","time":13785.461731547,"data":"    step 0/285 loss 2.6057 (92 s)\n"}
+,{"stream_name":"stdout","time":13908.439966712,"data":"    step 100/285 loss 2.5412 (215 s)\n"}
+,{"stream_name":"stdout","time":14029.741941255,"data":"    step 200/285 loss 2.5369 (336 s)\n"}
+,{"stream_name":"stdout","time":14206.618549377,"data":"epoch 25/200 train loss 2.5359 | train unguided w2 0.732 w4 0.847 | val loss 2.5360 unguided w1 0.604 w2 0.740 w4 0.849 | ema 2.5347 unguided w1 0.606 w2 0.742 w4 0.851 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.776 colour_g 0.926 colour_w4 0.869 bin 0.620 bin_g 0.904 bin_w4 0.768 pal 0.759 pal_g 0.936 pal_w4 0.876 test_w 0.743 | rendered bin 992 pal 993 | decoys 42391/54083 (best) lr 8.05e-05 | 513 s | GPU peak 11.5 GB | cgroup 28.88 GB (anon 7.36) main 4.95 workers 21.37 GB\n"}
+,{"stream_name":"stdout","time":14311.956560987,"data":"  epoch 26: fresh crops from 250 wells (waited 105 s)\n"}
+,{"stream_name":"stdout","time":14318.109592872,"data":"    step 0/285 loss 2.5708 (111 s)\n"}
+,{"stream_name":"stdout","time":14438.684947173,"data":"    step 100/285 loss 2.5823 (232 s)\n"}
+,{"stream_name":"stdout","time":14562.267760615,"data":"    step 200/285 loss 2.5819 (356 s)\n"}
+,{"stream_name":"stdout","time":14740.083962529,"data":"epoch 26/200 train loss 2.5791 | train unguided w2 0.703 w4 0.823 | val loss 2.5340 unguided w1 0.606 w2 0.744 w4 0.854 | ema 2.5308 unguided w1 0.606 w2 0.742 w4 0.851 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.783 colour_g 0.926 colour_w4 0.876 bin 0.621 bin_g 0.900 bin_w4 0.773 pal 0.758 pal_g 0.935 pal_w4 0.877 test_w 0.747 | rendered bin 1038 pal 1038 | decoys 43978/56114 (best) lr 7.87e-05 | 533 s | GPU peak 11.5 GB | cgroup 30.84 GB (anon 9.21) main 4.95 workers 23.23 GB\n"}
+,{"stream_name":"stdout","time":14838.319458176,"data":"  epoch 27: fresh crops from 250 wells (waited 98 s)\n"}
+,{"stream_name":"stdout","time":14844.296500307,"data":"    step 0/285 loss 2.5326 (104 s)\n"}
+,{"stream_name":"stdout","time":14965.909973138,"data":"    step 100/285 loss 2.6027 (226 s)\n"}
+,{"stream_name":"stdout","time":15087.67153706,"data":"    step 200/285 loss 2.5916 (348 s)\n"}
+,{"stream_name":"stdout","time":15263.912747656,"data":"epoch 27/200 train loss 2.5902 | train unguided w2 0.700 w4 0.822 | val loss 2.5257 unguided w1 0.604 w2 0.744 w4 0.853 | ema 2.5275 unguided w1 0.607 w2 0.743 w4 0.852 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.780 colour_g 0.927 colour_w4 0.873 bin 0.625 bin_g 0.903 bin_w4 0.774 pal 0.759 pal_g 0.937 pal_w4 0.878 test_w 0.746 | rendered bin 1093 pal 1071 | decoys 45548/58145 (best) lr 7.70e-05 | 524 s | GPU peak 11.5 GB | cgroup 29.59 GB (anon 7.23) main 4.95 workers 21.22 GB\n"}
+,{"stream_name":"stdout","time":15358.657848238,"data":"  epoch 28: fresh crops from 250 wells (waited 95 s)\n"}
+,{"stream_name":"stdout","time":15365.250438118,"data":"    step 0/285 loss 2.6624 (101 s)\n"}
+,{"stream_name":"stdout","time":15487.705977019,"data":"    step 100/285 loss 2.5629 (224 s)\n"}
+,{"stream_name":"stdout","time":15610.601727832,"data":"    step 200/285 loss 2.5593 (347 s)\n"}
+,{"stream_name":"stdout","time":15791.716080894,"data":"epoch 28/200 train loss 2.5541 | train unguided w2 0.720 w4 0.839 | val loss 2.5254 unguided w1 0.605 w2 0.746 w4 0.854 | ema 2.5201 unguided w1 0.607 w2 0.745 w4 0.854 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.784 colour_g 0.929 colour_w4 0.876 bin 0.624 bin_g 0.898 bin_w4 0.774 pal 0.761 pal_g 0.935 pal_w4 0.877 test_w 0.749 | rendered bin 1130 pal 1100 | decoys 47144/60188 (best) lr 7.52e-05 | 527 s | GPU peak 11.5 GB | cgroup 28.03 GB (anon 10.01) main 4.95 workers 24.15 GB\n"}
+,{"stream_name":"stdout","time":15865.029227654,"data":"  epoch 29: fresh crops from 250 wells (waited 73 s)\n"}
+,{"stream_name":"stdout","time":15870.874261069,"data":"    step 0/285 loss 2.5669 (79 s)\n"}
+,{"stream_name":"stdout","time":15992.1674708,"data":"    step 100/285 loss 2.5431 (200 s)\n"}
+,{"stream_name":"stdout","time":16114.075286503,"data":"    step 200/285 loss 2.5429 (322 s)\n"}
+,{"stream_name":"stdout","time":16290.209597802,"data":"epoch 29/200 train loss 2.5350 | train unguided w2 0.733 w4 0.845 | val loss 2.5181 unguided w1 0.609 w2 0.746 w4 0.854 | ema 2.5131 unguided w1 0.611 w2 0.749 w4 0.856 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.783 colour_g 0.931 colour_w4 0.874 bin 0.624 bin_g 0.907 bin_w4 0.774 pal 0.765 pal_g 0.943 pal_w4 0.879 test_w 0.749 | rendered bin 1162 pal 1138 | decoys 48755/62272 (best) lr 7.34e-05 | 498 s | GPU peak 11.5 GB | cgroup 30.56 GB (anon 8.30) main 4.95 workers 22.33 GB\n"}
+,{"stream_name":"stdout","time":16354.897629361,"data":"  epoch 30: fresh crops from 250 wells (waited 65 s)\n"}
+,{"stream_name":"stdout","time":16359.913656458,"data":"    step 0/285 loss 2.5340 (70 s)\n"}
+,{"stream_name":"stdout","time":16481.632109041,"data":"    step 100/285 loss 2.5289 (191 s)\n"}
+,{"stream_name":"stdout","time":16605.703943153,"data":"    step 200/285 loss 2.5284 (315 s)\n"}
+,{"stream_name":"stdout","time":16780.205762216,"data":"epoch 30/200 train loss 2.5313 | train unguided w2 0.736 w4 0.849 | val loss 2.5237 unguided w1 0.598 w2 0.742 w4 0.854 | ema 2.5102 unguided w1 0.612 w2 0.749 w4 0.857 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.781 colour_g 0.932 colour_w4 0.876 bin 0.618 bin_g 0.903 bin_w4 0.774 pal 0.753 pal_g 0.940 pal_w4 0.873 test_w 0.745 | rendered bin 1206 pal 1187 | decoys 50300/64337 lr 7.16e-05 | 490 s | GPU peak 11.5 GB | cgroup 30.43 GB (anon 7.35) main 4.95 workers 21.37 GB\n"}
+,{"stream_name":"stdout","time":16856.089150986,"data":"  epoch 31: fresh crops from 250 wells (waited 76 s)\n"}
+,{"stream_name":"stdout","time":16861.670601049,"data":"    step 0/285 loss 2.7824 (81 s)\n"}
+,{"stream_name":"stdout","time":16982.451937897,"data":"    step 100/285 loss 2.5709 (202 s)\n"}
+,{"stream_name":"stdout","time":17105.208801998,"data":"    step 200/285 loss 2.5558 (325 s)\n"}
+,{"stream_name":"stdout","time":17281.787768121,"data":"epoch 31/200 train loss 2.5543 | train unguided w2 0.727 w4 0.841 | val loss 2.5182 unguided w1 0.602 w2 0.744 w4 0.854 | ema 2.5117 unguided w1 0.610 w2 0.748 w4 0.855 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.782 colour_g 0.931 colour_w4 0.875 bin 0.623 bin_g 0.914 bin_w4 0.778 pal 0.759 pal_g 0.943 pal_w4 0.876 test_w 0.747 | rendered bin 1240 pal 1225 | decoys 51733/66273 lr 6.98e-05 | 501 s | GPU peak 11.5 GB | cgroup 30.48 GB (anon 10.90) main 4.95 workers 24.89 GB\n"}
+,{"stream_name":"stdout","time":17355.236156701,"data":"  epoch 32: fresh crops from 250 wells (waited 73 s)\n"}
+,{"stream_name":"stdout","time":17360.978568061,"data":"    step 0/285 loss 2.5156 (79 s)\n"}
+,{"stream_name":"stdout","time":17483.556766972,"data":"    step 100/285 loss 2.5323 (202 s)\n"}
+,{"stream_name":"stdout","time":17606.223826399,"data":"    step 200/285 loss 2.5330 (324 s)\n"}
+,{"stream_name":"stdout","time":17782.262930005,"data":"epoch 32/200 train loss 2.5255 | train unguided w2 0.730 w4 0.847 | val loss 2.5185 unguided w1 0.610 w2 0.749 w4 0.855 | ema 2.5063 unguided w1 0.612 w2 0.751 w4 0.857 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.788 colour_g 0.933 colour_w4 0.877 bin 0.625 bin_g 0.912 bin_w4 0.772 pal 0.763 pal_g 0.944 pal_w4 0.878 test_w 0.752 | rendered bin 1276 pal 1272 | decoys 53320/68277 lr 6.79e-05 | 500 s | GPU peak 11.5 GB | cgroup 30.51 GB (anon 9.49) main 4.95 workers 23.50 GB\n"}
+,{"stream_name":"stdout","time":17874.269377269,"data":"  epoch 33: fresh crops from 250 wells (waited 92 s)\n"}
+,{"stream_name":"stdout","time":17880.198046249,"data":"    step 0/285 loss 2.6771 (98 s)\n"}
+,{"stream_name":"stdout","time":18002.772516188,"data":"    step 100/285 loss 2.5388 (220 s)\n"}
+,{"stream_name":"stdout","time":18125.419522306,"data":"    step 200/285 loss 2.5418 (343 s)\n"}
+,{"stream_name":"stdout","time":18302.876000075,"data":"epoch 33/200 train loss 2.5381 | train unguided w2 0.725 w4 0.846 | val loss 2.5129 unguided w1 0.612 w2 0.753 w4 0.860 | ema 2.5036 unguided w1 0.612 w2 0.751 w4 0.857 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.792 colour_g 0.936 colour_w4 0.882 bin 0.626 bin_g 0.919 bin_w4 0.776 pal 0.773 pal_g 0.946 pal_w4 0.887 test_w 0.756 | rendered bin 1322 pal 1302 | decoys 54825/70266 (best) lr 6.59e-05 | 520 s | GPU peak 11.5 GB | cgroup 27.47 GB (anon 8.14) main 4.95 workers 22.30 GB\n"}
+,{"stream_name":"stdout","time":18395.966205143,"data":"  epoch 34: fresh crops from 250 wells (waited 93 s)\n"}
+,{"stream_name":"stdout","time":18401.958278918,"data":"    step 0/285 loss 2.4837 (99 s)\n"}
+,{"stream_name":"stdout","time":18525.118993732,"data":"    step 100/285 loss 2.5417 (222 s)\n"}
+,{"stream_name":"stdout","time":18648.900095112,"data":"    step 200/285 loss 2.5407 (346 s)\n"}
+,{"stream_name":"stdout","time":18825.509449631,"data":"epoch 34/200 train loss 2.5362 | train unguided w2 0.737 w4 0.849 | val loss 2.5034 unguided w1 0.616 w2 0.758 w4 0.864 | ema 2.5008 unguided w1 0.616 w2 0.755 w4 0.860 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.796 colour_g 0.937 colour_w4 0.885 bin 0.637 bin_g 0.917 bin_w4 0.787 pal 0.771 pal_g 0.943 pal_w4 0.884 test_w 0.761 | rendered bin 1357 pal 1337 | decoys 56468/72308 (best) lr 6.39e-05 | 522 s | GPU peak 11.5 GB | cgroup 30.51 GB (anon 7.74) main 4.95 workers 21.76 GB\n"}
+,{"stream_name":"stdout","time":18896.842659028,"data":"  epoch 35: fresh crops from 250 wells (waited 71 s)\n"}
+,{"stream_name":"stdout","time":18902.629899692,"data":"    step 0/285 loss 2.4561 (77 s)\n"}
+,{"stream_name":"stdout","time":19025.714221072,"data":"    step 100/285 loss 2.5452 (200 s)\n"}
+,{"stream_name":"stdout","time":19149.611033661,"data":"    step 200/285 loss 2.5387 (324 s)\n"}
+,{"stream_name":"stdout","time":19328.050917961,"data":"epoch 35/200 train loss 2.5411 | train unguided w2 0.731 w4 0.844 | val loss 2.5072 unguided w1 0.619 w2 0.756 w4 0.860 | ema 2.4971 unguided w1 0.617 w2 0.756 w4 0.861 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.794 colour_g 0.938 colour_w4 0.880 bin 0.636 bin_g 0.919 bin_w4 0.783 pal 0.768 pal_g 0.947 pal_w4 0.885 test_w 0.759 | rendered bin 1396 pal 1377 | decoys 57931/74249 lr 6.19e-05 | 502 s | GPU peak 11.5 GB | cgroup 29.08 GB (anon 8.49) main 4.95 workers 22.48 GB\n"}
+,{"stream_name":"stdout","time":19446.217288087,"data":"  epoch 36: fresh crops from 250 wells (waited 118 s)\n"}
+,{"stream_name":"stdout","time":19452.281131798,"data":"    step 0/285 loss 2.4109 (124 s)\n"}
+,{"stream_name":"stdout","time":19574.676795176,"data":"    step 100/285 loss 2.5013 (247 s)\n"}
+,{"stream_name":"stdout","time":19699.286953055,"data":"    step 200/285 loss 2.5066 (371 s)\n"}
+,{"stream_name":"stdout","time":19877.295406493,"data":"epoch 36/200 train loss 2.5085 | train unguided w2 0.747 w4 0.862 | val loss 2.5160 unguided w1 0.614 w2 0.753 w4 0.857 | ema 2.4968 unguided w1 0.619 w2 0.757 w4 0.861 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.794 colour_g 0.937 colour_w4 0.880 bin 0.625 bin_g 0.922 bin_w4 0.772 pal 0.762 pal_g 0.944 pal_w4 0.879 test_w 0.756 | rendered bin 1432 pal 1417 | decoys 59455/76160 lr 5.98e-05 | 548 s | GPU peak 11.5 GB | cgroup 29.90 GB (anon 10.50) main 4.95 workers 24.52 GB\n"}
+,{"stream_name":"stdout","time":19962.20071484,"data":"  epoch 37: fresh crops from 250 wells (waited 85 s)\n"}
+,{"stream_name":"stdout","time":19967.625002387,"data":"    step 0/285 loss 2.4476 (90 s)\n"}
+,{"stream_name":"stdout","time":20092.867028508,"data":"    step 100/285 loss 2.5121 (216 s)\n"}
+,{"stream_name":"stdout","time":20216.557630839,"data":"    step 200/285 loss 2.5038 (339 s)\n"}
+,{"stream_name":"stdout","time":20396.775731672,"data":"epoch 37/200 train loss 2.4974 | train unguided w2 0.747 w4 0.860 | val loss 2.5021 unguided w1 0.618 w2 0.758 w4 0.863 | ema 2.4928 unguided w1 0.623 w2 0.761 w4 0.865 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.800 colour_g 0.938 colour_w4 0.886 bin 0.625 bin_g 0.925 bin_w4 0.778 pal 0.772 pal_g 0.948 pal_w4 0.886 test_w 0.761 | rendered bin 1472 pal 1456 | decoys 61080/78204 (best) lr 5.77e-05 | 519 s | GPU peak 11.5 GB | cgroup 29.28 GB (anon 10.68) main 4.95 workers 24.70 GB\n"}
+,{"stream_name":"stdout","time":20489.544704245,"data":"  epoch 38: fresh crops from 250 wells (waited 93 s)\n"}
+,{"stream_name":"stdout","time":20495.470498476,"data":"    step 0/285 loss 2.4806 (99 s)\n"}
+,{"stream_name":"stdout","time":20618.360510477,"data":"    step 100/285 loss 2.5121 (222 s)\n"}
+,{"stream_name":"stdout","time":20740.147296449,"data":"    step 200/285 loss 2.5131 (343 s)\n"}
+,{"stream_name":"stdout","time":20916.228016093,"data":"epoch 38/200 train loss 2.5087 | train unguided w2 0.744 w4 0.855 | val loss 2.5013 unguided w1 0.625 w2 0.762 w4 0.864 | ema 2.4888 unguided w1 0.623 w2 0.762 w4 0.866 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.804 colour_g 0.937 colour_w4 0.888 bin 0.632 bin_g 0.923 bin_w4 0.778 pal 0.775 pal_g 0.948 pal_w4 0.885 test_w 0.765 | rendered bin 1510 pal 1493 | decoys 62702/80292 (best) lr 5.56e-05 | 519 s | GPU peak 11.5 GB | cgroup 28.49 GB (anon 6.65) main 4.95 workers 20.65 GB\n"}
+,{"stream_name":"stdout","time":21024.874576912,"data":"  epoch 39: fresh crops from 250 wells (waited 109 s)\n"}
+,{"stream_name":"stdout","time":21030.521976492,"data":"    step 0/285 loss 2.4068 (114 s)\n"}
+,{"stream_name":"stdout","time":21153.993855597,"data":"    step 100/285 loss 2.5150 (238 s)\n"}
+,{"stream_name":"stdout","time":21276.902372057,"data":"    step 200/285 loss 2.5147 (361 s)\n"}
+,{"stream_name":"stdout","time":21456.200996519,"data":"epoch 39/200 train loss 2.5151 | train unguided w2 0.757 w4 0.862 | val loss 2.5003 unguided w1 0.614 w2 0.760 w4 0.866 | ema 2.4862 unguided w1 0.626 w2 0.764 w4 0.868 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.803 colour_g 0.938 colour_w4 0.891 bin 0.627 bin_g 0.923 bin_w4 0.778 pal 0.768 pal_g 0.945 pal_w4 0.887 test_w 0.763 | rendered bin 1554 pal 1531 | decoys 64138/82059 (best) lr 5.34e-05 | 540 s | GPU peak 11.5 GB | cgroup 30.44 GB (anon 6.85) main 4.95 workers 20.88 GB\n"}
+,{"stream_name":"stdout","time":21579.416229642,"data":"  epoch 40: fresh crops from 250 wells (waited 123 s)\n"}
+,{"stream_name":"stdout","time":21585.615028322,"data":"    step 0/285 loss 2.5975 (129 s)\n"}
+,{"stream_name":"stdout","time":21707.980723859,"data":"    step 100/285 loss 2.5119 (252 s)\n"}
+,{"stream_name":"stdout","time":21831.508883464,"data":"    step 200/285 loss 2.4960 (375 s)\n"}
+,{"stream_name":"stdout","time":22012.305930695,"data":"epoch 40/200 train loss 2.4929 | train unguided w2 0.751 w4 0.862 | val loss 2.5101 unguided w1 0.617 w2 0.758 w4 0.862 | ema 2.4850 unguided w1 0.627 w2 0.765 w4 0.867 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.800 colour_g 0.940 colour_w4 0.887 bin 0.630 bin_g 0.921 bin_w4 0.776 pal 0.763 pal_g 0.947 pal_w4 0.880 test_w 0.761 | rendered bin 1588 pal 1578 | decoys 65834/84220 lr 5.12e-05 | 556 s | GPU peak 11.5 GB | cgroup 28.07 GB (anon 10.93) main 4.95 workers 24.95 GB\n"}
+,{"stream_name":"stdout","time":22084.202875242,"data":"  epoch 41: fresh crops from 250 wells (waited 72 s)\n"}
+,{"stream_name":"stdout","time":22090.094875971,"data":"    step 0/285 loss 2.4608 (78 s)\n"}
+,{"stream_name":"stdout","time":22212.208211755,"data":"    step 100/285 loss 2.5002 (200 s)\n"}
+,{"stream_name":"stdout","time":22336.092593793,"data":"    step 200/285 loss 2.4987 (324 s)\n"}
+,{"stream_name":"stdout","time":22513.583646232,"data":"epoch 41/200 train loss 2.4979 | train unguided w2 0.757 w4 0.864 | val loss 2.4967 unguided w1 0.622 w2 0.763 w4 0.868 | ema 2.4844 unguided w1 0.627 w2 0.765 w4 0.868 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.804 colour_g 0.938 colour_w4 0.891 bin 0.638 bin_g 0.916 bin_w4 0.787 pal 0.769 pal_g 0.944 pal_w4 0.884 test_w 0.766 | rendered bin 1623 pal 1607 | decoys 67371/86261 (best) lr 4.92e-05 | 501 s | GPU peak 11.5 GB | cgroup 30.76 GB (anon 7.36) main 4.95 workers 21.38 GB\n"}
+,{"stream_name":"stdout","time":22582.911093558,"data":"  epoch 42: fresh crops from 250 wells (waited 69 s)\n"}
+,{"stream_name":"stdout","time":22588.204113861,"data":"    step 0/285 loss 2.5439 (75 s)\n"}
+,{"stream_name":"stdout","time":22711.486055329,"data":"    step 100/285 loss 2.4943 (198 s)\n"}
+,{"stream_name":"stdout","time":22833.756193452,"data":"    step 200/285 loss 2.5036 (320 s)\n"}
+,{"stream_name":"stdout","time":23009.877747196,"data":"epoch 42/200 train loss 2.5013 | train unguided w2 0.750 w4 0.858 | val loss 2.4920 unguided w1 0.622 w2 0.761 w4 0.866 | ema 2.4840 unguided w1 0.626 w2 0.765 w4 0.869 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.800 colour_g 0.940 colour_w4 0.886 bin 0.636 bin_g 0.925 bin_w4 0.786 pal 0.778 pal_g 0.947 pal_w4 0.891 test_w 0.764 | rendered bin 1651 pal 1640 | decoys 68718/88012 (best) lr 4.72e-05 | 496 s | GPU peak 11.5 GB | cgroup 27.53 GB (anon 7.83) main 4.95 workers 21.84 GB\n"}
+,{"stream_name":"stdout","time":23097.605991514,"data":"  epoch 43: fresh crops from 250 wells (waited 88 s)\n"}
+,{"stream_name":"stdout","time":23103.424693397,"data":"    step 0/285 loss 2.4542 (94 s)\n"}
+,{"stream_name":"stdout","time":23225.788976411,"data":"    step 100/285 loss 2.4893 (216 s)\n"}
+,{"stream_name":"stdout","time":23350.299993424,"data":"    step 200/285 loss 2.4957 (340 s)\n"}
+,{"stream_name":"stdout","time":23527.984746807,"data":"epoch 43/200 train loss 2.4974 | train unguided w2 0.756 w4 0.864 | val loss 2.4982 unguided w1 0.612 w2 0.757 w4 0.864 | ema 2.4834 unguided w1 0.628 w2 0.766 w4 0.868 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.798 colour_g 0.938 colour_w4 0.887 bin 0.632 bin_g 0.920 bin_w4 0.784 pal 0.764 pal_g 0.945 pal_w4 0.881 test_w 0.760 | rendered bin 1692 pal 1681 | decoys 70304/90096 lr 4.51e-05 | 518 s | GPU peak 11.5 GB | cgroup 26.23 GB (anon 7.97) main 4.95 workers 21.99 GB\n"}
+,{"stream_name":"stdout","time":23622.133327021,"data":"  epoch 44: fresh crops from 250 wells (waited 94 s)\n"}
+,{"stream_name":"stdout","time":23627.697573929,"data":"    step 0/285 loss 2.3766 (100 s)\n"}
+,{"stream_name":"stdout","time":23749.460178416,"data":"    step 100/285 loss 2.4869 (221 s)\n"}
+,{"stream_name":"stdout","time":23872.560959627,"data":"    step 200/285 loss 2.4857 (345 s)\n"}
+,{"stream_name":"stdout","time":24051.572857452,"data":"epoch 44/200 train loss 2.4832 | train unguided w2 0.755 w4 0.863 | val loss 2.4916 unguided w1 0.626 w2 0.766 w4 0.869 | ema 2.4820 unguided w1 0.629 w2 0.768 w4 0.869 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.806 colour_g 0.942 colour_w4 0.890 bin 0.643 bin_g 0.928 bin_w4 0.792 pal 0.776 pal_g 0.949 pal_w4 0.888 test_w 0.769 | rendered bin 1730 pal 1732 | decoys 71929/92149 (best) lr 4.30e-05 | 523 s | GPU peak 11.5 GB | cgroup 29.96 GB (anon 7.75) main 4.95 workers 21.79 GB\n"}
+,{"stream_name":"stdout","time":24129.600204769,"data":"  epoch 45: fresh crops from 250 wells (waited 78 s)\n"}
+,{"stream_name":"stdout","time":24135.534639816,"data":"    step 0/285 loss 2.5099 (84 s)\n"}
+,{"stream_name":"stdout","time":24258.72946332,"data":"    step 100/285 loss 2.4900 (207 s)\n"}
+,{"stream_name":"stdout","time":24382.083387317,"data":"    step 200/285 loss 2.4989 (331 s)\n"}
+,{"stream_name":"stdout","time":24558.361435328,"data":"epoch 45/200 train loss 2.4950 | train unguided w2 0.754 w4 0.863 | val loss 2.4971 unguided w1 0.621 w2 0.761 w4 0.866 | ema 2.4821 unguided w1 0.628 w2 0.766 w4 0.869 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.803 colour_g 0.941 colour_w4 0.889 bin 0.633 bin_g 0.924 bin_w4 0.786 pal 0.768 pal_g 0.947 pal_w4 0.883 test_w 0.764 | rendered bin 1780 pal 1770 | decoys 73573/94288 lr 4.10e-05 | 506 s | GPU peak 11.5 GB | cgroup 29.05 GB (anon 8.13) main 4.95 workers 22.16 GB\n"}
+,{"stream_name":"stdout","time":24630.47136979,"data":"  epoch 46: fresh crops from 250 wells (waited 72 s)\n"}
+,{"stream_name":"stdout","time":24636.619023602,"data":"    step 0/285 loss 2.5347 (78 s)\n"}
+,{"stream_name":"stdout","time":24758.874877689,"data":"    step 100/285 loss 2.5075 (200 s)\n"}
+,{"stream_name":"stdout","time":24882.765753893,"data":"    step 200/285 loss 2.5027 (324 s)\n"}
+,{"stream_name":"stdout","time":25058.724289801,"data":"epoch 46/200 train loss 2.5029 | train unguided w2 0.736 w4 0.852 | val loss 2.4919 unguided w1 0.625 w2 0.765 w4 0.868 | ema 2.4816 unguided w1 0.629 w2 0.768 w4 0.869 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.807 colour_g 0.941 colour_w4 0.891 bin 0.634 bin_g 0.926 bin_w4 0.785 pal 0.777 pal_g 0.949 pal_w4 0.888 test_w 0.768 | rendered bin 1828 pal 1804 | decoys 74996/96113 lr 3.90e-05 | 500 s | GPU peak 11.5 GB | cgroup 29.63 GB (anon 8.96) main 4.95 workers 22.98 GB\n"}
+,{"stream_name":"stdout","time":25161.151016872,"data":"  epoch 47: fresh crops from 250 wells (waited 102 s)\n"}
+,{"stream_name":"stdout","time":25166.682591877,"data":"    step 0/285 loss 2.5144 (108 s)\n"}
+,{"stream_name":"stdout","time":25286.907178352,"data":"    step 100/285 loss 2.4757 (228 s)\n"}
+,{"stream_name":"stdout","time":25409.865930442,"data":"    step 200/285 loss 2.4780 (351 s)\n"}
+,{"stream_name":"stdout","time":25589.41633849,"data":"epoch 47/200 train loss 2.4774 | train unguided w2 0.758 w4 0.867 | val loss 2.4923 unguided w1 0.628 w2 0.766 w4 0.869 | ema 2.4786 unguided w1 0.631 w2 0.769 w4 0.870 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.808 colour_g 0.942 colour_w4 0.893 bin 0.637 bin_g 0.925 bin_w4 0.787 pal 0.778 pal_g 0.948 pal_w4 0.888 test_w 0.769 | rendered bin 1860 pal 1847 | decoys 76528/98071 lr 3.69e-05 | 530 s | GPU peak 11.5 GB | cgroup 30.38 GB (anon 8.73) main 4.95 workers 22.73 GB\n"}
+,{"stream_name":"stdout","time":25694.748652231,"data":"  epoch 48: fresh crops from 250 wells (waited 105 s)\n"}
+,{"stream_name":"stdout","time":25700.362747873,"data":"    step 0/285 loss 2.4937 (111 s)\n"}
+,{"stream_name":"stdout","time":25823.276332889,"data":"    step 100/285 loss 2.4776 (234 s)\n"}
+,{"stream_name":"stdout","time":25946.524370296,"data":"    step 200/285 loss 2.4874 (357 s)\n"}
+,{"stream_name":"stdout","time":26121.037355254,"data":"epoch 48/200 train loss 2.4880 | train unguided w2 0.751 w4 0.862 | val loss 2.4905 unguided w1 0.624 w2 0.764 w4 0.868 | ema 2.4786 unguided w1 0.632 w2 0.769 w4 0.870 (best w2 ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.805 colour_g 0.942 colour_w4 0.892 bin 0.632 bin_g 0.930 bin_w4 0.785 pal 0.778 pal_g 0.950 pal_w4 0.887 test_w 0.767 | rendered bin 1895 pal 1890 | decoys 78002/100055 (best) lr 3.48e-05 | 531 s | GPU peak 11.5 GB | cgroup 29.90 GB (anon 6.81) main 4.95 workers 20.82 GB\n"}
+,{"stream_name":"stdout","time":26222.12979369,"data":"  epoch 49: fresh crops from 250 wells (waited 101 s)\n"}
+,{"stream_name":"stdout","time":26227.960544543,"data":"    step 0/285 loss 2.5659 (107 s)\n"}
+,{"stream_name":"stdout","time":26349.794967219,"data":"    step 100/285 loss 2.5097 (229 s)\n"}
+,{"stream_name":"stdout","time":26470.94821405,"data":"    step 200/285 loss 2.5104 (350 s)\n"}
+,{"stream_name":"stdout","time":26648.054596894,"data":"epoch 49/200 train loss 2.5096 | train unguided w2 0.752 w4 0.859 | val loss 2.4876 unguided w1 0.629 w2 0.768 w4 0.870 | ema 2.4776 unguided w1 0.634 w2 0.771 w4 0.871 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.811 colour_g 0.944 colour_w4 0.894 bin 0.637 bin_g 0.925 bin_w4 0.787 pal 0.776 pal_g 0.948 pal_w4 0.887 test_w 0.771 | rendered bin 1938 pal 1932 | decoys 79549/102090 (best) lr 3.28e-05 | 527 s | GPU peak 11.5 GB | cgroup 30.61 GB (anon 8.09) main 4.95 workers 22.11 GB\n"}
+,{"stream_name":"stdout","time":26738.006822496,"data":"  epoch 50: fresh crops from 250 wells (waited 90 s)\n"}
+,{"stream_name":"stdout","time":26743.140773536,"data":"    step 0/285 loss 2.4005 (95 s)\n"}
+,{"stream_name":"stdout","time":26865.719755929,"data":"    step 100/285 loss 2.5086 (218 s)\n"}
+,{"stream_name":"stdout","time":26989.309613919,"data":"    step 200/285 loss 2.5033 (341 s)\n"}
+,{"stream_name":"stdout","time":27165.261364208,"data":"epoch 50/200 train loss 2.5059 | train unguided w2 0.747 w4 0.855 | val loss 2.4848 unguided w1 0.630 w2 0.770 w4 0.871 | ema 2.4774 unguided w1 0.634 w2 0.770 w4 0.871 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.813 colour_g 0.944 colour_w4 0.895 bin 0.636 bin_g 0.930 bin_w4 0.787 pal 0.780 pal_g 0.948 pal_w4 0.889 test_w 0.773 | rendered bin 1975 pal 1976 | decoys 81187/104178 (best) lr 3.09e-05 | 517 s | GPU peak 11.5 GB | cgroup 30.42 GB (anon 7.59) main 4.95 workers 21.72 GB\n"}
+,{"stream_name":"stdout","time":27238.532449083,"data":"  epoch 51: fresh crops from 250 wells (waited 73 s)\n"}
+,{"stream_name":"stdout","time":27244.801817222,"data":"    step 0/285 loss 2.5311 (80 s)\n"}
+,{"stream_name":"stdout","time":27367.318268208,"data":"    step 100/285 loss 2.5169 (202 s)\n"}
+,{"stream_name":"stdout","time":27490.454958648,"data":"    step 200/285 loss 2.5330 (325 s)\n"}
+,{"stream_name":"stdout","time":27666.641515897,"data":"epoch 51/200 train loss 2.5320 | train unguided w2 0.738 w4 0.846 | val loss 2.4880 unguided w1 0.629 w2 0.768 w4 0.870 | ema 2.4766 unguided w1 0.634 w2 0.771 w4 0.872 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.809 colour_g 0.942 colour_w4 0.894 bin 0.639 bin_g 0.928 bin_w4 0.788 pal 0.777 pal_g 0.947 pal_w4 0.886 test_w 0.771 | rendered bin 2011 pal 2004 | decoys 82683/106077 lr 2.90e-05 | 501 s | GPU peak 11.5 GB | cgroup 30.29 GB (anon 7.83) main 4.95 workers 21.88 GB\n"}
+,{"stream_name":"stdout","time":27755.066689727,"data":"  epoch 52: fresh crops from 250 wells (waited 88 s)\n"}
+,{"stream_name":"stdout","time":27760.527295906,"data":"    step 0/285 loss 2.4380 (94 s)\n"}
+,{"stream_name":"stdout","time":27882.52351936,"data":"    step 100/285 loss 2.4814 (216 s)\n"}
+,{"stream_name":"stdout","time":28007.528498695,"data":"    step 200/285 loss 2.4800 (341 s)\n"}
+,{"stream_name":"stdout","time":28184.17303138,"data":"epoch 52/200 train loss 2.4758 | train unguided w2 0.772 w4 0.876 | val loss 2.4863 unguided w1 0.626 w2 0.765 w4 0.868 | ema 2.4732 unguided w1 0.636 w2 0.772 w4 0.873 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.808 colour_g 0.944 colour_w4 0.892 bin 0.632 bin_g 0.930 bin_w4 0.783 pal 0.774 pal_g 0.948 pal_w4 0.885 test_w 0.768 | rendered bin 2052 pal 2042 | decoys 84124/107918 lr 2.71e-05 | 517 s | GPU peak 11.5 GB | cgroup 28.80 GB (anon 7.73) main 4.95 workers 21.72 GB\n"}
+,{"stream_name":"stdout","time":28282.596318441,"data":"  epoch 53: fresh crops from 250 wells (waited 98 s)\n"}
+,{"stream_name":"stdout","time":28288.649981458,"data":"    step 0/285 loss 2.5538 (104 s)\n"}
+,{"stream_name":"stdout","time":28411.773302665,"data":"    step 100/285 loss 2.5145 (228 s)\n"}
+,{"stream_name":"stdout","time":28535.051438349,"data":"    step 200/285 loss 2.5210 (351 s)\n"}
+,{"stream_name":"stdout","time":28710.362318899,"data":"epoch 53/200 train loss 2.5207 | train unguided w2 0.734 w4 0.849 | val loss 2.4786 unguided w1 0.634 w2 0.771 w4 0.872 | ema 2.4752 unguided w1 0.634 w2 0.771 w4 0.871 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.815 colour_g 0.945 colour_w4 0.896 bin 0.638 bin_g 0.931 bin_w4 0.790 pal 0.778 pal_g 0.951 pal_w4 0.887 test_w 0.774 | rendered bin 2094 pal 2087 | decoys 85826/110148 (best) lr 2.52e-05 | 526 s | GPU peak 11.5 GB | cgroup 30.15 GB (anon 7.81) main 4.95 workers 21.82 GB\n"}
+,{"stream_name":"stdout","time":28794.765111525,"data":"  epoch 54: fresh crops from 250 wells (waited 84 s)\n"}
+,{"stream_name":"stdout","time":28800.064059775,"data":"    step 0/285 loss 2.4342 (90 s)\n"}
+,{"stream_name":"stdout","time":28922.745785589,"data":"    step 100/285 loss 2.4711 (212 s)\n"}
+,{"stream_name":"stdout","time":29046.326871515,"data":"    step 200/285 loss 2.4787 (336 s)\n"}
+,{"stream_name":"stdout","time":29221.934751383,"data":"epoch 54/200 train loss 2.4767 | train unguided w2 0.757 w4 0.868 | val loss 2.4853 unguided w1 0.632 w2 0.771 w4 0.872 | ema 2.4709 unguided w1 0.638 w2 0.775 w4 0.874 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.814 colour_g 0.945 colour_w4 0.896 bin 0.639 bin_g 0.929 bin_w4 0.790 pal 0.780 pal_g 0.952 pal_w4 0.889 test_w 0.774 | rendered bin 2131 pal 2124 | decoys 87373/112196 lr 2.35e-05 | 511 s | GPU peak 11.5 GB | cgroup 31.13 GB (anon 8.46) main 4.95 workers 22.60 GB\n"}
+,{"stream_name":"stdout","time":29289.694388898,"data":"  epoch 55: fresh crops from 250 wells (waited 68 s)\n"}
+,{"stream_name":"stdout","time":29295.300007632,"data":"    step 0/285 loss 2.4985 (73 s)\n"}
+,{"stream_name":"stdout","time":29416.384794048,"data":"    step 100/285 loss 2.4807 (194 s)\n"}
+,{"stream_name":"stdout","time":29538.2789144,"data":"    step 200/285 loss 2.4752 (316 s)\n"}
+,{"stream_name":"stdout","time":29715.081758896,"data":"epoch 55/200 train loss 2.4759 | train unguided w2 0.764 w4 0.871 | val loss 2.4773 unguided w1 0.635 w2 0.773 w4 0.873 | ema 2.4726 unguided w1 0.637 w2 0.774 w4 0.874 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.817 colour_g 0.946 colour_w4 0.897 bin 0.638 bin_g 0.934 bin_w4 0.790 pal 0.783 pal_g 0.953 pal_w4 0.890 test_w 0.776 | rendered bin 2168 pal 2165 | decoys 88814/114045 (best) lr 2.18e-05 | 493 s | GPU peak 11.5 GB | cgroup 29.41 GB (anon 8.17) main 4.95 workers 22.19 GB\n"}
+,{"stream_name":"stdout","time":29813.692442873,"data":"  epoch 56: fresh crops from 250 wells (waited 99 s)\n"}
+,{"stream_name":"stdout","time":29818.737289865,"data":"    step 0/285 loss 2.4419 (104 s)\n"}
+,{"stream_name":"stdout","time":29940.174919201,"data":"    step 100/285 loss 2.4875 (225 s)\n"}
+,{"stream_name":"stdout","time":30064.089630532,"data":"    step 200/285 loss 2.4956 (349 s)\n"}
+,{"stream_name":"stdout","time":30238.945807985,"data":"epoch 56/200 train loss 2.4951 | train unguided w2 0.761 w4 0.863 | val loss 2.4784 unguided w1 0.637 w2 0.773 w4 0.873 | ema 2.4719 unguided w1 0.638 w2 0.774 w4 0.873 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.817 colour_g 0.946 colour_w4 0.897 bin 0.641 bin_g 0.928 bin_w4 0.791 pal 0.781 pal_g 0.952 pal_w4 0.889 test_w 0.776 | rendered bin 2209 pal 2198 | decoys 90352/116077 lr 2.01e-05 | 524 s | GPU peak 11.5 GB | cgroup 30.58 GB (anon 7.04) main 4.95 workers 21.06 GB\n"}
+,{"stream_name":"stdout","time":30328.192041241,"data":"  epoch 57: fresh crops from 250 wells (waited 89 s)\n"}
+,{"stream_name":"stdout","time":30333.909816621,"data":"    step 0/285 loss 2.4078 (95 s)\n"}
+,{"stream_name":"stdout","time":30457.664485667,"data":"    step 100/285 loss 2.4671 (219 s)\n"}
+,{"stream_name":"stdout","time":30579.783842938,"data":"    step 200/285 loss 2.4759 (341 s)\n"}
+,{"stream_name":"stdout","time":30760.233435453,"data":"epoch 57/200 train loss 2.4757 | train unguided w2 0.763 w4 0.869 | val loss 2.4790 unguided w1 0.636 w2 0.775 w4 0.875 | ema 2.4706 unguided w1 0.638 w2 0.774 w4 0.874 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.820 colour_g 0.947 colour_w4 0.899 bin 0.644 bin_g 0.929 bin_w4 0.793 pal 0.779 pal_g 0.952 pal_w4 0.889 test_w 0.778 | rendered bin 2249 pal 2232 | decoys 91864/117990 lr 1.84e-05 | 521 s | GPU peak 11.5 GB | cgroup 27.34 GB (anon 9.15) main 4.95 workers 23.15 GB\n"}
+,{"stream_name":"stdout","time":30848.576035162,"data":"  epoch 58: fresh crops from 250 wells (waited 88 s)\n"}
+,{"stream_name":"stdout","time":30854.126010953,"data":"    step 0/285 loss 2.3989 (94 s)\n"}
+,{"stream_name":"stdout","time":30975.312597039,"data":"    step 100/285 loss 2.4740 (215 s)\n"}
+,{"stream_name":"stdout","time":31099.37906649,"data":"    step 200/285 loss 2.4646 (339 s)\n"}
+,{"stream_name":"stdout","time":31274.582775273,"data":"epoch 58/200 train loss 2.4687 | train unguided w2 0.768 w4 0.872 | val loss 2.4760 unguided w1 0.639 w2 0.777 w4 0.875 | ema 2.4694 unguided w1 0.639 w2 0.775 w4 0.875 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.820 colour_g 0.947 colour_w4 0.899 bin 0.648 bin_g 0.936 bin_w4 0.795 pal 0.782 pal_g 0.954 pal_w4 0.890 test_w 0.780 | rendered bin 2282 pal 2283 | decoys 93501/120025 (best) lr 1.68e-05 | 514 s | GPU peak 11.5 GB | cgroup 29.83 GB (anon 6.99) main 4.95 workers 21.14 GB\n"}
+,{"stream_name":"stdout","time":31354.047456784,"data":"  epoch 59: fresh crops from 250 wells (waited 79 s)\n"}
+,{"stream_name":"stdout","time":31359.638372162,"data":"    step 0/285 loss 2.4776 (85 s)\n"}
+,{"stream_name":"stdout","time":31483.45768942,"data":"    step 100/285 loss 2.4905 (209 s)\n"}
+,{"stream_name":"stdout","time":31605.781419091,"data":"    step 200/285 loss 2.4878 (331 s)\n"}
+,{"stream_name":"stdout","time":31781.8130901,"data":"epoch 59/200 train loss 2.4823 | train unguided w2 0.758 w4 0.863 | val loss 2.4807 unguided w1 0.633 w2 0.772 w4 0.872 | ema 2.4709 unguided w1 0.638 w2 0.774 w4 0.874 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.815 colour_g 0.947 colour_w4 0.896 bin 0.641 bin_g 0.934 bin_w4 0.791 pal 0.779 pal_g 0.951 pal_w4 0.887 test_w 0.775 | rendered bin 2311 pal 2321 | decoys 94946/121945 lr 1.53e-05 | 507 s | GPU peak 11.5 GB | cgroup 30.34 GB (anon 11.49) main 4.95 workers 25.50 GB\n"}
+,{"stream_name":"stdout","time":31863.340471595,"data":"  epoch 60: fresh crops from 250 wells (waited 82 s)\n"}
+,{"stream_name":"stdout","time":31869.010386911,"data":"    step 0/285 loss 2.5698 (87 s)\n"}
+,{"stream_name":"stdout","time":31995.008315591,"data":"    step 100/285 loss 2.5028 (213 s)\n"}
+,{"stream_name":"stdout","time":32116.453493838,"data":"    step 200/285 loss 2.4974 (335 s)\n"}
+,{"stream_name":"stdout","time":32295.316430994,"data":"epoch 60/200 train loss 2.4947 | train unguided w2 0.745 w4 0.857 | val loss 2.4741 unguided w1 0.638 w2 0.774 w4 0.874 | ema 2.4693 unguided w1 0.640 w2 0.776 w4 0.875 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.816 colour_g 0.948 colour_w4 0.898 bin 0.645 bin_g 0.937 bin_w4 0.794 pal 0.782 pal_g 0.953 pal_w4 0.891 test_w 0.777 | rendered bin 2344 pal 2360 | decoys 96504/124016 (best) lr 1.39e-05 | 513 s | GPU peak 11.5 GB | cgroup 29.49 GB (anon 9.24) main 4.95 workers 23.25 GB\n"}
+,{"stream_name":"stdout","time":32392.440573623,"data":"  epoch 61: fresh crops from 250 wells (waited 97 s)\n"}
+,{"stream_name":"stdout","time":32398.262527103,"data":"    step 0/285 loss 2.5364 (103 s)\n"}
+,{"stream_name":"stdout","time":32522.586012975,"data":"    step 100/285 loss 2.4753 (227 s)\n"}
+,{"stream_name":"stdout","time":32643.617490772,"data":"    step 200/285 loss 2.4732 (348 s)\n"}
+,{"stream_name":"stdout","time":32820.807196539,"data":"epoch 61/200 train loss 2.4657 | train unguided w2 0.779 w4 0.880 | val loss 2.4713 unguided w1 0.639 w2 0.776 w4 0.875 | ema 2.4683 unguided w1 0.639 w2 0.776 w4 0.875 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.819 colour_g 0.948 colour_w4 0.899 bin 0.643 bin_g 0.936 bin_w4 0.793 pal 0.782 pal_g 0.952 pal_w4 0.890 test_w 0.779 | rendered bin 2384 pal 2391 | decoys 97940/125922 (best) lr 1.24e-05 | 525 s | GPU peak 11.5 GB | cgroup 30.49 GB (anon 9.60) main 4.95 workers 23.63 GB\n"}
+,{"stream_name":"stdout","time":32939.473412243,"data":"  epoch 62: fresh crops from 250 wells (waited 119 s)\n"}
+,{"stream_name":"stdout","time":32945.063417705,"data":"    step 0/285 loss 2.4628 (124 s)\n"}
+,{"stream_name":"stdout","time":33067.16771522,"data":"    step 100/285 loss 2.4300 (246 s)\n"}
+,{"stream_name":"stdout","time":33189.896347539,"data":"    step 200/285 loss 2.4399 (369 s)\n"}
+,{"stream_name":"stdout","time":33364.104247121,"data":"epoch 62/200 train loss 2.4407 | train unguided w2 0.786 w4 0.886 | val loss 2.4739 unguided w1 0.638 w2 0.774 w4 0.874 | ema 2.4689 unguided w1 0.639 w2 0.776 w4 0.875 (best w2 ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.817 colour_g 0.949 colour_w4 0.898 bin 0.643 bin_g 0.937 bin_w4 0.792 pal 0.781 pal_g 0.954 pal_w4 0.889 test_w 0.777 | rendered bin 2445 pal 2429 | decoys 99691/128142 lr 1.10e-05 | 543 s | GPU peak 11.5 GB | cgroup 28.14 GB (anon 7.03) main 4.95 workers 21.14 GB\n"}
+,{"stream_name":"stdout","time":33453.785050759,"data":"  epoch 63: fresh crops from 250 wells (waited 90 s)\n"}
+,{"stream_name":"stdout","time":33459.465259217,"data":"    step 0/285 loss 2.5698 (95 s)\n"}
+,{"stream_name":"stdout","time":33581.96985763,"data":"    step 100/285 loss 2.4815 (218 s)\n"}
+,{"stream_name":"stdout","time":33704.099614772,"data":"    step 200/285 loss 2.4829 (340 s)\n"}
+,{"stream_name":"stdout","time":33883.430025088,"data":"epoch 63/200 train loss 2.4864 | train unguided w2 0.759 w4 0.866 | val loss 2.4718 unguided w1 0.636 w2 0.774 w4 0.874 | ema 2.4679 unguided w1 0.639 w2 0.776 w4 0.875 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.817 colour_g 0.947 colour_w4 0.898 bin 0.641 bin_g 0.935 bin_w4 0.793 pal 0.783 pal_g 0.953 pal_w4 0.892 test_w 0.777 | rendered bin 2472 pal 2468 | decoys 101244/130097 lr 9.74e-06 | 519 s | GPU peak 11.5 GB | cgroup 28.87 GB (anon 8.50) main 4.95 workers 22.54 GB\n"}
+,{"stream_name":"stdout","time":33974.2985546,"data":"  epoch 64: fresh crops from 250 wells (waited 91 s)\n"}
+,{"stream_name":"stdout","time":33980.009592895,"data":"    step 0/285 loss 2.5782 (97 s)\n"}
+,{"stream_name":"stdout","time":34104.057104445,"data":"    step 100/285 loss 2.4863 (221 s)\n"}
+,{"stream_name":"stdout","time":34226.272101804,"data":"    step 200/285 loss 2.4772 (343 s)\n"}
+,{"stream_name":"stdout","time":34400.882528335,"data":"epoch 64/200 train loss 2.4754 | train unguided w2 0.760 w4 0.865 | val loss 2.4710 unguided w1 0.640 w2 0.776 w4 0.874 | ema 2.4672 unguided w1 0.640 w2 0.776 w4 0.875 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.820 colour_g 0.948 colour_w4 0.899 bin 0.641 bin_g 0.934 bin_w4 0.789 pal 0.785 pal_g 0.954 pal_w4 0.891 test_w 0.779 | rendered bin 2507 pal 2511 | decoys 102754/132024 (best) lr 8.52e-06 | 517 s | GPU peak 11.5 GB | cgroup 29.85 GB (anon 7.03) main 4.95 workers 21.03 GB\n"}
+,{"stream_name":"stdout","time":34500.346305995,"data":"  epoch 65: fresh crops from 250 wells (waited 99 s)\n"}
+,{"stream_name":"stdout","time":34506.081260989,"data":"    step 0/285 loss 2.4458 (105 s)\n"}
+,{"stream_name":"stdout","time":34628.170865127,"data":"    step 100/285 loss 2.4786 (227 s)\n"}
+,{"stream_name":"stdout","time":34750.46312584,"data":"    step 200/285 loss 2.4672 (350 s)\n"}
+,{"stream_name":"stdout","time":34933.955749493,"data":"epoch 65/200 train loss 2.4686 | train unguided w2 0.766 w4 0.872 | val loss 2.4703 unguided w1 0.641 w2 0.777 w4 0.875 | ema 2.4672 unguided w1 0.640 w2 0.776 w4 0.875 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.821 colour_g 0.949 colour_w4 0.900 bin 0.643 bin_g 0.936 bin_w4 0.792 pal 0.781 pal_g 0.953 pal_w4 0.889 test_w 0.780 | rendered bin 2550 pal 2548 | decoys 104416/134168 (best) lr 7.38e-06 | 533 s | GPU peak 11.5 GB | cgroup 28.46 GB (anon 12.14) main 4.95 workers 26.20 GB\n"}
+,{"stream_name":"stdout","time":35009.9228619,"data":"  epoch 66: fresh crops from 250 wells (waited 76 s)\n"}
+,{"stream_name":"stdout","time":35015.900870682,"data":"    step 0/285 loss 2.5123 (82 s)\n"}
+,{"stream_name":"stdout","time":35136.54750498,"data":"    step 100/285 loss 2.5075 (203 s)\n"}
+,{"stream_name":"stdout","time":35259.986766175,"data":"    step 200/285 loss 2.5075 (326 s)\n"}
+,{"stream_name":"stdout","time":35439.698182806,"data":"epoch 66/200 train loss 2.5081 | train unguided w2 0.746 w4 0.855 | val loss 2.4690 unguided w1 0.639 w2 0.775 w4 0.874 | ema 2.4663 unguided w1 0.641 w2 0.777 w4 0.875 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.819 colour_g 0.949 colour_w4 0.898 bin 0.644 bin_g 0.938 bin_w4 0.792 pal 0.782 pal_g 0.953 pal_w4 0.890 test_w 0.778 | rendered bin 2596 pal 2592 | decoys 105955/136149 (best) lr 6.34e-06 | 505 s | GPU peak 11.5 GB | cgroup 29.86 GB (anon 12.21) main 4.95 workers 26.22 GB\n"}
+,{"stream_name":"stdout","time":35519.02464676,"data":"  epoch 67: fresh crops from 250 wells (waited 79 s)\n"}
+,{"stream_name":"stdout","time":35524.438261883,"data":"    step 0/285 loss 2.6842 (85 s)\n"}
+,{"stream_name":"stdout","time":35646.945821817,"data":"    step 100/285 loss 2.4942 (207 s)\n"}
+,{"stream_name":"stdout","time":35769.32517364,"data":"    step 200/285 loss 2.4986 (330 s)\n"}
+,{"stream_name":"stdout","time":35944.495521663,"data":"epoch 67/200 train loss 2.5000 | train unguided w2 0.761 w4 0.864 | val loss 2.4722 unguided w1 0.638 w2 0.774 w4 0.873 | ema 2.4658 unguided w1 0.641 w2 0.777 w4 0.875 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.818 colour_g 0.949 colour_w4 0.898 bin 0.642 bin_g 0.936 bin_w4 0.791 pal 0.779 pal_g 0.953 pal_w4 0.889 test_w 0.777 | rendered bin 2639 pal 2635 | decoys 107455/138065 lr 5.37e-06 | 504 s | GPU peak 11.5 GB | cgroup 30.48 GB (anon 8.33) main 4.95 workers 22.34 GB\n"}
+,{"stream_name":"stdout","time":36054.061742294,"data":"  epoch 68: fresh crops from 250 wells (waited 110 s)\n"}
+,{"stream_name":"stdout","time":36059.23960279,"data":"    step 0/285 loss 2.3560 (115 s)\n"}
+,{"stream_name":"stdout","time":36181.270644705,"data":"    step 100/285 loss 2.4490 (237 s)\n"}
+,{"stream_name":"stdout","time":36304.97332471,"data":"    step 200/285 loss 2.4407 (360 s)\n"}
+,{"stream_name":"stdout","time":36479.488566569,"data":"epoch 68/200 train loss 2.4440 | train unguided w2 0.784 w4 0.887 | val loss 2.4685 unguided w1 0.641 w2 0.777 w4 0.876 | ema 2.4655 unguided w1 0.641 w2 0.778 w4 0.876 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.820 colour_g 0.949 colour_w4 0.900 bin 0.647 bin_g 0.937 bin_w4 0.794 pal 0.784 pal_g 0.953 pal_w4 0.892 test_w 0.780 | rendered bin 2677 pal 2688 | decoys 109013/140079 (best) lr 4.44e-06 | 534 s | GPU peak 11.5 GB | cgroup 30.75 GB (anon 11.73) main 4.95 workers 25.72 GB\n"}
+,{"stream_name":"stdout","time":36559.078384467,"data":"  epoch 69: fresh crops from 250 wells (waited 80 s)\n"}
+,{"stream_name":"stdout","time":36564.370078362,"data":"    step 0/285 loss 2.3947 (85 s)\n"}
+,{"stream_name":"stdout","time":36687.020284833,"data":"    step 100/285 loss 2.4647 (207 s)\n"}
+,{"stream_name":"stdout","time":36809.685115305,"data":"    step 200/285 loss 2.4602 (330 s)\n"}
+,{"stream_name":"stdout","time":36983.686720563,"data":"epoch 69/200 train loss 2.4635 | train unguided w2 0.775 w4 0.878 | val loss 2.4706 unguided w1 0.639 w2 0.776 w4 0.875 | ema 2.4659 unguided w1 0.641 w2 0.777 w4 0.876 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.819 colour_g 0.949 colour_w4 0.899 bin 0.643 bin_g 0.936 bin_w4 0.794 pal 0.782 pal_g 0.953 pal_w4 0.890 test_w 0.779 | rendered bin 2716 pal 2708 | decoys 110615/142109 lr 3.63e-06 | 504 s | GPU peak 11.5 GB | cgroup 28.12 GB (anon 7.89) main 4.95 workers 21.89 GB\n"}
+,{"stream_name":"stdout","time":37086.240359959,"data":"  epoch 70: fresh crops from 250 wells (waited 103 s)\n"}
+,{"stream_name":"stdout","time":37092.296425775,"data":"    step 0/285 loss 2.5172 (109 s)\n"}
+,{"stream_name":"stdout","time":37212.93644184,"data":"    step 100/285 loss 2.4511 (229 s)\n"}
+,{"stream_name":"stdout","time":37337.04341416,"data":"    step 200/285 loss 2.4499 (353 s)\n"}
+,{"stream_name":"stdout","time":37515.636571787,"data":"epoch 70/200 train loss 2.4542 | train unguided w2 0.779 w4 0.878 | val loss 2.4688 unguided w1 0.639 w2 0.775 w4 0.875 | ema 2.4658 unguided w1 0.641 w2 0.777 w4 0.875 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.820 colour_g 0.949 colour_w4 0.900 bin 0.639 bin_g 0.935 bin_w4 0.789 pal 0.784 pal_g 0.953 pal_w4 0.890 test_w 0.779 | rendered bin 2770 pal 2745 | decoys 112211/144090 lr 2.88e-06 | 532 s | GPU peak 11.5 GB | cgroup 28.79 GB (anon 8.14) main 4.95 workers 22.16 GB\n"}
+,{"stream_name":"stdout","time":37617.923225448,"data":"  epoch 71: fresh crops from 250 wells (waited 102 s)\n"}
+,{"stream_name":"stdout","time":37623.793692331,"data":"    step 0/285 loss 2.3484 (108 s)\n"}
+,{"stream_name":"stdout","time":37745.081382018,"data":"    step 100/285 loss 2.4902 (229 s)\n"}
+,{"stream_name":"stdout","time":37870.33787725,"data":"    step 200/285 loss 2.4854 (355 s)\n"}
+,{"stream_name":"stdout","time":38047.830461313,"data":"epoch 71/200 train loss 2.4852 | train unguided w2 0.758 w4 0.863 | val loss 2.4676 unguided w1 0.641 w2 0.777 w4 0.876 | ema 2.4649 unguided w1 0.641 w2 0.777 w4 0.876 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.821 colour_g 0.949 colour_w4 0.900 bin 0.643 bin_g 0.938 bin_w4 0.792 pal 0.784 pal_g 0.954 pal_w4 0.891 test_w 0.780 | rendered bin 2811 pal 2781 | decoys 113952/146332 (best) lr 2.20e-06 | 532 s | GPU peak 11.5 GB | cgroup 31.23 GB (anon 7.47) main 4.95 workers 21.49 GB\n"}
+,{"stream_name":"stdout","time":38140.244342977,"data":"  epoch 72: fresh crops from 250 wells (waited 92 s)\n"}
+,{"stream_name":"stdout","time":38146.031244564,"data":"    step 0/285 loss 2.4840 (98 s)\n"}
+,{"stream_name":"stdout","time":38267.627450566,"data":"    step 100/285 loss 2.4623 (220 s)\n"}
+,{"stream_name":"stdout","time":38391.377914707,"data":"    step 200/285 loss 2.4577 (343 s)\n"}
+,{"stream_name":"stdout","time":38571.180005014,"data":"epoch 72/200 train loss 2.4586 | train unguided w2 0.772 w4 0.875 | val loss 2.4674 unguided w1 0.641 w2 0.778 w4 0.876 | ema 2.4643 unguided w1 0.641 w2 0.778 w4 0.876 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.822 colour_g 0.949 colour_w4 0.900 bin 0.643 bin_g 0.937 bin_w4 0.792 pal 0.784 pal_g 0.954 pal_w4 0.891 test_w 0.781 | rendered bin 2856 pal 2814 | decoys 115499/148336 (best) lr 1.63e-06 | 523 s | GPU peak 11.5 GB | cgroup 29.29 GB (anon 9.06) main 4.95 workers 23.05 GB\n"}
+,{"stream_name":"stdout","time":38610.028691649,"data":"  epoch 73: fresh crops from 250 wells (waited 39 s)\n"}
+,{"stream_name":"stdout","time":38615.833664547,"data":"    step 0/285 loss 2.5052 (45 s)\n"}
+,{"stream_name":"stdout","time":38738.570150653,"data":"    step 100/285 loss 2.5086 (167 s)\n"}
+,{"stream_name":"stdout","time":38860.54480301,"data":"    step 200/285 loss 2.5000 (289 s)\n"}
+,{"stream_name":"stdout","time":39036.171349012,"data":"epoch 73/200 train loss 2.5006 | train unguided w2 0.748 w4 0.856 | val loss 2.4660 unguided w1 0.643 w2 0.778 w4 0.876 | ema 2.4644 unguided w1 0.642 w2 0.778 w4 0.876 (best w2 ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.823 colour_g 0.949 colour_w4 0.901 bin 0.645 bin_g 0.938 bin_w4 0.793 pal 0.784 pal_g 0.954 pal_w4 0.891 test_w 0.781 | rendered bin 2890 pal 2845 | decoys 116907/150165 (best) lr 1.18e-06 | 465 s | GPU peak 11.5 GB | cgroup 28.04 GB (anon 7.00) main 4.95 workers 21.02 GB\n"}
+,{"stream_name":"stdout","time":39135.872310439,"data":"  epoch 74: fresh crops from 250 wells (waited 100 s)\n"}
+,{"stream_name":"stdout","time":39141.030197969,"data":"    step 0/285 loss 2.7335 (105 s)\n"}
+,{"stream_name":"stdout","time":39264.391329473,"data":"    step 100/285 loss 2.4804 (228 s)\n"}
+,{"stream_name":"stdout","time":39388.724726994,"data":"    step 200/285 loss 2.4737 (353 s)\n"}
+,{"stream_name":"stdout","time":39566.063933139,"data":"epoch 74/200 train loss 2.4703 | train unguided w2 0.766 w4 0.872 | val loss 2.4659 unguided w1 0.642 w2 0.778 w4 0.876 | ema 2.4639 unguided w1 0.642 w2 0.777 w4 0.876 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.822 colour_g 0.950 colour_w4 0.900 bin 0.646 bin_g 0.938 bin_w4 0.794 pal 0.783 pal_g 0.954 pal_w4 0.890 test_w 0.781 | rendered bin 2924 pal 2897 | decoys 118420/152141 (best) lr 7.64e-07 | 529 s | GPU peak 11.5 GB | cgroup 30.74 GB (anon 7.75) main 4.95 workers 21.76 GB\n"}
+,{"stream_name":"stdout","time":39675.673618966,"data":"  epoch 75: fresh crops from 250 wells (waited 110 s)\n"}
+,{"stream_name":"stdout","time":39681.327021952,"data":"    step 0/285 loss 2.3539 (115 s)\n"}
+,{"stream_name":"stdout","time":39804.133974698,"data":"    step 100/285 loss 2.4691 (238 s)\n"}
+,{"stream_name":"stdout","time":39925.435140952,"data":"    step 200/285 loss 2.4721 (359 s)\n"}
+,{"stream_name":"stdout","time":40102.116148818,"data":"epoch 75/200 train loss 2.4665 | train unguided w2 0.770 w4 0.871 | val loss 2.4660 unguided w1 0.643 w2 0.779 w4 0.877 | ema 2.4638 unguided w1 0.643 w2 0.778 w4 0.876 (best w2 ema) (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.822 colour_g 0.949 colour_w4 0.901 bin 0.646 bin_g 0.937 bin_w4 0.795 pal 0.784 pal_g 0.954 pal_w4 0.891 test_w 0.782 | rendered bin 2970 pal 2933 | decoys 120193/154420 lr 4.34e-07 | 536 s | GPU peak 11.5 GB | cgroup 31.33 GB (anon 8.07) main 4.95 workers 22.12 GB\n"}
+,{"stream_name":"stdout","time":40170.56529944,"data":"  epoch 76: fresh crops from 250 wells (waited 68 s)\n"}
+,{"stream_name":"stdout","time":40175.827908478,"data":"    step 0/285 loss 2.5325 (74 s)\n"}
+,{"stream_name":"stdout","time":40298.095614024,"data":"    step 100/285 loss 2.4782 (196 s)\n"}
+,{"stream_name":"stdout","time":40420.618649626,"data":"    step 200/285 loss 2.4813 (318 s)\n"}
+,{"stream_name":"stdout","time":40596.074611279,"data":"epoch 76/200 train loss 2.4825 | train unguided w2 0.759 w4 0.863 | val loss 2.4659 unguided w1 0.643 w2 0.779 w4 0.877 | ema 2.4639 unguided w1 0.642 w2 0.778 w4 0.876 | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.823 colour_g 0.949 colour_w4 0.901 bin 0.646 bin_g 0.937 bin_w4 0.795 pal 0.784 pal_g 0.954 pal_w4 0.891 test_w 0.782 | rendered bin 3007 pal 2967 | decoys 121754/156428 (best) lr 2.12e-07 | 494 s | GPU peak 11.5 GB | cgroup 29.11 GB (anon 8.24) main 4.95 workers 22.26 GB\n"}
+,{"stream_name":"stdout","time":40670.032875649,"data":"  epoch 77: fresh crops from 250 wells (waited 74 s)\n"}
+,{"stream_name":"stdout","time":40676.026510456,"data":"    step 0/285 loss 2.5756 (80 s)\n"}
+,{"stream_name":"stdout","time":40803.304256131,"data":"    step 100/285 loss 2.4640 (207 s)\n"}
+,{"stream_name":"stdout","time":40925.022938852,"data":"    step 200/285 loss 2.4722 (329 s)\n"}
+,{"stream_name":"stdout","time":41100.55316597,"data":"epoch 77/200 train loss 2.4702 | train unguided w2 0.767 w4 0.869 | val loss 2.4654 unguided w1 0.643 w2 0.778 w4 0.876 | ema 2.4633 unguided w1 0.643 w2 0.778 w4 0.876 (best ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.822 colour_g 0.949 colour_w4 0.901 bin 0.646 bin_g 0.937 bin_w4 0.794 pal 0.784 pal_g 0.954 pal_w4 0.891 test_w 0.781 | rendered bin 3044 pal 2997 | decoys 123099/158105 (best) lr 6.75e-08 | 504 s | GPU peak 11.5 GB | cgroup 29.41 GB (anon 8.91) main 4.95 workers 22.92 GB\n"}
+,{"stream_name":"stdout","time":41219.288076823,"data":"  epoch 78: fresh crops from 250 wells (waited 119 s)\n"}
+,{"stream_name":"stdout","time":41225.151583399,"data":"    step 0/285 loss 2.3976 (125 s)\n"}
+,{"stream_name":"stdout","time":41348.926580552,"data":"    step 100/285 loss 2.4811 (248 s)\n"}
+,{"stream_name":"stdout","time":41469.963767782,"data":"    step 200/285 loss 2.4855 (369 s)\n"}
+,{"stream_name":"stdout","time":41645.863156951,"data":"epoch 78/200 train loss 2.4820 | train unguided w2 0.767 w4 0.868 | val loss 2.4658 unguided w1 0.643 w2 0.779 w4 0.877 | ema 2.4636 unguided w1 0.643 w2 0.779 w4 0.876 (best w2 ema) | RAW unguided within2px by kind (_g = guided rows w2, _w4 = within4px) colour 0.823 colour_g 0.949 colour_w4 0.901 bin 0.646 bin_g 0.937 bin_w4 0.794 pal 0.784 pal_g 0.954 pal_w4 0.891 test_w 0.782 | rendered bin 3081 pal 3030 | decoys 124824/160374 lr 5.01e-09 | 545 s | GPU peak 11.5 GB | cgroup 30.05 GB (anon 7.62) main 4.95 workers 21.64 GB\n"}
+,{"stream_name":"stdout","time":41645.8646544,"data":"WARNING time guard: training stopped after epoch 78/200\n"}
+,{"stream_name":"stdout","time":41645.865744263,"data":"[E7-mem] slopes GB/epoch (from epoch 2): cg -0.000, cg_anon -0.005, main_anon +0.000, workers_anon -0.005\n"}
+,{"stream_name":"stdout","time":41701.122328866,"data":"[DONOR] inference weights: best.pth (epoch 77, val loss 2.4654)\n"}
+,{"stream_name":"stdout","time":41702.66247318,"data":"[DONOR] training done at 11.58 h\n"}
+,{"stream_name":"stdout","time":41703.180402841,"data":"[OPT] state.pth keys ['best_ema', 'best_loss', 'bs', 'ema', 'epoch', 'epochs', 'model', 'opt', 'scaler', 'sched', 'steps_per_epoch'] epoch 78 of 200\n"}
+,{"stream_name":"stdout","time":41703.275443987,"data":"[OPT] optimizer state loads\n"}
+,{"stream_name":"stdout","time":41703.277352106,"data":"[OPT] done: 78 epochs, mean epoch 515 s, train 11.57 h\n"}
+,{"stream_name":"stderr","time":41710.743077925,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":41710.743119204,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":41710.975062617,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":41710.975101476,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":41712.199458282,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":41712.3376957,"data":"[NbConvertApp] Writing 243001 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":41714.91226419,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":41716.014807564,"data":"[NbConvertApp] Writing 955832 bytes to __results__.html\n"}
+]

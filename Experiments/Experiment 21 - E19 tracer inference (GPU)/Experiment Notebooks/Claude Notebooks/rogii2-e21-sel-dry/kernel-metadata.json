@@ -1,0 +1,19 @@
+{
+ "id": "foysalemonshanto/rogii2-e21-sel-dry",
+ "title": "rogii2-e21-sel-dry",
+ "code_file": "rogii2-e21-sel-dry.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "foysalemonshanto/rogii2-e19-train"
+ ],
+ "machine_shape": "NvidiaTeslaT4"
+}
