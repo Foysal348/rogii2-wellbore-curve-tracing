@@ -1,0 +1,18 @@
+{
+ "id": "hosen42/rogii2-e14-cand-k1",
+ "title": "rogii2-e14-cand-k1",
+ "code_file": "rogii2-e14-cand-k1.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "foysalemonshanto/rogii2-e7-full"
+ ]
+}
