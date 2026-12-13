@@ -55,7 +55,9 @@ Local CV from E7 on = 90 E5 val wells (60 b12 + 30 b11), well mean.
 | 2026-12-03 | E7 full run + final decoder | 0.646 | 0.6463 |
 | 2026-12-03 | E9 A1 (teammate c5 filter) | 0.741 | 0.6830 |
 | 2026-12-03 | E9 B (filter retrained on our wells) | 0.732 | 0.6942 |
-| 2026-12-05 | E10 sel_win m0.05 on E9-B | 0.746 | **0.7221** |
+| 2026-12-05 | E10 sel_win m0.05 on E9-B | 0.746 | 0.7221 |
+| 2026-12-06 | E14 mix: E7-CRB + E11-FIN selector (Foysal) | 0.7555 | **0.7355** |
+| 2026-12-13 | E22 K3E (best of 5 E22 policies) | 0.7552 | 0.7348 |
 
 Decoder changes: local ≈ LB. Filter: local overestimates LB by ~0.04–0.06.
 
@@ -75,6 +77,7 @@ Decoder changes: local ≈ LB. Filter: local overestimates LB by ~0.04–0.06.
 | 19 | Conditioned per-curve tracer (GPU) | 2026-12-07/08 | v2 full run running (v1 cancelled: no stop inside an epoch) | ep16 unguided within-2px 0.732 | — | split_v1 from here; no old artefacts |
 | 20 | Readout oracle (CPU) | 2026-12-08 | done (v4, 304 wells; v3 cancelled) | gate PASS; top5 best, S4 0.885 / 0.883 | — | dp_l1 worst even on clean data |
 | 21 | E19 tracer inference (GPU) | 2026-12-08 | built; CPU smoke PASS; decoder + readout chosen on SEL (`e21-sel`) before DEV/CONFIRM (`e21-infer`) | oracle top5_cut 1.000 | — | old E6_FINAL was tuned on old maps + DEV: replaced by a SEL grid |
+| 22 | Embedding + multi-source selector on E7 (CPU) | 2026-12-13 | done; 5 test shards 1000/1000, FAILED 0; 5 LB submits | K3E 0.7552, CRE0 0.7566 | K3E 0.7348 | Old path (user OK). Threshold 0 gives +0.008 on LB; E15 embedding only +0.0014; nothing beats 0.7355 |
 
 ## Known baselines (from AGENTS.md)
 - Official U-Net + skeleton linking baseline ≈ 0.42 public (one training batch). More batches help.

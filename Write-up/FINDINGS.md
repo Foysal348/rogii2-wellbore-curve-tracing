@@ -148,7 +148,13 @@ LightGBM regressor of S_FIN − S_CRB per 1600-row window on label-free features
 | 2026-12-03 | E7 full run + final decoder | 0.646 | 0.6463 |
 | 2026-12-03 | E9 A1 (teammate c5 filter) | 0.741 | 0.6830 |
 | 2026-12-03 | E9 B (filter retrained on our wells) | 0.732 | 0.6942 |
-| 2026-12-05 | E10 sel_win m0.05 on E9-B | 0.746 | **0.7221** |
+| 2026-12-05 | E10 sel_win m0.05 on E9-B | 0.746 | 0.7221 |
+| 2026-12-06 | E14 mix: E7-CRB + E11-FIN selector (Foysal) | 0.7555 | **0.7355** |
+| 2026-12-13 | E22 K3E: FIN/CRE/CRR selector thr 0 | 0.7552 (CONF 0.7214) | 0.7348 |
+| 2026-12-13 | E22 K3: FIN/CR/CRR selector thr 0 | 0.7519 (DEV 0.7890, CONF 0.7147) | 0.7334 |
+| 2026-12-13 | E22 K4: FIN/CR/CRR/CRE selector thr 0 | 0.7536 | 0.7318 |
+| 2026-12-13 | E22 CRE0: FIN/CRE selector thr 0 | 0.7566 (DEV 0.7951, CONF 0.7182) | 0.7304 |
+| 2026-12-13 | E22 CRE: FIN/CRE selector m0.05 | 0.7504 (DEV 0.7879, CONF 0.7130) | 0.7224 |
 
 ## Lessons (E5–E9, 2026-12-03)
 - Save probability maps from every GPU run (val and test): E8, E9 and the E6 re-scoring were only possible because of them.
@@ -192,3 +198,14 @@ LightGBM regressor of S_FIN − S_CRB per 1600-row window on label-free features
 - Decode of 40 configs took ~6.6 h (planning error: estimate 1.5–2 h from 3 wells). MIN_TRACK only filters at the end (e3_decoder.py:241), so 40 decodes could have been 10. Tracer phase reached only **19 wells**.
 - B) on 19 wells: tracer best (top5~32) 0.6208 vs baseline 0.6213 (**−0.0005**). Tracer on **GT guides 0.9970** (top5 / argmax), 0.9648 (top5@0.08).
 - **Conclusion: the E19 tracer is near the ceiling when the guide is right; the E3 guide decoder costs +0.38.** Guide/curve finding is the bottleneck, not the tracer. (19 wells: direction is clear, size not exact.)
+
+## E22: embedding + multi-source window selector on E7 maps (2026-12-13, CPU, old path, user OK)
+- Sources per 1600-row window: FIN (E7), CR, CRR (prob ridge), CRE (colour_rows + E15 embedding, emb_w 40 / veto 1.0 / r 2).
+  One LightGBM selector per source; the k-way rule picks the lowest predicted S_FIN − S_source, FIN if > thr.
+- 5 LB submissions. Best K3E **0.7348**; none beats 0.7355 (E14 mix).
+- **Threshold 0 (more FIN windows) gives the LB gain, the embedding almost none:**
+  - CRE m0.05 0.7224 → CRE0 0.7304 (+0.008);
+  - K3 0.7334 → K3E 0.7348 (+0.0014).
+- Val ranked CRE0 first (0.7566); LB ranked it 4th. Local − LB = 0.016–0.028.
+- Details: `Experiments/Experiment 22 - Embedding + multi-source selector on E7 (CPU)/README.md`.
+
