@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-surro-smoke (CPU, owner hosen42)
+- experiment: E23 Phase 1, stand-in for the 83 unreleased feature columns (profile 66-120, links 0-27).
+- what changes: nothing in the author's modules. One LightGBM regressor per missing column, then the author's decide() with real, surrogate, mean and zero columns.
+- proven source (file:line): STAGE_MAP.md sections 2 and 3 (producer table); x_editors/editor.py:193 requires 121 profile columns.
+- measured vs guessed: the LightGBM settings (63 leaves, 160 rounds, lr 0.12) are a guess; the result is measured on held-out test wells.
+- leakage check: test wells only, no labels; fit and check wells are disjoint by well ID.
+- open gaps: agreement with the real decisions is measured, not the effect on Curve-PQ.
+- smoke / local test: e23_fill.py tested locally on made-up windows; this run is the Kaggle smoke test (12 fit + 4 check wells).
+- expected run time: 5-10 min (smoke), about 1 h (full, estimate from 83 fits on 4 cores).
+- success criteria: no failed wells, report written.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phases 1-2). CPU only, no submission.

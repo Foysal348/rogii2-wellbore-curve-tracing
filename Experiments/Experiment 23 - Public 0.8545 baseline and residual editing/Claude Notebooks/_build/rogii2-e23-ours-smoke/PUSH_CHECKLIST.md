@@ -1,0 +1,12 @@
+# PUSH_CHECKLIST: rogii2-e23-ours-smoke (CPU, owner hosen42)
+- experiment: E23 Phase 2-3, our own candidate curves on the 32 development wells (smoke: 2 smallest wells + 2 control wells).
+- what changes: nothing in our networks, decoders or filters; only the list of wells.
+- proven source (file:line): predict() of the E7 and E15 notebooks, save_emb() of E15 (cell 6, line 425), job() of e22_test_src.py:132-156, filter models from rogii2-e22-test-k1.
+- measured vs guessed: no new numbers; all settings as in E22.
+- leakage check: E7 and E15 were trained on b01-b11. The E22 filters were fitted on our 90 validation wells; none of the 32 wells is among them.
+- open gaps: none known. Version 2 adds E11 (donor network, best.pth) and the window selectors of E22 and the E14 mix (selector_MIX.txt, refitted on the same 90 wells with the same settings).
+- smoke / local test: version 1 (E7 + E15) passed: control maps 99.3-99.8 % identical, maximum difference 4 of 255, 0 failed. This run checks the E11 part. The maps of the 2 control wells must equal the stored val_prob maps (CPU float32 against GPU fp16: differences of 1-2 grey levels are possible).
+- expected run time: about 45 min on CPU (estimate: 3 small wells, E11 is slower than E7).
+- success criteria: 0 failed wells, control maps equal up to rounding.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phases 2-3). CPU only, no submission. Uses old E7 / E15 artefacts, as the user asked for "our existing curve candidates" (O3).
+- update: the first try stopped because the donor config writes next to its source (read-only input folder); the donor folder is now copied to /tmp first.

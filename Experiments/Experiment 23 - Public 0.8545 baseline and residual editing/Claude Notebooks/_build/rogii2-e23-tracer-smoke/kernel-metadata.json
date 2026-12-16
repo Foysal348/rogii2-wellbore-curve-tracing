@@ -1,0 +1,22 @@
+{
+ "id": "hosen42/rogii2-e23-tracer-smoke",
+ "title": "rogii2-e23-tracer-smoke",
+ "code_file": "rogii2-e23-tracer-smoke.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "kernel_sources": [
+  "foysalemonshanto/rogii2-e19-train",
+  "hosen42/rogii2-e23-pub8545"
+ ],
+ "competition_sources": [],
+ "model_sources": [],
+ "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66"
+}

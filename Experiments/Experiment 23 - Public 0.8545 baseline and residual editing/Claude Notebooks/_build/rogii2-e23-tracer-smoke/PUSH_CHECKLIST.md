@@ -1,0 +1,12 @@
+# PUSH_CHECKLIST: rogii2-e23-tracer-smoke (CPU, owner hosen42)
+- experiment: E23 Phase 3 (O4), E19 tracer guided by the public baseline curves (smoke: test well 003bf3a0, 5 curves).
+- what changes: guides = public baseline curves instead of our E3 chains; one readout (top5) is stored per row with its peak probability.
+- proven source (file:line): e21_tracer.py trace_well() steps 3-4; E19 adapters from build_e19.py (5-channel stem, 2-channel head); weights best_w2_ema.pth of rogii2-e19-train.
+- measured vs guessed: no new numbers. Crop step 448, window 512 and top5 as in E21.
+- leakage check: the smoke well is a test well, no labels read. E19 was trained on split_v1 TRAIN only, so the 32 development wells are clean for it.
+- open gaps: GPU throughput is not measured yet; this run gives the CPU cost and checks the code path.
+- smoke / local test: this run.
+- expected run time: about 10 min on CPU (estimate: 165 crops at 2-3 s each).
+- success criteria: 0 failed, most traced points within 4 px of their guide.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 3 O4). CPU only; the GPU run waits for the user's answer. No submission.
+- update: the first try stopped because the donor config writes next to its source (read-only input folder); the donor folder is now copied to /tmp first.

@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-export (CPU, owner hosen42)
+- experiment: E23 Phase 1, export of the public candidate bank and every decision stage (all 1,000 test wells).
+- what changes: nothing in the author's modules; the trace repeats Ensemble.decide and adds the intermediate sets.
+- proven source (file:line): author's infer.py (editors.bin), functions decide and decode.
+- measured vs guessed: no tuned numbers.
+- leakage check: test wells only, no labels read.
+- open gaps: none known.
+- smoke / local test: rogii2-e23-export-smoke, 6 of 6 wells reproduce the author's final row hash, 0 failed.
+- expected run time: about 1 h (the published run needs 55 min for the same decisions and geometry).
+- success criteria: 1,000 of 1,000 hash ok, 0 failed.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1 items 1 and 3). CPU only, no submission.

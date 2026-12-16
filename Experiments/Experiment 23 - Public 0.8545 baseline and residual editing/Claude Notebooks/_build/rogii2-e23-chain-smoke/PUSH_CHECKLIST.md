@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-smoke (CPU, owner hosen42)
+- experiment: E23 Phase 1, detector chain from the TIFF to the author's capture format, one test well (006edb3a, RGB, 9 windows), run twice: float32 and emulated float16.
+- what changes: nothing in the author's modules; our adapter replaces their private manifests and calls their functions stage by stage.
+- proven source (file:line): work/pub8545/STAGE_MAP.md sections 1, 2 and 5 (file:line of every function and key).
+- measured vs guessed: which readers the author averaged and the native-2000.pt mapping are inferred; this run measures both.
+- leakage check: test well only, no labels read.
+- open gaps: 83 feature columns have no released code; they are 0 here and come from the published capture in the check.
+- smoke / local test: version 1 ran on 0122b4c7 in 9.2 min; published capture + our stage 11 gave the exact final hash.
+- expected run time: about 15 min (9.2 min measured for 17 windows; this well has 9, two passes).
+- success criteria: every stage exits 0; published capture + our stage 11 reproduces the author's final row hash.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1 items 3 and 5). CPU only, no submission.

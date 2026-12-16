@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-export-smoke (CPU, owner hosen42)
+- experiment: E23 Phase 1, export of the public candidate bank and every decision stage (smoke: 6 test wells).
+- what changes: nothing in the author's modules; the trace repeats Ensemble.decide and adds the intermediate sets.
+- proven source (file:line): author's infer.py (editors.bin), functions decide and decode.
+- measured vs guessed: no tuned numbers.
+- leakage check: test wells only, no labels read.
+- open gaps: none known.
+- smoke / local test: syntax check only; this run is the smoke test (third-party code is not run locally).
+- expected run time: about 5 min (6 wells plus setup).
+- success criteria: hash ok 6 of 6, inventory.json lists the 12 checkpoints.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1 items 1 and 3). CPU only, no submission.
