@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-verify (CPU, owner hosen42)
+- experiment: E23 Phase 1, does our chain reproduce the published captures when it starts from T4 maps and views? Three test wells: 0122b4c7 ('1'), 0176a9bf ('P'), 006edb3a (RGB).
+- what changes: maps and views come from rogii2-e23-chain-gpu (T4, float16 autocast) instead of the CPU.
+- proven source (file:line): work/pub8545/STAGE_MAP.md section 5; stages 6-11 reproduced on two wells in rogii2-e23-chain-smoke.
+- measured vs guessed: nothing is tuned; every key is compared with the published capture, differences are printed as they are.
+- leakage check: test wells, no labels exist.
+- open gaps: the 83 unreleased columns come from the published capture (hash check) or from the fills.
+- smoke / local test: same source as rogii2-e23-chain-cpu-test (2 of 2 wells); the check stage ran in rogii2-e23-chain-smoke.
+- expected run time: about 10 min (49 windows at about 11 process-seconds, measured, plus the comparisons).
+- success criteria: e23_chain_check.csv and e23_chain_final.csv for 3 wells.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1). CPU only, no submission.

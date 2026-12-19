@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-dev-cov (CPU, owner hosen42)
+- experiment: E23 Phase 2: candidate-bank coverage, value of every source, score after every public stage, on the 32 development wells.
+- what changes: evaluation only.
+- proven source (file:line): metric.py (official), e23_eval.py, e23_oracle.py; public curves from rogii2-e23-chain-cpu.
+- measured vs guessed: the selection oracle is exact; splice and repair limits (2 switches, 6 px contact, 60-row gap) are guesses and give lower bounds.
+- leakage check: labels only for scoring and oracles. The public late-stage models may have seen these wells (cannot be excluded).
+- open gaps: 83 feature columns come from a surrogate; mean and zero fills are scored too.
+- smoke / local test: the same kernel ran for our own curves (32 wells, 0 failed, difference to the official score 3e-16); repair code tested locally on 2 wells.
+- expected run time: 15-40 min (estimate; the public bank is larger than ours).
+- success criteria: 32 wells, 0 failed, difference to the official score below 1e-9.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phases 2-3). CPU only, no submission.

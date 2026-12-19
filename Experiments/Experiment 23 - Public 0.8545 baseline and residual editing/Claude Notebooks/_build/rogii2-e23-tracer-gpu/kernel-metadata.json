@@ -1,0 +1,22 @@
+{
+ "id": "hosen42/rogii2-e23-tracer-gpu",
+ "title": "rogii2-e23-tracer-gpu",
+ "code_file": "rogii2-e23-tracer-gpu.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "asimandia/rogii-wellbore-train",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "kernel_sources": [
+  "foysalemonshanto/rogii2-e19-train",
+  "hosen42/rogii2-e23-chain-cpu"
+ ],
+ "competition_sources": [],
+ "model_sources": [],
+ "machine_shape": "NvidiaTeslaT4"
+}

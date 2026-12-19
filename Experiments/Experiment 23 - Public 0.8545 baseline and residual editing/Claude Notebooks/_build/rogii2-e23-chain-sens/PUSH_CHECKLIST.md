@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-sens (CPU, owner hosen42)
+- experiment: E23 Phase 1, how much does a parent-graph mismatch matter? Curve-PQ against the labels for graphs built from slightly different encoder maps.
+- what changes: T4 maps of the public notebook (valdump) as they are (t4) and with two draws of noise (n1, n2). Stages 2-4 are identical.
+- proven source (file:line): noise size measured in rogii2-e23-chain-enc (emulated float16 vs T4 maps, 3 wells: 3.15 % of ink pixels move one grey level, embeddings 2.84e-4 on average).
+- measured vs guessed: size measured; independence between pixels is an assumption, checked on the 3 wells where the real difference is known.
+- leakage check: labels are read only to score; nothing is tuned. These wells trained the public selector, so only differences are used, not the level.
+- open gaps: wells are the 3 of chain-enc plus 18 drawn at random (seed 23) from the 22 valdump wells with H <= 26,000, so long wells are not covered.
+- smoke / local test: noise stage tested locally on synthetic maps; stages 2-4 ran in rogii2-e23-chain-enc.
+- expected run time: about 45 min (213 windows x 3 runs; 7.5 s per window measured with one process; gain of 4 processes is a guess).
+- success criteria: exit 0 and the summary table per stage and pair.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1). CPU only, no submission.

@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-testcands4 (CPU, owner hosen42)
+- experiment: E23 Phase 4, our CR, CRR (filter-B probabilities) and FIN on test wells; shard 4 of 5 (200 wells).
+- what changes: same functions and models as on dev32 (colour_rows, curve_feats, E22 filters); E7 test maps of rogii2-e7-full; FIN = the E7 submission curves.
+- proven source (file:line): e22_test_src.py job() (E22 test kernels, 1,000 wells, 0 failed).
+- measured vs guessed: no new numbers.
+- leakage check: test wells, no labels.
+- open gaps: none.
+- smoke / local test: rogii2-e23-testcands1-smoke, 3 of 3 wells, 0 failed, 1.4 min.
+- expected run time: about 1-2 h (estimate; E22 needed about 2 h per 200 wells with three sets and selectors).
+- success criteria: 200 wells, 0 failed.
+- user OK: yes, "continue" on 2026-12-17 (residual editor phase). CPU only, no submission.

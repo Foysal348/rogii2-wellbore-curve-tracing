@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-tracer-gpu (GPU 2xT4, owner hosen42)
+- experiment: E23 Phase 3 (O4): E19 tracer guided by the public baseline curves on the 32 development wells. Inference only.
+- what changes: guides = public baseline curves (final/ of rogii2-e23-chain-cpu). Wells run from short to long.
+- proven source (file:line): e21_tracer.py trace_well() steps 3-4; weights best_w2_ema.pth of rogii2-e19-train.
+- measured vs guessed: CPU cost 1.68 s per crop (smoke). GPU cost unknown; this run measures it.
+- leakage check: E19 was trained on split_v1 TRAIN; these wells are DEV, CONFIRM or SEL. No labels read.
+- open gaps: the number of crops is not known in advance; the guard stops before a new well after 36 min.
+- smoke / local test: rogii2-e23-tracer-smoke passed on CPU (1 test well, 76 crops, 0 failed).
+- expected run time: unknown, at most 45 min (push timeout 2700 s).
+- success criteria: 32 wells, 0 failed, throughput reported.
+- user OK: yes, in chat 2026-12-16: at most 2 h of GPU in total for the three inferences; 21.2 min used so far. No submission.

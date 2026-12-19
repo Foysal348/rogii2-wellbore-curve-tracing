@@ -58,14 +58,18 @@ def window(W, w, base, banks, K=2, delta=6.0, gap=60):
     """base / banks[name]: [(id, prepared curve)] inside window w = (ya, z, g). Banks are cumulative in the given order.
     -> dict: S_base, sel_<name> (exact), spl_<name> (DP, K switches), swap_base (DP on the baseline's own curves), counts"""
     ya, z, g = w; nG = len(g); F0 = W.fmat(base, g); S0, _, _ = E.score(F0, len(base), nG); r = dict(y=ya, P=len(base), G=nG, S_base=S0); cur = list(base); F = F0
-    def spl(cands, Fc):
-        P = splice_paths([dense(p.pts, ya) for _, p in cands], [h.pts for h in g], ya, K, delta, gap); rows = [Fc] if len(Fc) else []; n = 0
+    def spl(cands, Fc, keep=None, gp=gap):
+        P = splice_paths([dense(p.pts, ya) for _, p in cands], [h.pts for h in g], ya, K, delta, gp); rows = [Fc] if len(Fc) else []; n = 0
         for q in P:
             if q is None: continue
             c = prep(W, q[0], z)
-            if c is not None: rows.append(W.fmat([(0, c)], g)); n += 1
+            if c is not None:
+                q_ = W.fmat([(0, c)], g); rows.append(q_); n += 1
+                if keep is not None: keep.append(q_)
         return (E.oracle(np.concatenate(rows), nG)[0] if rows else 0.0), n
     r["sel_base"] = E.oracle(F0, nG)[0]; r["swap_base"], r["n_swap"] = spl(base, F0)
     for name, add in banks:
         cur = cur + list(add); F = np.concatenate([F, W.fmat(add, g)]) if len(add) else F; r["sel_" + name] = E.oracle(F, nG)[0]; r["n_" + name] = len(cur); r["spl_" + name], r["nspl_" + name] = spl(cur, F)
+    sw = []; r["repair_base"], r["n_repair"] = spl(base, F0, sw, 0)      # crossing repair only: contact swaps between the baseline's own curves, no joins
+    r["sel_all_repair"] = E.oracle(np.concatenate([x for x in [F] + sw if len(x)]), nG)[0] if len(F) or sw else 0.0      # last bank + those repaired curves
     return r

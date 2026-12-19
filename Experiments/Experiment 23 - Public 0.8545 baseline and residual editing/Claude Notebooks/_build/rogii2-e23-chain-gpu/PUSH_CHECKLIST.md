@@ -1,0 +1,12 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-gpu (GPU, 2xT4, owner hosen42) - pushed by the coordinator only
+- experiment: E23 Phase 1, network half of the public detector chain: encoder maps + embeddings (stage 01) and the two query detectors (stage 05).
+- what changes: nothing in the author's modules; float16 autocast on T4 as in the author's runs. CPU stages follow in other kernels from the saved cache.
+- wells (35): 32 development wells (dev32.csv) and 3 test wells with published captures (0122b4c7, 0176a9bf, 006edb3a: direct check of graph and views). The 3 test wells run first.
+- proven source (file:line): work/pub8545/STAGE_MAP.md sections 1 and 5; x_detectors/01_graph/network.py:48-75; x_detectors/05_detectors/view_cache.py:47-61.
+- measured vs guessed: 2,689 tiles and 936 windows are counted from the image sizes. GPU time is an ESTIMATE: Makumi's log gives 0.041 s per tile on 2xT4 (116,933 tiles in 4,762 s, CPU work included); views scaled by the measured CPU cost ratio (3.9 tiles per window).
+- leakage check: images only, no labels read.
+- open gaps: the CUDA path (two processes per GPU side by side) has never run; a failure of one well does not stop the others.
+- smoke / local test: rogii2-e23-chain-gpu-smoke runs the same code and stages on CPU (2 wells).
+- expected run time: 6 to 12 min (estimate). Guard: no new well after 22 min. Push with a timeout of 1800 s.
+- success criteria: 35 of 35 wells in cache/maps and cache/views, 0 failures in status.json.
+- user OK: GPU for the 32 dev wells approved in chat (at most 2 h in total, kept by the coordinator). No submission.

@@ -209,3 +209,9 @@ LightGBM regressor of S_FIN − S_CRB per 1600-row window on label-free features
 - Val ranked CRE0 first (0.7566); LB ranked it 4th. Local − LB = 0.016–0.028.
 - Details: `Experiments/Experiment 22 - Embedding + multi-source selector on E7 (CPU)/README.md`.
 
+## E23: public 0.8545 baseline and residual editing (2026-12-16 to 12-17)
+- Public baseline (MatveyVarfolomeev) reproduced bit for bit and submitted unchanged: **LB 0.8545** (before: 0.7355). On 32 b12 wells: 0.8663.
+- Oracles on the 32 wells: candidate fusion +0.0428 (public candidates) and +0.0605 (plus ours); guided tracer +0.0009; crossing repair +0.0013.
+- **Trained residual editor (LightGBM, 177 wells): -0.0028 on the 32 wells, gate failed, not submitted.** Best OOF setting on training wells: -0.0003.
+- Lesson: a large oracle gain did not mean a learnable gain. Curve and map statistics separate helpful from harmful edits too weakly (AUC about 0.7).
+- Details: `Experiments/Experiment 23 - Public 0.8545 baseline and residual editing/README.md`.

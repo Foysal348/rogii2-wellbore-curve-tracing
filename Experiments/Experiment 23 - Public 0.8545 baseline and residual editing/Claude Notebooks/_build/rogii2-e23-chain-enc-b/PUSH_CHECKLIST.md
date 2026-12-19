@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-enc-b (CPU, owner hosen42)
+- experiment: E23 Phase 1, noise floor of the parent graph: Curve-PQ after stage 04 from T4 maps, float32 CPU maps and emulated float16 CPU maps.
+- what changes: only the encoder maps; stages 1-4 after them are identical. Same code as rogii2-e23-chain-enc, 9 more valdump wells.
+- proven source (file:line): x_detectors/01_graph/network.py:48-75; T4 maps are the public notebook's valdump.
+- measured vs guessed: nothing is tuned.
+- leakage check: labels are read only to score. These wells trained the public selector, so only paired differences are used, not the level.
+- open gaps: wells were drawn at random (seed 23) from the valdump wells with H <= 26,000; long wells are not covered.
+- smoke / local test: rogii2-e23-chain-enc finished with the same script on 3 wells.
+- expected run time: about 50 min (269 tiles at 3.3 s, twice, measured; stages 2-4 three times, gain of 4 processes is a guess).
+- success criteria: exit 0, 9 wells in enc_graphs.csv.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1). CPU only, no submission.

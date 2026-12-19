@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-enc (CPU, owner hosen42)
+- experiment: E23 Phase 1, encoder check: why does our parent graph differ from the published one (agreement 0.885 on test well 006edb3a)?
+- what changes: only the encoder maps (T4 float16 from the public notebook, CPU float32, CPU emulated float16). Stages 1-4 after the maps are identical.
+- proven source (file:line): public notebook cells 8 and 12 (T4, float16 autocast, tile 1024 + 64); x_detectors/01_graph/network.py:47-75.
+- measured vs guessed: nothing is tuned.
+- leakage check: labels are read only to score the three graphs; no decision is taken from them.
+- open gaps: three wells give the size of the effect, not a distribution.
+- smoke / local test: the same chain code ran on two test wells (rogii2-e23-chain-smoke versions 1 and 2); the driver was rewritten since, so this is also its first run.
+- expected run time: about 20 min (61 tiles at 3.3 s measured, twice, plus stages 2-4 three times).
+- success criteria: exit 0 and two tables (maps, graphs).
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1). CPU only, no submission.

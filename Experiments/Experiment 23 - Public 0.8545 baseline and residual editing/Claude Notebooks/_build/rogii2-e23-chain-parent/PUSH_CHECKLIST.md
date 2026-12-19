@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-parent (CPU, owner hosen42)
+- experiment: E23 Phase 1, cause of the parent-graph mismatch on test well 006edb3a (agreement 0.885 after stage 04).
+- what changes: the stage-01 candidate used as parent ("slab" or "ranked"), each with the float32 and the emulated float16 encoder maps. Stages 2-4 are identical.
+- proven source (file:line): x_detectors/01_graph/network.py:104-110 (both candidates) and :184-185 (gate, result not published); maps from rogii2-e23-chain-smoke version 2.
+- measured vs guessed: nothing is tuned.
+- leakage check: test well, no labels exist; compared only with the public solution's own published graph row.
+- open gaps: one well; 0122b4c7 and 0176a9bf follow with the T4 maps of the GPU run.
+- smoke / local test: compiles; stages 2-4 ran on the same maps in rogii2-e23-chain-smoke.
+- expected run time: about 6 min (stages 2-4 take 68 s on this well, measured, four times).
+- success criteria: exit 0 and one table, per stage and per 1600-row window.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1). CPU only, no submission.

@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-dev-ours (CPU, owner hosen42)
+- experiment: E23 Phase 2 tooling and the "ours" side of O1 / O3: official Curve-PQ, loss decomposition and oracle of our own curves on the 32 development wells.
+- what changes: evaluation only. The public curves are added later with the same code.
+- proven source (file:line): metric.py (official), e23_eval.py and e23_oracle.py.
+- measured vs guessed: splice oracle limits (2 switches, 6 px contact, 60-row gap) are guesses; the selection oracle is exact.
+- leakage check: labels are used for scoring and oracles only, never as features.
+- open gaps: public curves are not included yet.
+- smoke / local test: e23_eval.py equals the official score to 1e-16 on 2 wells; the selection oracle equals brute force on 300 random banks.
+- expected run time: 10-30 min (estimate).
+- success criteria: 32 wells, 0 failed, difference to the official score below 1e-9.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phases 2-3). CPU only, no submission.

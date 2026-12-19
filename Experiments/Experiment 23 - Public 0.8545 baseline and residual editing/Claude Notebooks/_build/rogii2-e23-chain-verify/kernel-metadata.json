@@ -1,0 +1,23 @@
+{
+ "id": "hosen42/rogii2-e23-chain-verify",
+ "title": "rogii2-e23-chain-verify",
+ "code_file": "rogii2-e23-chain-verify.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "matveyvarfolomeev/rogii-curve-pq-08545-inference",
+  "matveyvarfolomeev/rogii-tracing-checkpoints",
+  "asimandia/rogii-wellbore-test"
+ ],
+ "kernel_sources": [
+  "hosen42/rogii2-e23-chain-gpu",
+  "hosen42/rogii2-e23-surro"
+ ],
+ "competition_sources": [],
+ "model_sources": [],
+ "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66"
+}

@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-ours-gpu (GPU 2xT4, owner hosen42)
+- experiment: E23 Phases 2-3, ink maps of our E11, E7 and E15 networks on the 32 development wells. Inference only, no training.
+- what changes: only the list of wells. The curve building runs later in a separate CPU kernel, to save GPU time.
+- proven source (file:line): predict() of the E7, E11 and E15 notebooks; weights of rogii2-e7-full, rogii2-e11-train (best.pth) and rogii2-e12-full.
+- measured vs guessed: no tuned numbers. Run time estimated from measured speeds (3.04 h, 6.18 h and 3.7 h per 1,000 test wells; the 32 wells are 2.26 % of the test pixels).
+- leakage check: all three networks were trained on b01-b11; the 32 wells are b12.
+- open gaps: the E11 part was not tested on CPU after the read-only fix (CPU slots are full). It runs first, so an error costs about 2 minutes.
+- smoke / local test: rogii2-e23-ours-smoke v1: E7 and E15 control maps 99.3-99.8 % identical to the stored ones, 0 failed.
+- expected run time: about 20 min, hard limit 40 min (push timeout 2400 s).
+- success criteria: 34 wells per network, 0 failed, the 2 control wells equal the stored maps for all three networks.
+- user OK: yes, in chat 2026-12-16 ("হ্যাঁ, সর্বোচ্চ ২ ঘণ্টা GPU চালাও"): at most 2 h of GPU in total for the three inferences on these 32 wells. No submission.

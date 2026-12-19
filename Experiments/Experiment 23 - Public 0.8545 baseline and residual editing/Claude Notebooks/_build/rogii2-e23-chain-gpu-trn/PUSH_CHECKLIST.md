@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-gpu-trn (GPU 2xT4, owner hosen42)
+- experiment: E23 Phase 4 (residual editor), training wells: public encoder maps + detector views for 177 b12 wells (trn.csv). Inference only, no training.
+- what changes: only the list of wells; same code as the dev32 runs (rogii2-e23-chain-gpu).
+- proven source (file:line): x_detectors/01_graph/network.py:48-75, 05_detectors/view_cache.py:47-61 (STAGE_MAP.md).
+- measured vs guessed: wells chosen without labels (all binary and palette wells, colour wells up to 60,000 rows, then random long ones up to 8.0 Gpx). Time scaled from the dev32 runs.
+- leakage check: the 177 wells are b12, outside Makumi's valdump sample, outside dev32, outside our 90 validation wells; no labels read here.
+- open gaps: whether the public late-stage editors saw these wells is unknown (same as dev32).
+- smoke / local test: the same code ran on dev32 (34-35 wells, 0 failed, controls equal).
+- expected run time: about 15-20 min (1.9 min per Gpx measured); guard 25 min; timeout 2700 s.
+- success criteria: 177 of 177 wells saved, 0 failures.
+- user OK: yes, "continue" in chat on 2026-12-17 after my question: at most 75 min of GPU for the candidates of about 120 training wells (sum of the two timeouts = 75 min). No submission.

@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-cpu-trn1 (CPU, owner hosen42)
+- experiment: E23 Phase 4 residual editor: public chain after the views (stages 02-11, surrogate fill only) on half of the 177 training wells.
+- what changes: only the inputs and wells; code as in the earlier runs named below.
+- proven source (file:line): Experiment 23 README (dev32 oracles: fusion O2 +0.0428); STAGE_MAP.md for the public chain.
+- measured vs guessed: editor settings (LightGBM 63 leaves, 500 rounds, lr 0.05) are guesses; the policy is chosen on training-well OOF only.
+- leakage check: training wells (177 b12, trn.csv) are disjoint from dev32 and from valdump; dev32 is scored once at the end.
+- open gaps: public late-stage models may have seen any b12 well (cannot be excluded).
+- smoke / local test: rogii2-e23-chain-cpu (32 dev wells, 0 failed, 53 min with 3 fills).
+- expected run time: about 1-1.5 h (12.4 process-s per window with 3 fills measured; one fill here).
+- success criteria: 0 failed wells; for editor-fit the gate is +0.010 on dev32 with the 90 % interval above 0 and no scan type worse.
+- user OK: yes, "continue" in chat on 2026-12-17 (residual editor phase). CPU only, no submission.

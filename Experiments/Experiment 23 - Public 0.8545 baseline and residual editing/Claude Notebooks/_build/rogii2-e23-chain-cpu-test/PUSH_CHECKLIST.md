@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-cpu-test (CPU, owner hosen42)
+- experiment: E23 Phase 1, second half of the public chain (graph, table, readers, density, editors, geometry) from saved maps and views.
+- what changes: inputs come from the cache of rogii2-e23-chain-gpu-smoke instead of the same run; the three fills (surrogate, mean, zero) run on development wells for the first time; final curves are written as <id>.json.
+- proven source (file:line): work/pub8545/STAGE_MAP.md section 5; stages 6-11 reproduce the published capture (rogii2-e23-chain-smoke); surrogate models from rogii2-e23-surro.
+- measured vs guessed: nothing is tuned.
+- leakage check: images only, no labels read. The two wells (ff253a33, f9233323) are outside valdump.
+- open gaps: maps and views here are CPU float32, not T4.
+- smoke / local test: this is the test for rogii2-e23-chain-cpu (32 wells).
+- expected run time: about 5 min (11 windows at 4 to 9 s, measured, plus unpacking).
+- success criteria: 2 of 2 wells, 0 failures, cap/<id>.npz and final/, final_mean/, final_zero/ <id>.json written.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1). CPU only, no submission.

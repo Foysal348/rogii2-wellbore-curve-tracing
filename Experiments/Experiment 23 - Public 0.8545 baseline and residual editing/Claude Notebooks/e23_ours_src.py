@@ -10,7 +10,7 @@ IDX = {}
 for d, _, fs in os.walk(ROOT):
     for f in fs: IDX.setdefault(f, []).append(os.path.join(d, f))
 def path(f, part=""): q = [p for p in IDX.get(f, []) if part + "/" in p.replace(os.sep, "/") or (not part) or part == "train_images" and part in p]; assert len(q) == 1, (f, part, len(q)); return q[0]
-DEV32 = pd.read_csv(f"{OUT}/dev32.csv", dtype={"id": str}).sort_values("H"); IDS = list(DEV32.id)[:LIM]; TIF = {w: path(w + ".tif", "train_images") for w in IDS + CONTROL}; STAGE = os.environ.get("E23_STAGE", "maps")
+DEV32 = pd.read_csv(f"{OUT}/" + os.environ.get("E23_WELLS", "dev32.csv"), dtype={"id": str}).sort_values("H"); IDS = list(DEV32.id)[:LIM]; TIF = {w: path(w + ".tif", "train_images") for w in IDS + CONTROL}; STAGE = os.environ.get("E23_STAGE", "maps")
 if STAGE == "maps":
     try: import segmentation_models_pytorch as smp
     except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "segmentation-models-pytorch", "timm"], check=True); import segmentation_models_pytorch as smp
@@ -53,7 +53,7 @@ if STAGE == "maps":
     for k in ("e7", "e15", "e11"): os.makedirs(f"{OUT}/maps/{k}", exist_ok=True)
     from concurrent.futures import ThreadPoolExecutor
     L = []
-    for nm, part, ch, emb in (("e7", "e7-full", 1, False), ("e15", "e12-full", 9, True), ("e11", "e11-infer", 1, False)):
+    for nm, part, ch, emb in [q for q in (("e11", "e11-infer", 1, False), ("e7", "e7-full", 1, False), ("e15", "e12-full", 9, True)) if q[0] in os.environ.get("E23_NETS", "e11,e7,e15").split(",")]:
         nets = net(part, ch) if nm != "e11" else net11()
         def one(a):
             i, w = a; t = time.time(); im = np.asarray(Image.open(TIF[w]).convert("RGB")); t1 = time.time(); r = predict(im, nets[i % len(DEV)], DEV[i % len(DEV)], emb); t2 = time.time()
@@ -65,8 +65,10 @@ if STAGE == "maps":
         for f in fu: o = f.result(); L.append(o); print(o, f"| {(time.time() - T0) / 60:.1f} min", flush=True)
         del nets; torch.cuda.empty_cache() if DEV[0] != "cpu" else None
     T = pd.DataFrame(L); T.to_csv(f"{OUT}/maps_timing.csv", index=False); g = T.groupby("net"); print(pd.DataFrame(dict(wells=g.size(), net_s=g.net_s.sum(), s_per_10k_rows=g.net_s.sum() / g.H.sum() * 1e4)).round(2).to_string()); print("control wells:\n", T[T.same >= 0][["net", "id", "same", "maxdiff"]].to_string(index=False), flush=True)
-    subprocess.run([sys.executable, "-u", os.path.abspath(__file__)], env=dict(os.environ, E23_STAGE="curves", OMP_NUM_THREADS="1"), check=True)
+    print(f"maps done, total {(time.time() - T0) / 60:.1f} min", flush=True)
+    if not os.environ.get("E23_MAPS_ONLY"): subprocess.run([sys.executable, "-u", os.path.abspath(__file__)], env=dict(os.environ, E23_STAGE="curves", OMP_NUM_THREADS="1"), check=True)
 else:
+    MD = f"{OUT}/maps" if os.path.isdir(f"{OUT}/maps/e7") else os.path.dirname(os.path.dirname(path(IDS[0] + ".npz", "maps/e7")))   # maps made here, or by the GPU kernel
     import colour_rows, curve_feats, e5_decoder as E5, lightgbm as lgb, multiprocessing as mp
     CR_THR = int(round(0.4 * 255)); CR_KW = dict(merge_px=10, merge_px_far=5); EMB_KW = dict(emb_w=40, emb_veto=1.0, emb_r=2); FINAL = dict(MIN_TRACK=1200, ACCEPT=12.0, DX_BASE=90.0)      # as in E22
     E5.curves_from_prob(np.zeros((50, 50), np.uint8) + 200, np.zeros((50, 50, 3), np.uint8)); BF = {k: path(f"filter_B_{k}.txt") for k in ("CR", "CRR", "CRE")}; os.makedirs(f"{OUT}/ours", exist_ok=True); _B = {}
@@ -107,11 +109,14 @@ else:
         try:
             if not _B: _B.update({"S" + k: lgb.Booster(model_file=path(f"selector_{k}.txt", "e22-test-k1")) for k in ("CR", "CRR", "CRE")}); _B["SMIX"] = lgb.Booster(model_file=f"{OUT}/selector_MIX.txt")
             if "CR" not in _B: _B.update({k: lgb.Booster(model_file=f) for k, f in BF.items()})
-            prob = np.load(f"{OUT}/maps/e7/{w}.npz")["prob"]; z = np.load(f"{OUT}/maps/e15/{w}.npz"); emb = (z["y"], z["x"], z["e"].astype(np.float32) / 16); rgb = np.asarray(Image.open(TIF[w]).convert("RGB")); m = prob >= CR_THR
-            S = dict(CR=colour_rows.colour_row_curves(m, rgb, **CR_KW), CRR=colour_rows.colour_row_curves(m, rgb, extra=colour_rows.ridge(prob, CR_THR), **CR_KW), CRE=colour_rows.colour_row_curves(m, rgb, emb=emb, **CR_KW, **EMB_KW))
+            prob = np.load(f"{MD}/e7/{w}.npz")["prob"]; rgb = np.asarray(Image.open(TIF[w]).convert("RGB")); m = prob >= CR_THR; has15, has11 = os.path.exists(f"{MD}/e15/{w}.npz"), os.path.exists(f"{MD}/e11/{w}.npz")   # E23-trn: E7 only
+            S = dict(CR=colour_rows.colour_row_curves(m, rgb, **CR_KW), CRR=colour_rows.colour_row_curves(m, rgb, extra=colour_rows.ridge(prob, CR_THR), **CR_KW))
+            if has15: z = np.load(f"{MD}/e15/{w}.npz"); S["CRE"] = colour_rows.colour_row_curves(m, rgb, emb=(z["y"], z["x"], z["e"].astype(np.float32) / 16), **CR_KW, **EMB_KW)
             P = {k: (_B[k].predict(curve_feats.feats(c, prob, rgb)) if c else np.zeros(0)) for k, c in S.items()}; S["FIN"] = E5.curves_from_prob(prob, rgb, **FINAL); P["FIN"] = np.ones(len(S["FIN"]))
-            p11 = np.load(f"{OUT}/maps/e11/{w}.npz")["prob"]; S["FIN11"] = E5.curves_from_prob(p11, rgb, **FINAL); P["FIN11"] = np.ones(len(S["FIN11"])); H, W = prob.shape; mode = Image.open(TIF[w]).mode; K7 = np.ones((7, 7), np.uint8); sel = {}
-            for nm, fin, k, pm in (("CR", "FIN", "CR", prob), ("CRR", "FIN", "CRR", prob), ("CRE", "FIN", "CRE", prob), ("MIX", "FIN11", "CR", p11)):   # predicted S_FIN - S_source per window, as in E22 / E14 mix
+            if has11: p11 = np.load(f"{MD}/e11/{w}.npz")["prob"]; S["FIN11"] = E5.curves_from_prob(p11, rgb, **FINAL); P["FIN11"] = np.ones(len(S["FIN11"]))
+            H, W = prob.shape; mode = Image.open(TIF[w]).mode; K7 = np.ones((7, 7), np.uint8); sel = {}
+            for nm, fin, k, pm in [q for q in (("CR", "FIN", "CR", prob), ("CRR", "FIN", "CRR", prob), ("CRE", "FIN", "CRE", None), ("MIX", "FIN11", "CR", None)) if q[2] in S and q[1] in S]:
+                pm = pm if pm is not None else (prob if nm == "CRE" else p11)   # predicted S_FIN - S_source per window, as in E22 / E14 mix
                 kp = [c for c, q in zip(S[k], P[k]) if q >= 0.15]; pk = P[k][P[k] >= 0.15]; sel[nm] = _B["S" + nm].predict(win_feats(dict(FIN=S[fin], CRB=kp), pk, cv2.dilate(pm, K7), H, W, mode)[FCOLS].values.astype(float)).astype(np.float32)
             pickle.dump(dict(id=w, H=H, W=W, mode=mode, curves=S, p=P, sel=sel), open(f"{OUT}/ours/{w}.pkl", "wb"), protocol=4); return dict(id=w, sec=round(time.time() - t, 1), err="", **{k: len(v) for k, v in S.items()}, **{k + "_kept": int((P[k] >= 0.15).sum()) for k in S})
         except Exception: return dict(id=w, sec=round(time.time() - t, 1), err=traceback.format_exc()[-700:])

@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-gpu-smoke (CPU run of the GPU half, owner hosen42)
+- experiment: E23 Phase 1, GPU half of the detector chain (encoder maps + stage-05 views), here on CPU with two small b12 development wells.
+- what changes since version 1 (passed, 2 of 2 wells): fast compressed npz, verification wells first in the queue. Device = cpu instead of cuda; the code and the stage list are those of the planned GPU run.
+- proven source (file:line): work/pub8545/STAGE_MAP.md sections 1 and 5; the same stages ran in rogii2-e23-chain-smoke.
+- measured vs guessed: nothing is tuned.
+- leakage check: images only, no labels read.
+- open gaps: the CUDA path itself (two processes per GPU) can only be tested on a GPU.
+- smoke / local test: this is the smoke test.
+- expected run time: about 7 min (44 tiles at 3.3 s and 11 windows at 12.7 s, both measured).
+- success criteria: 2 of 2 wells, 0 failures, cache/maps and cache/views written.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1 item 5). CPU only, no submission.

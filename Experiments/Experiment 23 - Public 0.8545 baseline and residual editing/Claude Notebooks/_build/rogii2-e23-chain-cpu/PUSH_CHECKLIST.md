@@ -1,0 +1,12 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-cpu (CPU, owner hosen42)
+- experiment: E23 Phase 1, final curves of the public solution on the 32 development wells, from the T4 maps and views of rogii2-e23-chain-gpu.
+- what changes: nothing in the author's modules. The 83 unreleased columns are filled three ways: surrogate models (rogii2-e23-surro), mean, zero.
+- proven source (file:line): work/pub8545/STAGE_MAP.md section 5.
+- measured vs guessed: nothing is tuned. On 160 held-out test wells the surrogate sets agree 0.9834 with the real columns (coordinator, rogii2-e23-surro).
+- leakage check: images only, no labels read. Wells are outside valdump and inside split_v1 DEV/CONFIRM/SEL; unseen use by the later public models cannot be excluded.
+- open gaps: the graph selector amplifies tiny map differences (rogii2-e23-chain-enc), so these are curves of the same method, not bit-exact curves of the author.
+- smoke / local test: rogii2-e23-chain-cpu-test, 2 of 2 wells, 0 failures, 2.7 min. The stage trace was added after that test.
+- expected run time: about 1 h (887 windows at about 11 process-seconds, measured on 11 windows; gain of 4 processes is a guess).
+- also saved: parent graphs after stages 01 (slab, selector), 02, 03, 04 in cache/graphs; kept sets after every editor stage in <id>_sets.npz (trace = decide() line by line, compared with decide() on every well; a difference is flagged and does not stop the curves).
+- success criteria: 32 of 32 wells in cap/, final/, final_mean/, final_zero/; 0 failures in status.json. No TRACE FAILED line in the log.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1). CPU only, no submission.

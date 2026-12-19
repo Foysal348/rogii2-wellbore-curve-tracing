@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-table-dev (CPU, owner hosen42)
+- experiment: E23 Phase 4 residual editor: move tables (DELETE / ADD / REPLACE, features, exact window-score change) for the 32 development wells.
+- what changes: new code e23_editor.py; inputs are the cached public outputs, our curves and E7 maps of dev32.
+- proven source (file:line): e23_eval.py (official F and score), dev32 oracles (Experiment 23 README).
+- measured vs guessed: the move set (REPLACE partners at coverage >= 0.25, at most 2 per candidate; CR and CRR at filter >= 0.15) is a guess.
+- leakage check: labels only for the target; features use curves, maps and public candidate data, never the zone.
+- open gaps: none for this step.
+- smoke / local test: on 3 dev wells the baseline window scores equal the official ones (max difference 5e-8); fit stage ran end to end on fake inputs.
+- expected run time: 15-30 min (estimate from 1-5 s per small well locally).
+- success criteria: 32 wells, 0 failed.
+- user OK: yes, "continue" on 2026-12-17 (next phase: residual editor). CPU only, no submission.

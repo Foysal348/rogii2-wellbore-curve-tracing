@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-ours-curves (CPU, owner hosen42)
+- experiment: E23 Phases 2-3, our candidate curves (CR, CRR, CRE, FIN, FIN11) and window-selector predictions on the 32 development wells.
+- what changes: nothing in decoders, filters or selectors; only the wells. Maps come from rogii2-e23-ours-gpu.
+- proven source (file:line): job() and win_feats() of e22_test_src.py; filter and selector models of rogii2-e22-test-k1; mix selector refitted on the E14 mix windows with the same settings.
+- measured vs guessed: no new numbers.
+- leakage check: networks trained on b01-b11; filters and selectors fitted on our 90 validation wells; the 32 wells are in neither.
+- open gaps: the window-selector part runs here for the first time with the E11 map.
+- smoke / local test: rogii2-e23-ours-smoke v1 passed for CR, CRR, CRE and FIN. GPU maps equal the stored ones on the control wells.
+- expected run time: 10-40 min (estimate; the largest well has 198,469 rows).
+- success criteria: 34 wells, 0 failed.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phases 2-3). CPU only, no submission.

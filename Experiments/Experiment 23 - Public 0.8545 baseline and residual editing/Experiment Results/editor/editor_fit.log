@@ -1,0 +1,133 @@
+[{"stream_name":"stderr","time":10.687986788,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.688253289,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.688267669,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.688272332,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.671771851,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.671815390999999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.671821816,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.67182631,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.130920661,"data":"dev32.csv 1580 chars\n"}
+,{"stream_name":"stdout","time":13.148127373,"data":"e23_eval.py 5960 chars\n"}
+,{"stream_name":"stdout","time":13.171303308,"data":"e23_editor.py 15682 chars\n"}
+,{"stream_name":"stdout","time":13.194713311,"data":"12915 chars\n"}
+,{"stream_name":"stdout","time":43.312187321,"data":"train wells 177 windows 3326 | dev wells 32\n"}
+,{"stream_name":"stdout","time":43.40293415,"data":"moves (297961, 101) | share with gain \u003e 0: 0.1041 | by type {0: 15459, 1: 133130, 2: 149372}\n"}
+,{"stream_name":"stdout","time":43.515958083,"data":"train wells 177 windows 3326 | dev wells 32\n"}
+,{"stream_name":"stdout","time":43.515988683,"data":"moves (297961, 101) | share with gain \u003e 0: 0.1041 | by type {0: 15459, 1: 133130, 2: 149372}\n"}
+,{"stream_name":"stdout","time":69.583350922,"data":"fold 0 done 0.9 min\n"}
+,{"stream_name":"stdout","time":69.786705933,"data":"fold 0 done 0.9 min\n"}
+,{"stream_name":"stdout","time":95.639641742,"data":"fold 1 done 1.3 min\n"}
+,{"stream_name":"stdout","time":95.844820169,"data":"fold 1 done 1.3 min\n"}
+,{"stream_name":"stdout","time":121.496007721,"data":"fold 2 done 1.8 min\n"}
+,{"stream_name":"stdout","time":121.699160944,"data":"fold 2 done 1.8 min\n"}
+,{"stream_name":"stdout","time":146.818782575,"data":"fold 3 done 2.2 min\n"}
+,{"stream_name":"stdout","time":147.023907206,"data":"fold 3 done 2.2 min\n"}
+,{"stream_name":"stdout","time":172.547619269,"data":"fold 4 done 2.6 min\n"}
+,{"stream_name":"stdout","time":172.751005087,"data":"fold 4 done 2.6 min\n"}
+,{"stream_name":"stdout","time":206.189667955,"data":"\n"}
+,{"stream_name":"stdout","time":206.18971683,"data":"== OOF policy grid (train wells, well-mean gain), top 12\n"}
+,{"stream_name":"stdout","time":206.189724453,"data":"   types   tau  K     gain  up  down\n"}
+,{"stream_name":"stdout","time":206.189729638,"data":"DEL+REP 0.020  1 -0.00035  34    27\n"}
+,{"stream_name":"stdout","time":206.18973459,"data":"DEL+REP 0.030  1 -0.00040  21    17\n"}
+,{"stream_name":"stdout","time":206.189739214,"data":"DEL+REP 0.020  3 -0.00043  33    30\n"}
+,{"stream_name":"stdout","time":206.189743686,"data":"DEL+REP 0.020  6 -0.00043  33    30\n"}
+,{"stream_name":"stdout","time":206.189748505,"data":"DEL+REP 0.020  2 -0.00044  33    30\n"}
+,{"stream_name":"stdout","time":206.189753179,"data":"    ALL 0.050  1 -0.00061  15    11\n"}
+,{"stream_name":"stdout","time":206.189757956,"data":"DEL+REP 0.030  3 -0.00062  20    18\n"}
+,{"stream_name":"stdout","time":206.189774725,"data":"DEL+REP 0.030  6 -0.00062  20    18\n"}
+,{"stream_name":"stdout","time":206.189898396,"data":"DEL+REP 0.030  2 -0.00062  20    18\n"}
+,{"stream_name":"stdout","time":206.189906107,"data":"    DEL 0.030  1 -0.00062  13    10\n"}
+,{"stream_name":"stdout","time":206.189909804,"data":"    DEL 0.020  1 -0.00068  16    13\n"}
+,{"stream_name":"stdout","time":206.189914062,"data":"DEL+REP 0.005  1 -0.00075  67    59\n"}
+,{"stream_name":"stdout","time":206.39692146,"data":"\n"}
+,{"stream_name":"stdout","time":206.396956072,"data":"== OOF policy grid (train wells, well-mean gain), top 12\n"}
+,{"stream_name":"stdout","time":206.396961761,"data":"   types   tau  K     gain  up  down\n"}
+,{"stream_name":"stdout","time":206.396966272,"data":"DEL+REP 0.020  1 -0.00035  34    27\n"}
+,{"stream_name":"stdout","time":206.396970343,"data":"DEL+REP 0.030  1 -0.00040  21    17\n"}
+,{"stream_name":"stdout","time":206.396974379,"data":"DEL+REP 0.020  3 -0.00043  33    30\n"}
+,{"stream_name":"stdout","time":206.396978296,"data":"DEL+REP 0.020  6 -0.00043  33    30\n"}
+,{"stream_name":"stdout","time":206.396987569,"data":"DEL+REP 0.020  2 -0.00044  33    30\n"}
+,{"stream_name":"stdout","time":206.396990501,"data":"    ALL 0.050  1 -0.00061  15    11\n"}
+,{"stream_name":"stdout","time":206.396994192,"data":"DEL+REP 0.030  3 -0.00062  20    18\n"}
+,{"stream_name":"stdout","time":206.397014744,"data":"DEL+REP 0.030  6 -0.00062  20    18\n"}
+,{"stream_name":"stdout","time":206.397019585,"data":"DEL+REP 0.030  2 -0.00062  20    18\n"}
+,{"stream_name":"stdout","time":206.397024496,"data":"    DEL 0.030  1 -0.00062  13    10\n"}
+,{"stream_name":"stdout","time":206.397028757,"data":"    DEL 0.020  1 -0.00068  16    13\n"}
+,{"stream_name":"stdout","time":206.397033244,"data":"DEL+REP 0.005  1 -0.00075  67    59\n"}
+,{"stream_name":"stdout","time":206.717674326,"data":"true-gain greedy on train (upper bound of this move set): +0.0710\n"}
+,{"stream_name":"stdout","time":206.921363534,"data":"true-gain greedy on train (upper bound of this move set): +0.0710\n"}
+,{"stream_name":"stdout","time":231.424420248,"data":"\n"}
+,{"stream_name":"stdout","time":231.424450026,"data":"top features\n"}
+,{"stream_name":"stdout","time":231.424471465,"data":" type           0.104\n"}
+,{"stream_name":"stdout","time":231.424475364,"data":"n_members      0.086\n"}
+,{"stream_name":"stdout","time":231.424478771,"data":"b_xmean        0.069\n"}
+,{"stream_name":"stdout","time":231.424482216,"data":"b_n_base       0.066\n"}
+,{"stream_name":"stdout","time":231.42448554999999,"data":"W              0.056\n"}
+,{"stream_name":"stdout","time":231.424488941,"data":"cov_bc         0.043\n"}
+,{"stream_name":"stdout","time":231.42449277,"data":"n_bank         0.039\n"}
+,{"stream_name":"stdout","time":231.424496255,"data":"c_xmean        0.033\n"}
+,{"stream_name":"stdout","time":231.424499744,"data":"dxmean         0.030\n"}
+,{"stream_name":"stdout","time":231.42450301,"data":"n_base         0.029\n"}
+,{"stream_name":"stdout","time":231.424506259,"data":"b_jag          0.024\n"}
+,{"stream_name":"stdout","time":231.424509759,"data":"n_ours         0.020\n"}
+,{"stream_name":"stdout","time":231.424513045,"data":"b_CR_max       0.018\n"}
+,{"stream_name":"stdout","time":231.424516319,"data":"c_CR_n50       0.017\n"}
+,{"stream_name":"stdout","time":231.424519544,"data":"b_CRR_max      0.016\n"}
+,{"stream_name":"stdout","time":231.424522971,"data":"only_b         0.016\n"}
+,{"stream_name":"stdout","time":231.424526246,"data":"b_map          0.014\n"}
+,{"stream_name":"stdout","time":231.424529593,"data":"b_det_n50      0.014\n"}
+,{"stream_name":"stdout","time":231.424543471,"data":"b_jumps        0.014\n"}
+,{"stream_name":"stdout","time":231.424547077,"data":"b_CRR_union    0.013\n"}
+,{"stream_name":"stdout","time":231.42455037,"data":"\n"}
+,{"stream_name":"stdout","time":231.424553762,"data":"chosen on OOF: {'types': [0, 2], 'tau': 0.02, 'K': 1, 'rounds': 500}\n"}
+,{"stream_name":"stdout","time":231.630936791,"data":"\n"}
+,{"stream_name":"stdout","time":231.630977583,"data":"top features\n"}
+,{"stream_name":"stdout","time":231.630988121,"data":" type           0.104\n"}
+,{"stream_name":"stdout","time":231.630991986,"data":"n_members      0.086\n"}
+,{"stream_name":"stdout","time":231.63100942,"data":"b_xmean        0.069\n"}
+,{"stream_name":"stdout","time":231.631013834,"data":"b_n_base       0.066\n"}
+,{"stream_name":"stdout","time":231.631018461,"data":"W              0.056\n"}
+,{"stream_name":"stdout","time":231.631022712,"data":"cov_bc         0.043\n"}
+,{"stream_name":"stdout","time":231.63102701,"data":"n_bank         0.039\n"}
+,{"stream_name":"stdout","time":231.631031299,"data":"c_xmean        0.033\n"}
+,{"stream_name":"stdout","time":231.631035612,"data":"dxmean         0.030\n"}
+,{"stream_name":"stdout","time":231.631039377,"data":"n_base         0.029\n"}
+,{"stream_name":"stdout","time":231.631043198,"data":"b_jag          0.024\n"}
+,{"stream_name":"stdout","time":231.631047038,"data":"n_ours         0.020\n"}
+,{"stream_name":"stdout","time":231.631050898,"data":"b_CR_max       0.018\n"}
+,{"stream_name":"stdout","time":231.631054765,"data":"c_CR_n50       0.017\n"}
+,{"stream_name":"stdout","time":231.631058654,"data":"b_CRR_max      0.016\n"}
+,{"stream_name":"stdout","time":231.63106706,"data":"only_b         0.016\n"}
+,{"stream_name":"stdout","time":231.631069739,"data":"b_map          0.014\n"}
+,{"stream_name":"stdout","time":231.631072557,"data":"b_det_n50      0.014\n"}
+,{"stream_name":"stdout","time":231.631075453,"data":"b_jumps        0.014\n"}
+,{"stream_name":"stdout","time":231.631077965,"data":"b_CRR_union    0.013\n"}
+,{"stream_name":"stdout","time":231.631080472,"data":"\n"}
+,{"stream_name":"stdout","time":231.631082992,"data":"chosen on OOF: {'types': [0, 2], 'tau': 0.02, 'K': 1, 'rounds': 500}\n"}
+,{"stream_name":"stdout","time":234.705692384,"data":"\n"}
+,{"stream_name":"stdout","time":234.705733842,"data":"== DEV32, policy chosen on train OOF (threshold and K fixed; the move-type row marked * is the chosen one)\n"}
+,{"stream_name":"stdout","time":234.705738563,"data":"   types    gain      lo     hi  up  down     mix  g_colour  g_bin   g_pal\n"}
+,{"stream_name":"stdout","time":234.705741658,"data":"    DEL -0.0033 -0.0091 0.0012   2     4 -0.0037   -0.0060 0.0000  0.0000\n"}
+,{"stream_name":"stdout","time":234.705763791,"data":"DEL+REP -0.0028 -0.0088 0.0020  10     4 -0.0034   -0.0060 0.0017  0.0004\n"}
+,{"stream_name":"stdout","time":234.70576876,"data":"    ALL -0.0036 -0.0098 0.0015  12    10 -0.0043   -0.0061 0.0021 -0.0048\n"}
+,{"stream_name":"stdout","time":234.814815609,"data":"dev true-gain greedy (upper bound): +0.0331 | base dev 0.8663 | total 3.7 min\n"}
+,{"stream_name":"stdout","time":234.908647765,"data":"\n"}
+,{"stream_name":"stdout","time":234.908707191,"data":"== DEV32, policy chosen on train OOF (threshold and K fixed; the move-type row marked * is the chosen one)\n"}
+,{"stream_name":"stdout","time":234.908714865,"data":"   types    gain      lo     hi  up  down     mix  g_colour  g_bin   g_pal\n"}
+,{"stream_name":"stdout","time":234.908719797,"data":"    DEL -0.0033 -0.0091 0.0012   2     4 -0.0037   -0.0060 0.0000  0.0000\n"}
+,{"stream_name":"stdout","time":234.908742842,"data":"DEL+REP -0.0028 -0.0088 0.0020  10     4 -0.0034   -0.0060 0.0017  0.0004\n"}
+,{"stream_name":"stdout","time":234.908748381,"data":"    ALL -0.0036 -0.0098 0.0015  12    10 -0.0043   -0.0061 0.0021 -0.0048\n"}
+,{"stream_name":"stdout","time":234.908752612,"data":"dev true-gain greedy (upper bound): +0.0331 | base dev 0.8663 | total 3.7 min\n"}
+,{"stream_name":"stdout","time":459.511647721,"data":"\n"}
+,{"stream_name":"stdout","time":459.511794733,"data":"== dev32 written curves (official metric): base 0.8663 -\u003e edited 0.8635, gain -0.0028 (simulated -0.0028, largest well difference 0.0000) | moves DEL 55 ADD 0 REP 37 | max curves 67\n"}
+,{"stream_name":"stdout","time":459.719820356,"data":"\n"}
+,{"stream_name":"stdout","time":459.71985496,"data":"== dev32 written curves (official metric): base 0.8663 -\u003e edited 0.8635, gain -0.0028 (simulated -0.0028, largest well difference 0.0000) | moves DEL 55 ADD 0 REP 37 | max curves 67\n"}
+,{"stream_name":"stderr","time":464.206179524,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":464.206232047,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":464.418819214,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":464.418860847,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":465.411323177,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":465.509443505,"data":"[NbConvertApp] Writing 46082 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":468.957129643,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":469.648994512,"data":"[NbConvertApp] Writing 342457 bytes to __results__.html\n"}
+]

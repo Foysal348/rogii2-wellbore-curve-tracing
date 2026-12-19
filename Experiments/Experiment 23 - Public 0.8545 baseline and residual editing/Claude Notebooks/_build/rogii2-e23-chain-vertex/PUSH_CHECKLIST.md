@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-chain-vertex (CPU, owner hosen42)
+- experiment: E23 Phase 1, the last difference between our T4 parent graph and the published one (about one vertex on 006edb3a and on 0176a9bf).
+- what changes: nothing; reads the saved outputs of rogii2-e23-chain-verify and rogii2-e23-chain-gpu and prints the differing vertices.
+- proven source (file:line): difference measured in rogii2-e23-chain-verify (e23_chain_check.csv).
+- measured vs guessed: nothing is tuned.
+- leakage check: test wells, no labels exist.
+- open gaps: the author's own maps are not published, so the cause can be localised but not proven.
+- smoke / local test: compiles; read only.
+- expected run time: about 2 min (estimate, reads three small files).
+- success criteria: the differing vertices and the stage in which they appear.
+- user OK: yes, in chat 2026-12-16 (sprint message, Phase 1). CPU only, no submission.

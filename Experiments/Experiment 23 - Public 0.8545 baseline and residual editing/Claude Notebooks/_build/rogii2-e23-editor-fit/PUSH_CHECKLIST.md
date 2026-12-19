@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-editor-fit (CPU, owner hosen42)
+- experiment: E23 Phase 4 residual editor: fit the residual editor: 5-fold OOF on the training wells chooses threshold, moves per window and move types; final model; ONE evaluation on dev32.
+- what changes: only the inputs and wells; code as in the earlier runs named below.
+- proven source (file:line): Experiment 23 README (dev32 oracles: fusion O2 +0.0428); STAGE_MAP.md for the public chain.
+- measured vs guessed: editor settings (LightGBM 63 leaves, 500 rounds, lr 0.05) are guesses; the policy is chosen on training-well OOF only.
+- leakage check: training wells (177 b12, trn.csv) are disjoint from dev32 and from valdump; dev32 is scored once at the end.
+- open gaps: public late-stage models may have seen any b12 well (cannot be excluded).
+- smoke / local test: fit stage ran end to end locally on fake inputs.
+- expected run time: about 30-60 min (estimate: 6 LightGBM fits of 500 rounds).
+- success criteria: 0 failed wells; for editor-fit the gate is +0.010 on dev32 with the 90 % interval above 0 and no scan type worse.
+- user OK: yes, "continue" in chat on 2026-12-17 (residual editor phase). CPU only, no submission.
