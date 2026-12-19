@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-img-train (GPU 2xT4, owner hosen42)
+- experiment: E23 Phase 5 image-conditioned edit ranker, full run: 177 training wells in 2 well folds (one per T4), 30 min training each, then out-of-fold predictions for the other fold and predictions for dev32.
+- what changes vs the dry-run: images now stay on the GPU and the edit masks are drawn there (the dry-run was CPU-bound: about 70 samples/s training, 100/s prediction). Model, loss and sampling unchanged.
+- proven source (file:line): dev32 oracles (work/pub8545/diag/o1.py): joint +0.0575, one edit per window +0.0409. Dry-run rogii2-e23-img-train-smoke: no error, pretrained weights loaded, both folds trained and predicted.
+- measured vs guessed: architecture, crop size, loss weights (user's spec), sampling and 30 min per fold are guesses; the policy will be chosen on training-well OOF only (work/pub8545/diag/img_eval.py), dev32 scored once.
+- leakage check: folds by well ID; train/dev overlap asserted in the code; no GT or zone in the inputs; labels only as targets.
+- open gaps: only the E7 ink map (a second map on the test wells would need new GPU inference); dev32 was used once before for the editor gate.
+- smoke / local test: GPU dry-run passed; the new GPU data path ran end to end locally on CPU (3 wells, few moves).
+- expected run time: about 45-55 min (load ~5-8 min, training 30 min, prediction ~10 min; estimate).
+- success criteria: both folds finish; OOF and dev predictions saved; OOF AUC "edit helps" above the LightGBM editor's 0.70-0.73 would be a first sign.
+- user OK: yes, the pasted Top-50 spec in chat on 2026-12-19 ("Initial training budget: Maximum 2 hours on Kaggle dual T4"). GPU ledger for this approval: ~5 of 120 min used (dry-run).

@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-img-train-smoke (GPU 2xT4, owner hosen42)
+- experiment: E23 Phase 5 image-conditioned edit ranker, 5-minute GPU dry-run: 8 training wells, 2 dev wells, 150 steps per fold on each T4, then prediction; measures samples/s for the full-run budget.
+- what changes: new e23_img_src.py train stage (EfficientNet-B0 ImageNet weights, 8 input channels, table-feature MLP, Huber + 0.5 BCE + 0.25 pairwise loss, AdamW 3e-4, FP16).
+- proven source (file:line): dev32 oracles (work/pub8545/diag/o1.py): joint +0.0575, one edit per window +0.0409; spec from the user (2026-12-19).
+- measured vs guessed: architecture, crop size 512 x 384, loss weights (from the user's spec) and sampling (6 positives + 4 hard negatives per window) are guesses; the policy is chosen on training-well OOF only.
+- leakage check: folds by well ID; train/dev overlap asserted in the code; no GT or zone in the inputs.
+- open gaps: only one ink map (E7); a second map on the test wells would need new GPU inference.
+- smoke / local test: local CPU run of train, predict and test inference on 3 wells (no pretrained weights): all stages end without error, predictions aligned with the tables.
+- expected run time: about 5-10 min (estimate).
+- success criteria: no error, both folds train, samples/s logged, predictions saved.
+- user OK: yes, the pasted Top-50 spec in chat on 2026-12-19: "Initial training budget: Maximum 2 hours on Kaggle dual T4" and "Start immediately ... the capped image-model experiment". GPU ledger for this approval: 0 of 120 min used before this run.

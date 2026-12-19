@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-img-test2 (CPU, owner hosen42)
+- experiment: E23 Phase 5, image-conditioned edit ranker (user's Top-50 spec, 2026-12-19). Prep stage: 1000 test wells, shard of 5 (no labels: baseline curves, public candidates, our test candidates) -> per window 5 image channels at 512 x 384 (RGB, E7 ink map, baseline curve mask), member polylines, edit list and table features.
+- what changes: new e23_img.py / e23_img_src.py; the window and edit code is e23_editor.py unchanged (same moves and features as the editor tables).
+- proven source (file:line): dev32 oracles (work/pub8545/diag/o1.py): all edits jointly +0.0575, one edit per window with true gains +0.0409; e23_editor.py windows() is the verified table code.
+- measured vs guessed: image size 512 x 384 and the min/max pooling are guesses; everything else is reused verified code.
+- leakage check: training wells (trn.csv) and dev32 are disjoint (asserted again in the train stage); no GT or zone enters the image channels or features.
+- open gaps: public late-stage models may have seen b12 wells (cannot be excluded); the dev32 wells were used once before (editor gate).
+- smoke / local test: local prep on 3 dev wells: 0 failed, windows, moves, labels and features identical to the earlier tables; rendering checked visually.
+- expected run time: about 10-30 min (estimate; table stage took 7-8 min for 89 wells).
+- success criteria: 0 failed wells.
+- user OK: yes, the pasted Top-50 spec in chat on 2026-12-19 ("Start immediately with CPU oracle analysis and the capped image-model experiment"). CPU only, no submission.
