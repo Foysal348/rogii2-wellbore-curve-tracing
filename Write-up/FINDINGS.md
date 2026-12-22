@@ -215,3 +215,12 @@ LightGBM regressor of S_FIN − S_CRB per 1600-row window on label-free features
 - **Trained residual editor (LightGBM, 177 wells): -0.0028 on the 32 wells, gate failed, not submitted.** Best OOF setting on training wells: -0.0003.
 - Lesson: a large oracle gain did not mean a learnable gain. Curve and map statistics separate helpful from harmful edits too weakly (AUC about 0.7).
 - Details: `Experiments/Experiment 23 - Public 0.8545 baseline and residual editing/README.md`.
+- **E23 Phase 5 (2026-12-19): image-conditioned edit ranker (EfficientNet-B0, 8 channels, 177 wells): out-of-fold +0.00006, nested -0.0021; stopped before dev32.**
+  AUC "edit helps" 0.58 to 0.64, below the table-only LightGBM (0.70 to 0.73). Each fold trained only 11 min (step-count bug). Joint dev32 oracle: +0.0575.
+  Rerun with full 30-min folds: AUC 0.64 to 0.67, every policy negative on training wells, nested -0.0008. Image path closed (GPU ~82 of 120 min).
+- **E23 Phase 6 (2026-12-19): 5 LB probes, the 0.8545 file plus LightGBM-editor edits: 0.8546 to 0.8549 (best p1, ALL edits tau .08 on binary/palette images, 71 wells).**
+  All slightly positive; dev32 had called p5 -0.0028 (LB +0.0002), so 32 wells cannot resolve +-0.001. No CONFIRM split exists for this path (dev32 only).
+- **E23 Phase 6, 12-20: policies split by image mode. Best s3 = 0.8555** (ADD .05 + REPLACE .02 on binary/palette, REPLACE .02 on colour; 524 wells).
+  The gain sits in binary/palette images (376 of 1,000 test wells vs 30 of 177 training wells); the OOF gain scaled by that share predicted the LB gain (+0.0008).
+  Colour DELETE+REPLACE -0.0002 on the LB. s2 0.8553, s4 0.8553, s5 0.8554, s1 0.8549.
+

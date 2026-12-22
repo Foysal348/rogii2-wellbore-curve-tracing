@@ -258,10 +258,18 @@ def apply_delta(final, dels, adds):
 
 def well_delta(metric, H, final, cap, sets, ours, ymap, mode, predict, pol, W=None):
     """label-free edits of one well (the test path): -> dels, adds, number of moves by type"""
-    W = W or NoLabels(metric, H); T = windows(metric, W, W.win, final, cap, sets, ours, ymap, mode, refs=True); OF = filter_ours(ours); nm = {6: "CR", 7: "CRR", 8: "FIN"}; dels, adds, n = [], [], [0, 0, 0]
-    for x in T:
+    W = W or NoLabels(metric, H); T = windows(metric, W, W.win, final, cap, sets, ours, ymap, mode, refs=True)
+    return window_deltas(T, [np.asarray(predict(x["X"]), float) if len(x["t"]) else None for x in T], pol, filter_ours(ours))
+
+
+def window_deltas(T, preds, pol, OF):
+    """windows with refs + per-window predictions + policy -> dels, adds, number of moves by type"""
+    nm = {6: "CR", 7: "CRR", 8: "FIN"}; dels, adds, n = [], [], [0, 0, 0]
+    for x, p in zip(T, preds):
         if not len(x["t"]): continue
-        p = np.asarray(predict(x["X"]), float).copy(); p[~np.isin(x["t"], pol["types"])] = -1e9; ch, _ = apply_policy(x, p, pol["tau"], pol["K"])
+        p = p.astype(float).copy()
+        if pol.get("off"): p = p + np.asarray(pol["off"], float)[np.minimum(x["t"], 2)] * np.isin(x["t"], (0, 1, 2))   # per-type threshold shift (DEL, ADD, REP)
+        p[~np.isin(x["t"], pol["types"])] = -1e9; ch, _ = apply_policy(x, p, pol["tau"], pol["K"])
         for j in ch:
             t, (bi, ci) = int(x["t"][j]), x["bc"][j]; n[t] += 1
             if t in (0, 2): dels.append((x["ids"][bi][1], x["ya"]))

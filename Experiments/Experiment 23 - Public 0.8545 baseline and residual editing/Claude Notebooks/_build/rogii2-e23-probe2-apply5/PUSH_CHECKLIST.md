@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-probe2-apply5 (CPU, owner hosen42)
+- experiment: 12-20 LB probes (user in chat: "হ্যাঁ, কাল p1+p3 combo সহ ৫টা সাবমিট দিবা"): LightGBM editor test deltas for 2 new binary/palette policies; shard 5 of 5.
+- what changes: q1 = ADD only, tau 0.05; q2 = ADD tau 0.05 plus REPLACE at 0.02 (per-type threshold shift, new "off" field in window_deltas); both only on binary and palette images. Wells of other modes get empty deltas without computing windows.
+- proven source (file:line): work/pub8545/diag/probe_pick2.py and the per-type check: binary/palette ADD .05 OOF +0.00038, dev32 +0.00043; ADD .05 + REP .02 OOF +0.00035, dev32 +0.00062. 12-19 LB: ALL .08 on binary/palette = 0.8549 (+0.0004), and scaling its OOF gain by the test mode mix predicts +0.00035.
+- measured vs guessed: OOF and dev32 measured; LB gain expected +0.0002 to +0.0008 (guess from the same scaling).
+- leakage check: label-free test path (NoLabels); no ground truth or zone used.
+- open gaps: probes only; 59974411 (0.8545) stays as backup.
+- smoke / local test: both policies ran locally on a binary dev well (q2 makes the same REPLACE as p2 there, as expected); same kernel code as probe-apply1..5 (1,000 wells, 0 failed) plus the mode skip.
+- expected run time: about 10-20 min (only ~75 binary/palette wells per shard; probe-apply took 16 s per well).
+- success criteria: 0 failed wells; every written well passes the official parser.
+- user OK: yes, in chat 2026-12-19/20: "হ্যাঁ, কাল p1+p3 combo সহ ৫টা সাবমিট দিবা". CPU only.

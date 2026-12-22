@@ -70,7 +70,7 @@ if STAGE == "prep":
 if STAGE in ("train", "infer"):
     import torch, torch.nn as nn, torch.nn.functional as F, multiprocessing as mp
     import e23_img as IM, e23_editor as ED
-    CMAP = ED.COLS.index("c_map"); HR, WR = IM.HR, IM.WR
+    CMAP = ED.COLS.index("c_map"); HR, WR = IM.HR, IM.WR; NGPU = int(os.environ.get("E23_NGPU", 2))   # set by the builder; CUDA is not touched before the fork
     def files(tag): return sorted(p for q in IDX.values() for p in q if "/img/" in p.replace(os.sep, "/") and p.endswith(".pkl.gz") and tag in p)
     def load1(f):
         """one prep file; member polylines -> rasterised pixels (y, x) on the 512 x 384 grid (the edit masks are drawn on the GPU from these)"""
@@ -141,14 +141,15 @@ if STAGE in ("train", "infer"):
             R[w["id"]] = Q
         return R, n / max(time.time() - t, 1e-6)
     def run_fold(r, TR, OTHER, budget_min):
-        torch.manual_seed(r); rng = np.random.default_rng(r); dev = torch.device(f"cuda:{r}" if torch.cuda.is_available() else "cpu"); cu = dev.type == "cuda"
+        torch.manual_seed(r); rng = np.random.default_rng(r); dev = torch.device(f"cuda:{r % NGPU}" if torch.cuda.is_available() else "cpu"); cu = dev.type == "cuda"
         if cu: torch.cuda.set_device(dev); torch.backends.cudnn.benchmark = True; print(f"fold {r} on {torch.cuda.get_device_name(dev)}", flush=True)
         wins = [x for w in TR for x in w["win"]]; wt = np.concatenate([np.full(len(w["win"]), 1.0 / len(w["win"])) for w in TR]); wt /= wt.sum(); imgs = to_gpu(wins, dev)
         net = Net(len(ED.COLS)).to(dev).to(memory_format=torch.channels_last); opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=1e-4); scaler = torch.cuda.amp.GradScaler(enabled=cu)
-        total, step, t0, hist = 10**9, 0, time.time(), []
+        step, t0, hist = 0, time.time(), []
         print(f"fold {r}: train wells {len(TR)} windows {len(wins)} | pretrained {net.pre}", flush=True); net.train()
         while True:
-            if step == 40: rate = 40 / (time.time() - t0); total = max(100, int(rate * (budget_min * 60 - (time.time() - t0)) + 40)); print(f"fold {r}: {rate * 64:.0f} samples/s -> {total} steps", flush=True)
+            el = time.time() - t0; frac = min(el / (budget_min * 60), 1.0)                   # schedule and stop by wall clock (v1 fixed the step count from the slow first 40 steps)
+            if step in (40, 400): print(f"fold {r}: step {step}, {step * 64 / el:.0f} samples/s so far", flush=True)
             sl, it, G = [], [], []
             for g_, k in enumerate(rng.choice(len(wins), 12, p=wt)):
                 for j in pick(wins[k], rng, 16): sl.append(k); it.append((wins[k], j)); G.append(g_)
@@ -157,22 +158,30 @@ if STAGE in ("train", "infer"):
             while len(it) < 64: sl.append(sl[-1]); it.append(it[-1]); G.append(G[-1])
             rem, add = points(it); xt = torch.from_numpy(np.stack([x["Xt"][j] for x, j in it])).to(dev); ty = torch.tensor([int(x["t"][j]) for x, j in it], device=dev)
             y = torch.tensor([float(x["y"][j]) for x, j in it], device=dev); g = torch.tensor(G, device=dev)
-            lr = 3e-4 * min(1.0, (step + 1) / 100) * (0.5 * (1 + np.cos(np.pi * min(step / max(total, 1), 1.0))) if step >= 100 else 1.0)
+            lr = 3e-4 * min(1.0, (step + 1) / 100) * (0.5 * (1 + np.cos(np.pi * frac)) if step >= 100 else 1.0)
             for q in opt.param_groups: q["lr"] = lr
             with torch.autocast("cuda", dtype=torch.float16, enabled=cu): p, h = net(build(imgs, torch.tensor(sl, device=dev), rem, add, dev), xt, ty)
             p, h = p.float(), h.float(); hub = F.smooth_l1_loss(p, 10 * y); bce = F.binary_cross_entropy_with_logits(h, (y < -1e-9).float())
             D = p[:, None] - p[None]; M = ((y[:, None] - y[None]) > 1e-3) & (g[:, None] == g[None]); rk = F.softplus(-D[M]).mean() if M.any() else p.sum() * 0
             loss = hub + 0.5 * bce + 0.25 * rk; opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.unscale_(opt); nn.utils.clip_grad_norm_(net.parameters(), 2.0); scaler.step(opt); scaler.update()
             hist.append((hub.item(), bce.item(), rk.item())); step += 1
-            if step % 200 == 0: a = np.mean(hist[-200:], 0); print(f"fold {r} step {step}/{total} | huber {a[0]:.4f} bce {a[1]:.4f} rank {a[2]:.4f} | lr {lr:.2e} | {(time.time() - t0) / 60:.1f} min", flush=True)
-            if step >= total or (SMOKE and step >= int(os.environ.get("E23_SMOKE_STEPS", 60))): break
+            if step % 200 == 0: a = np.mean(hist[-200:], 0); print(f"fold {r} step {step} ({frac:.0%}) | huber {a[0]:.4f} bce {a[1]:.4f} rank {a[2]:.4f} | lr {lr:.2e} | {(time.time() - t0) / 60:.1f} min", flush=True)
+            if frac >= 1.0 or (SMOKE and step >= int(os.environ.get("E23_SMOKE_STEPS", 60))): break
         del imgs; torch.save(net.state_dict(), f"{OUT}/model_r{r}.pt"); print(f"fold {r}: trained {step} steps in {(time.time() - t0) / 60:.1f} min", flush=True)
         R = {}
         for name, wells in OTHER.items():
             P, sp = predict(net, dev, wells); R.update(P); print(f"fold {r}: predicted {name} {len(wells)} wells, {sum(len(v) for v in P.values())} moves at {sp:.0f}/s | {(time.time() - t0) / 60:.1f} min", flush=True)
         pickle.dump(R, open(f"{OUT}/pred_r{r}.pkl", "wb"))
 
+def gpu_ok():
+    """a CUDA kernel runs on this GPU (checked in a child process, so the parent stays CUDA-free for the fork)"""
+    def chk():
+        import torch, torch.nn.functional as F
+        x = torch.randn(2, 8, 64, 64, device="cuda").half(); y = F.conv2d(x, torch.randn(4, 8, 3, 3, device="cuda").half()); print("GPU check:", torch.cuda.get_device_name(0), torch.__version__, float(y.float().abs().sum()) > 0, flush=True)
+    q = mp.get_context("fork").Process(target=chk); q.start(); q.join(); return q.exitcode == 0
+
 if STAGE == "train":
+    if os.environ.get("E23_NGPU") and not gpu_ok(): raise SystemExit("GPU check failed: stop before loading data")
     lim = (8, 2, 2) if SMOKE else (10**9,) * 3; TRN, DEV, TST = ([load1(f) for f in files(t)[:n]] for t, n in zip(("img-trn", "img-dev", "img-test"), lim))
     fold = {w["id"]: int(w["id"], 16) % 2 for w in TRN}; assert not set(fold) & {w["id"] for w in DEV}, "train / dev overlap"
     log("train wells", len(TRN), "dev", len(DEV), "test", len(TST), "| windows", sum(len(w["win"]) for w in TRN), "| moves", sum(len(x["t"]) for w in TRN for x in w["win"]))
@@ -181,6 +190,7 @@ if STAGE == "train":
     for r in range(2):
         tr = [w for w in TRN if fold[w["id"]] == r]; oth = dict(oof=[w for w in TRN if fold[w["id"]] != r], dev=DEV, **(dict(test=TST) if TST else {}))
         p = ctx.Process(target=run_fold, args=(r, tr, oth, B)); p.start(); PS.append(p)
+        if NGPU == 1: p.join()                                            # one GPU: folds one after the other
     for p in PS: p.join()
     assert all(p.exitcode == 0 for p in PS), [p.exitcode for p in PS]
     A, Bp = pickle.load(open(f"{OUT}/pred_r0.pkl", "rb")), pickle.load(open(f"{OUT}/pred_r1.pkl", "rb")); oof = {w: (A if fold[w] == 1 else Bp)[w] for w in fold}
@@ -196,7 +206,7 @@ if STAGE == "infer":
     FS = files("img-test"); ctx = mp.get_context("fork"); TY = tuple(int(q) for q in os.environ.get("E23_TYPES", "0,1,2").split(",")); log("test wells", len(FS), "| move types", TY)
     if SMOKE: FS = FS[:4]
     def inf(r):
-        dev = torch.device(f"cuda:{r}" if torch.cuda.is_available() else "cpu"); torch.cuda.set_device(dev) if dev.type == "cuda" else None; nets = []
+        dev = torch.device(f"cuda:{r % NGPU}" if torch.cuda.is_available() else "cpu"); torch.cuda.set_device(dev) if dev.type == "cuda" else None; nets = []
         for q in range(2):
             net = Net(len(ED.COLS)); net.load_state_dict(torch.load(find(f"model_r{q}.pt", "img-train"), map_location="cpu")); nets.append(net.to(dev).to(memory_format=torch.channels_last))
         R, mine, t = {}, FS[r::2], time.time()
@@ -205,7 +215,11 @@ if STAGE == "infer":
             for w in wells: R[w["id"]] = (P[0][w["id"]] + P[1][w["id"]]) / 2
             print(f"GPU {r}: {len(R)}/{len(mine)} wells | {(time.time() - t) / 60:.1f} min", flush=True)
         pickle.dump(R, open(f"{OUT}/test_r{r}.pkl", "wb"))
-    PS = [ctx.Process(target=inf, args=(r,)) for r in range(2)]; [p.start() for p in PS]; [p.join() for p in PS]; assert all(p.exitcode == 0 for p in PS)
+    PS = [ctx.Process(target=inf, args=(r,)) for r in range(2)]
+    for p in PS:
+        p.start()
+        if NGPU == 1: p.join()
+    [p.join() for p in PS]; assert all(p.exitcode == 0 for p in PS)
     A = pickle.load(open(f"{OUT}/test_r0.pkl", "rb")); A.update(pickle.load(open(f"{OUT}/test_r1.pkl", "rb"))); pickle.dump(A, open(f"{OUT}/test_preds.pkl", "wb")); log("done", len(A), "wells")
 
 if STAGE == "apply":

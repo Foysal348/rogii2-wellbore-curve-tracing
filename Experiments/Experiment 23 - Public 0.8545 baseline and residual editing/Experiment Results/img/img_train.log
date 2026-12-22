@@ -1,0 +1,86 @@
+[{"stream_name":"stderr","time":8.093439788,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.093472257,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.093476058,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.093478598,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.686019665,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.686048427,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.686054714,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.686061334,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.815013857,"data":"e23_eval.py 5960 chars\n"}
+,{"stream_name":"stdout","time":9.831309304,"data":"e23_editor.py 15682 chars\n"}
+,{"stream_name":"stdout","time":9.841744499,"data":"e23_img.py 3318 chars\n"}
+,{"stream_name":"stdout","time":9.856803004,"data":"19690 chars\n"}
+,{"stream_name":"stdout","time":213.287135744,"data":"[  3.4 min] train wells 177 dev 32 test 0 | windows 3326 | moves 297961\n"}
+,{"stream_name":"stdout","time":213.492354012,"data":"[  3.4 min] train wells 177 dev 32 test 0 | windows 3326 | moves 297961\n"}
+,{"stream_name":"stdout","time":219.506649711,"data":"Downloading: \"https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth\" to /root/.cache/torch/hub/checkpoints/efficientnet_b0_rwightman-7f5810bc.pth\n"}
+,{"stream_name":"stdout","time":219.709811071,"data":"Downloading: \"https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth\" to /root/.cache/torch/hub/checkpoints/efficientnet_b0_rwightman-7f5810bc.pth\n"}
+,{"stream_name":"stderr","time":219.784124516,"data":"\r  0%|          | 0.00/20.5M [00:00\u003c?, ?B/s]\r 74%|███████▍  | 15.1M/20.5M [00:00\u003c00:00, 159MB/s]\r100%|██████████| 20.5M/20.5M [00:00\u003c00:00, 175MB/s]\n"}
+,{"stream_name":"stderr","time":219.865229642,"data":"\r  0%|          | 0.00/20.5M [00:00\u003c?, ?B/s]\r 74%|███████▍  | 15.1M/20.5M [00:00\u003c00:00, 159MB/s]\r100%|██████████| 20.5M/20.5M [00:00\u003c00:00, 175MB/s]\n"}
+,{"stream_name":"stderr","time":219.865284408,"data":"\n"}
+,{"stream_name":"stderr","time":219.865291498,"data":"\r  0%|          | 0.00/20.5M [00:00\u003c?, ?B/s]\r 74%|███████▍  | 15.1M/20.5M [00:00\u003c00:00, 159MB/s]\r100%|██████████| 20.5M/20.5M [00:00\u003c00:00, 175MB/s]\n"}
+,{"stream_name":"stdout","time":220.697296231,"data":"fold 1 on Tesla T4fold 0 on Tesla T4\n"}
+,{"stream_name":"stdout","time":220.697330128,"data":"\n"}
+,{"stream_name":"stdout","time":220.900810092,"data":"fold 1 on Tesla T4fold 0 on Tesla T4\n"}
+,{"stream_name":"stdout","time":220.900847803,"data":"\n"}
+,{"stream_name":"stderr","time":221.873435356,"data":"/kaggle/working/e23_img_src.py:147: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":221.8734678,"data":"  net = Net(len(ED.COLS)).to(dev).to(memory_format=torch.channels_last); opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=1e-4); scaler = torch.cuda.amp.GradScaler(enabled=cu)\n"}
+,{"stream_name":"stdout","time":221.873916998,"data":"fold 0: train wells 86 windows 1638 | pretrained True\n"}
+,{"stream_name":"stderr","time":221.877604265,"data":"/kaggle/working/e23_img_src.py:147: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":221.877620291,"data":"  net = Net(len(ED.COLS)).to(dev).to(memory_format=torch.channels_last); opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=1e-4); scaler = torch.cuda.amp.GradScaler(enabled=cu)\n"}
+,{"stream_name":"stdout","time":221.877651824,"data":"fold 1: train wells 91 windows 1688 | pretrained True\n"}
+,{"stream_name":"stderr","time":222.075570147,"data":"/kaggle/working/e23_img_src.py:147: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":222.075624836,"data":"  net = Net(len(ED.COLS)).to(dev).to(memory_format=torch.channels_last); opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=1e-4); scaler = torch.cuda.amp.GradScaler(enabled=cu)\n"}
+,{"stream_name":"stderr","time":222.075632385,"data":"/kaggle/working/e23_img_src.py:147: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":222.075636501,"data":"  net = Net(len(ED.COLS)).to(dev).to(memory_format=torch.channels_last); opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=1e-4); scaler = torch.cuda.amp.GradScaler(enabled=cu)\n"}
+,{"stream_name":"stderr","time":222.075640726,"data":"\n"}
+,{"stream_name":"stderr","time":222.07564441,"data":"/kaggle/working/e23_img_src.py:147: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":222.075648308,"data":"  net = Net(len(ED.COLS)).to(dev).to(memory_format=torch.channels_last); opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=1e-4); scaler = torch.cuda.amp.GradScaler(enabled=cu)\n"}
+,{"stream_name":"stderr","time":222.07565251,"data":"/kaggle/working/e23_img_src.py:147: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":222.07565656,"data":"  net = Net(len(ED.COLS)).to(dev).to(memory_format=torch.channels_last); opt = torch.optim.AdamW(net.parameters(), lr=3e-4, weight_decay=1e-4); scaler = torch.cuda.amp.GradScaler(enabled=cu)\n"}
+,{"stream_name":"stdout","time":222.076843693,"data":"fold 0: train wells 86 windows 1638 | pretrained True\n"}
+,{"stream_name":"stdout","time":222.076887762,"data":"fold 1: train wells 91 windows 1688 | pretrained True\n"}
+,{"stream_name":"stdout","time":297.049947359,"data":"fold 1: 34 samples/s -\u003e 957 steps\n"}
+,{"stream_name":"stdout","time":297.128537725,"data":"fold 0: 34 samples/s -\u003e 956 steps\n"}
+,{"stream_name":"stdout","time":297.255412485,"data":"fold 1: 34 samples/s -\u003e 957 steps\n"}
+,{"stream_name":"stdout","time":297.25543103,"data":"fold 0: 34 samples/s -\u003e 956 steps\n"}
+,{"stream_name":"stdout","time":388.782908286,"data":"fold 1 step 200/957 | huber 0.5148 bce 0.6437 rank 0.6616 | lr 2.69e-04 | 2.8 min\n"}
+,{"stream_name":"stdout","time":388.988077655,"data":"fold 1 step 200/957 | huber 0.5148 bce 0.6437 rank 0.6616 | lr 2.69e-04 | 2.8 min\n"}
+,{"stream_name":"stdout","time":394.325357624,"data":"fold 0 step 200/956 | huber 0.4385 bce 0.6442 rank 0.6644 | lr 2.69e-04 | 2.9 min\n"}
+,{"stream_name":"stdout","time":394.527914012,"data":"fold 0 step 200/956 | huber 0.4385 bce 0.6442 rank 0.6644 | lr 2.69e-04 | 2.9 min\n"}
+,{"stream_name":"stdout","time":514.770713159,"data":"fold 1 step 400/957 | huber 0.3611 bce 0.5448 rank 0.5594 | lr 1.89e-04 | 4.9 min\n"}
+,{"stream_name":"stdout","time":514.976433171,"data":"fold 1 step 400/957 | huber 0.3611 bce 0.5448 rank 0.5594 | lr 1.89e-04 | 4.9 min\n"}
+,{"stream_name":"stdout","time":521.14953132,"data":"fold 0 step 400/956 | huber 0.2994 bce 0.5318 rank 0.5557 | lr 1.89e-04 | 5.0 min\n"}
+,{"stream_name":"stdout","time":521.352252452,"data":"fold 0 step 400/956 | huber 0.2994 bce 0.5318 rank 0.5557 | lr 1.89e-04 | 5.0 min\n"}
+,{"stream_name":"stdout","time":640.283903033,"data":"fold 1 step 600/957 | huber 0.2680 bce 0.4643 rank 0.5055 | lr 9.22e-05 | 7.0 min\n"}
+,{"stream_name":"stdout","time":640.489489203,"data":"fold 1 step 600/957 | huber 0.2680 bce 0.4643 rank 0.5055 | lr 9.22e-05 | 7.0 min\n"}
+,{"stream_name":"stdout","time":648.412674464,"data":"fold 0 step 600/956 | huber 0.2409 bce 0.4729 rank 0.5236 | lr 9.19e-05 | 7.1 min\n"}
+,{"stream_name":"stdout","time":648.615215941,"data":"fold 0 step 600/956 | huber 0.2409 bce 0.4729 rank 0.5236 | lr 9.19e-05 | 7.1 min\n"}
+,{"stream_name":"stdout","time":765.19804716,"data":"fold 1 step 800/957 | huber 0.2503 bce 0.4030 rank 0.4696 | lr 1.97e-05 | 9.1 min\n"}
+,{"stream_name":"stdout","time":765.403841906,"data":"fold 1 step 800/957 | huber 0.2503 bce 0.4030 rank 0.4696 | lr 1.97e-05 | 9.1 min\n"}
+,{"stream_name":"stdout","time":776.094302363,"data":"fold 0 step 800/956 | huber 0.2095 bce 0.4189 rank 0.4933 | lr 1.95e-05 | 9.2 min\n"}
+,{"stream_name":"stdout","time":776.296748866,"data":"fold 0 step 800/956 | huber 0.2095 bce 0.4189 rank 0.4933 | lr 1.95e-05 | 9.2 min\n"}
+,{"stream_name":"stdout","time":863.2716542,"data":"fold 1: trained 957 steps in 10.7 min\n"}
+,{"stream_name":"stdout","time":863.477318172,"data":"fold 1: trained 957 steps in 10.7 min\n"}
+,{"stream_name":"stdout","time":875.981194669,"data":"fold 0: trained 956 steps in 10.9 min\n"}
+,{"stream_name":"stdout","time":876.183715672,"data":"fold 0: trained 956 steps in 10.9 min\n"}
+,{"stream_name":"stdout","time":1416.409518256,"data":"fold 1: predicted oof 86 wells, 145263 moves at 263/s | 19.9 min\n"}
+,{"stream_name":"stdout","time":1416.61576985,"data":"fold 1: predicted oof 86 wells, 145263 moves at 263/s | 19.9 min\n"}
+,{"stream_name":"stdout","time":1520.24345829,"data":"fold 0: predicted oof 91 wells, 152698 moves at 237/s | 21.6 min\n"}
+,{"stream_name":"stdout","time":1520.449906329,"data":"fold 0: predicted oof 91 wells, 152698 moves at 237/s | 21.6 min\n"}
+,{"stream_name":"stdout","time":1658.06221184,"data":"fold 1: predicted dev 32 wells, 68447 moves at 283/s | 23.9 min\n"}
+,{"stream_name":"stdout","time":1658.268564012,"data":"fold 1: predicted dev 32 wells, 68447 moves at 283/s | 23.9 min\n"}
+,{"stream_name":"stdout","time":1791.961439336,"data":"fold 0: predicted dev 32 wells, 68447 moves at 252/s | 26.2 min\n"}
+,{"stream_name":"stdout","time":1792.168994949,"data":"fold 0: predicted dev 32 wells, 68447 moves at 252/s | 26.2 min\n"}
+,{"stream_name":"stdout","time":1792.495935907,"data":"[ 29.7 min] oof AUC gain\u003e0 by type (DEL, ADD, REP): [np.float64(0.638), np.float64(0.632), np.float64(0.582)] | AUC harm: [np.float64(0.639), np.float64(0.672), np.float64(0.56)]\n"}
+,{"stream_name":"stdout","time":1792.516425132,"data":"[ 29.7 min] dev AUC gain\u003e0 by type (DEL, ADD, REP): [np.float64(0.681), np.float64(0.595), np.float64(0.524)] | AUC harm: [np.float64(0.703), np.float64(0.758), np.float64(0.603)]\n"}
+,{"stream_name":"stdout","time":1792.698488508,"data":"[ 29.7 min] oof AUC gain\u003e0 by type (DEL, ADD, REP): [np.float64(0.638), np.float64(0.632), np.float64(0.582)] | AUC harm: [np.float64(0.639), np.float64(0.672), np.float64(0.56)]\n"}
+,{"stream_name":"stdout","time":1792.698522998,"data":"[ 29.7 min] dev AUC gain\u003e0 by type (DEL, ADD, REP): [np.float64(0.681), np.float64(0.595), np.float64(0.524)] | AUC harm: [np.float64(0.703), np.float64(0.758), np.float64(0.603)]\n"}
+,{"stream_name":"stderr","time":1799.263404075,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1799.26343436,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1799.419501945,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1799.419528775,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1800.219374921,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1800.29418824,"data":"[NbConvertApp] Writing 55625 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1802.778642059,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1803.29702815,"data":"[NbConvertApp] Writing 359049 bytes to __results__.html\n"}
+]

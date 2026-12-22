@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-img-train2 (GPU 2xT4, owner hosen42)
+- experiment: E23 Phase 5 image-conditioned edit ranker, rerun with the training-length bug fixed: 2 well folds on 2 T4s, 30 min training each (by wall clock), then OOF predictions for the other fold and dev32 predictions.
+- what changes vs rogii2-e23-img-train (v1): only the schedule (learning rate and stop by wall clock; v1 trained 10.7 of 30 min per fold) plus a 1-second CUDA check before data loading. Model, data, loss and sampling unchanged. Third push of this kernel: the two earlier 2xT4 pushes (13:43, 13:59 UTC) and a P100 variant (14:11) were cancelled while queued, no GPU used.
+- proven source (file:line): v1 log (Experiment Results/img/img_train.log): ~95 samples/s real speed, loss still falling at the end; OOF policy +0.00006 (undertrained).
+- measured vs guessed: architecture, crop size, loss weights (user's spec) and sampling are guesses; policy chosen on training-well OOF only (e23_img_eval.py); dev32 scored once and only if OOF passes.
+- leakage check: folds by well ID; train/dev overlap asserted; no GT or zone in the inputs; dev32 has not been scored with any image model.
+- open gaps: only the E7 ink map; test inference of REPLACE/ADD policies would not fit the remaining approved GPU time.
+- smoke / local test: v1 full run and dry-run ran without error; the change is 5 lines in the training loop (syntax checked; same code path otherwise).
+- expected run time: about 50 min (load 3.5 + training 30 + prediction ~15 min).
+- success criteria: both folds train 30 min; OOF nested policy gain >= +0.002 to go on to dev32 (user's spec gate).
+- user OK: yes, in chat on 2026-12-19: "হ্যাঁ, ভুল ঠিক করে আরেকবার চালাও", "না, আমি cancel করিনি, আবার push করো" and "১ ঘণ্টা পরে 2×T4-এ আবার push করো". GPU ledger for the 2 h approval: ~36 of 120 min used before this run.

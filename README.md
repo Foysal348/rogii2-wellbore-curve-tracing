@@ -59,6 +59,8 @@ Local CV from E7 on = 90 E5 val wells (60 b12 + 30 b11), well mean.
 | 2026-12-06 | E14 mix: E7-CRB + E11-FIN selector (Foysal) | 0.7555 | **0.7355** |
 | 2026-12-13 | E22 K3E (best of 5 E22 policies) | 0.7552 | 0.7348 |
 | 2026-12-16 | E23: public baseline by MatveyVarfolomeev, unchanged | 0.8663 on 32 b12 wells (not the 90-well val) | **0.8545** |
+| 2026-12-19 | E23 probe p1: baseline + LightGBM editor, all edit types tau .08, binary/palette images only (4 more probes 0.8546-0.8548) | dev32 +0.0004 | **0.8549** |
+| 2026-12-20 | E23 s3: baseline + LightGBM editor, ADD .05 + REPLACE .02 on binary/palette, REPLACE .02 on colour (4 more 0.8549-0.8554) | dev32 +0.0007 (bp part +0.0006) | **0.8555** |
 
 Decoder changes: local ≈ LB. Filter: local overestimates LB by ~0.04–0.06.
 
@@ -79,7 +81,7 @@ Decoder changes: local ≈ LB. Filter: local overestimates LB by ~0.04–0.06.
 | 20 | Readout oracle (CPU) | 2026-12-08 | done (v4, 304 wells; v3 cancelled) | gate PASS; top5 best, S4 0.885 / 0.883 | — | dp_l1 worst even on clean data |
 | 21 | E19 tracer inference (GPU) | 2026-12-08 | built; CPU smoke PASS; decoder + readout chosen on SEL (`e21-sel`) before DEV/CONFIRM (`e21-infer`) | oracle top5_cut 1.000 | — | old E6_FINAL was tuned on old maps + DEV: replaced by a SEL grid |
 | 22 | Embedding + multi-source selector on E7 (CPU) | 2026-12-13 | done; 5 test shards 1000/1000, FAILED 0; 5 LB submits | K3E 0.7552, CRE0 0.7566 | K3E 0.7348 | Old path (user OK). Threshold 0 gives +0.008 on LB; E15 embedding only +0.0014; nothing beats 0.7355 |
-| 23 | Public 0.8545 baseline and residual editing | 2026-12-16 to 12-17 | done; residual editor gate failed | dev32 0.8663, editor 0.8635 | baseline 0.8545 | Oracle +0.0605, but the trained editor gave -0.0028; not submitted |
+| 23 | Public 0.8545 baseline and residual editing | 2026-12-16 to 12-20 | done; editor and image-ranker gates failed | dev32 0.8663, editor 0.8635 | 0.8545, probes up to 0.8555 | Oracle +0.0605; trained editor -0.0028 on dev32 but +0.0001 to +0.0004 on the LB (5 probes); image ranker negative on training wells |
 
 ## Known baselines (from AGENTS.md)
 - Official U-Net + skeleton linking baseline ≈ 0.42 public (one training batch). More batches help.

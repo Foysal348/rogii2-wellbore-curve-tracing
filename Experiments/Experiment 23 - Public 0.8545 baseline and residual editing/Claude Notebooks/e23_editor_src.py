@@ -95,6 +95,7 @@ if STAGE == "fit":
 if STAGE == "apply":                                                    # test wells -> deltas/<id>.json (applied to the baseline file outside Kaggle)
     import cv2, zipfile, io, multiprocessing as mp
     pol = json.load(open(find("policy.json", "editor-fit"))); MODEL = find("editor.txt", "editor-fit"); k, n = map(int, os.environ.get("E23_SHARD", "0/1").split("/"))
+    POLS = json.loads(os.environ["E23_POLICIES"]) if os.environ.get("E23_POLICIES") else {"main": pol}
     ids = sorted(f[:-4] for f in IDX if f.endswith(".pkl") and find(f, "/ours/"))[k::n]; csv.field_size_limit(2**31 - 1); FINAL = {}
     with zipfile.ZipFile(find("submission.csv.zip", "e23-pub8545")) as z, z.open("submission.csv") as b, io.TextIOWrapper(b, encoding="utf-8", newline="") as t:
         for r in csv.DictReader(t):
@@ -112,10 +113,18 @@ if STAGE == "apply":                                                    # test w
             if not _M: _M["m"] = lgb.Booster(model_file=MODEL)
             d = pickle.load(open(find(w + ".pkl", "/ours/"), "rb")); ours = {q: (d["curves"][q], np.asarray(d["p"][q])) for q in d["curves"]}; ymap = cv2.dilate(load_map(w), np.ones((3, 3), np.uint8))
             B = dict(np.load(find(w + ".npz", "/bank/"), allow_pickle=False)); a = np.r_[0, np.cumsum(B["n"])]; cap = {f"{i}_grid": B["grid"][a[i]:a[i + 1]] for i in range(len(B["tops"]))}
-            final = json.loads(FINAL[w]); dels, adds, nmv = ED.well_delta(metric, d["H"], final, cap, B, ours, ymap, d["mode"], lambda X: _M["m"].predict(X, num_threads=1), pol)
-            new = ED.apply_delta(final, dels, adds); metric._parse_curves(json.dumps(new), metric.ParticipantVisibleError, w)
-            if len(new) > metric.MAX_CURVES: dels, adds, nmv = [], [], [0, 0, 0]
-            json.dump(dict(dels=dels, adds=adds), open(f"{OUT}/deltas/{w}.json", "w")); return dict(id=w, sec=round(time.time() - t, 1), dels=nmv[0], adds=nmv[1], reps=nmv[2], curves=len(new), err="")
+            final = json.loads(FINAL[w])
+            if all(pl.get("modes") and d["mode"] not in pl["modes"] for pl in POLS.values()):     # no policy applies to this image mode: empty deltas
+                for nm_ in POLS: os.makedirs(f"{OUT}/deltas/{nm_}", exist_ok=True); json.dump(dict(dels=[], adds=[]), open(f"{OUT}/deltas/{nm_}/{w}.json", "w"))
+                return dict(id=w, mode=d["mode"], sec=round(time.time() - t, 1), err="", **{nm_: 0 for nm_ in POLS})
+            NL = ED.NoLabels(metric, d["H"]); T = ED.windows(metric, NL, NL.win, final, cap, B, ours, ymap, d["mode"], refs=True); OF = ED.filter_ours(ours)
+            P = [_M["m"].predict(x["X"], num_threads=1) if len(x["t"]) else None for x in T]; row = dict(id=w, mode=d["mode"], sec=0.0, err="")
+            for nm_, pl in POLS.items():
+                dels, adds, nmv = ED.window_deltas(T, P, pl, OF) if (not pl.get("modes") or d["mode"] in pl["modes"]) else ([], [], [0, 0, 0])
+                new = ED.apply_delta(final, dels, adds); metric._parse_curves(json.dumps(new), metric.ParticipantVisibleError, w)
+                if len(new) > metric.MAX_CURVES: dels, adds, nmv = [], [], [0, 0, 0]
+                os.makedirs(f"{OUT}/deltas/{nm_}", exist_ok=True); json.dump(dict(dels=dels, adds=adds), open(f"{OUT}/deltas/{nm_}/{w}.json", "w")); row[nm_] = sum(nmv)
+            row["sec"] = round(time.time() - t, 1); return row
         except Exception: return dict(id=w, err=traceback.format_exc()[-600:])
     with mp.get_context("fork").Pool(4, maxtasksperchild=8) as Q: R = list(Q.imap_unordered(job, ids))
-    R = pd.DataFrame(R); R.to_csv(f"{OUT}/apply_log.csv", index=False); print(R.drop(columns="err").describe().round(2).to_string()); print("wells", len(R), "failed", int((R.err != "").sum()), R[R.err != ""].err.head(2).tolist(), f"| {(time.time() - T0) / 60:.1f} min")
+    R = pd.DataFrame(R); R.to_csv(f"{OUT}/apply_log.csv", index=False); print(R.drop(columns=["err"]).describe().round(2).to_string()); print("policies", POLS); print("wells", len(R), "failed", int((R.err != "").sum()), R[R.err != ""].err.head(2).tolist(), f"| {(time.time() - T0) / 60:.1f} min")

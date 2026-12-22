@@ -1,0 +1,11 @@
+# PUSH_CHECKLIST: rogii2-e23-probe-apply4 (CPU, owner hosen42)
+- experiment: 12-19 LB probes requested by the user ("আজকে যতগুলো সাবমিট বাকি আছে সব দিবা"): the Phase 4 LightGBM editor (editor.txt, trained on 177 wells) writes test deltas for 5 policies in one pass; shard 4 of 5 (200 test wells).
+- what changes: apply stage handles several policies at once (e23_editor.window_deltas, same edits as well_delta: checked on 2 dev wells); policies p1 ALL tau .08 binary+palette, p2 REPLACE .02 binary+palette, p3 REPLACE .02, p4 REPLACE .05, p5 DELETE+REPLACE .02 (OOF-chosen policy).
+- proven source (file:line): work/pub8545/diag/probe_pick.py: p1-p4 are the best settings on training OOF and dev32 together (+0.00004 to +0.00016 OOF, +0.00013 to +0.00059 dev); p5 gave -0.0028 on dev32 (contrast probe).
+- measured vs guessed: p1-p4 were picked with dev32 in view, so their dev numbers are optimistic; expected LB change is near zero.
+- leakage check: test path is label-free (NoLabels); no GT or zone used.
+- open gaps: these are probes, not a gated improvement; best LB 0.8545 (59974411) must stay a final selection.
+- smoke / local test: multi-policy code ran locally on 2 dev wells (deltas equal to well_delta); the same inputs ran on all 1,000 test wells in img-test1..5 (0 failed).
+- expected run time: about 40-60 min (estimate from img-test prep, 54-65 min with images).
+- success criteria: 0 failed wells; every written well passes the official parser.
+- user OK: yes, in chat on 2026-12-19: "আজকে যতগুলো সাবমিট বাকি আছে সব দিবা". CPU only.

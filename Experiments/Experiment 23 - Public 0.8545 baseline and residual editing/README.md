@@ -1,4 +1,4 @@
-# Experiment 23: public 0.8545 baseline and residual curve editing, Phases 1-4 (2026-12-16 to 12-17)
+# Experiment 23: public 0.8545 baseline and residual curve editing, Phases 1-6 (2026-12-16 to 12-19)
 
 Baseline: "ROGII Curve-PQ Risk-Aware Curve Editing" by MatveyVarfolomeev (code Apache 2.0, model files for competition and non-commercial
 research use), built on work by Simon Makumi and Moran Zavdi / Aeterna. Notebook: https://www.kaggle.com/code/matveyvarfolomeev/rogii-curve-pq-risk-aware-curve-editing
@@ -7,7 +7,9 @@ research use), built on work by Simon Makumi and Moran Zavdi / Aeterna. Notebook
 - **Baseline reproduced bit for bit** (1,000 of 1,000 rows, same ZIP hash) and submitted unchanged: **public LB 0.8545**, rank 100 of 578.
 - **Candidate fusion passes its gate.** Choosing better among existing curves could lift the 32 development wells from 0.8663 to at most 0.9268.
 - **Guided tracer and crossing repair fail their gates** and are dropped for now.
-- **The trained residual editor fails its gate** (-0.0028 on the 32 wells) and was not submitted. Best LB stays 0.8545. See Phase 4.
+- **The trained residual editor fails its gate** (-0.0028 on the 32 wells). See Phase 4.
+- **The image-conditioned edit ranker fails already on the training wells**, also after a full-length rerun (nested -0.0008). The 32 dev wells were not used. See Phase 5.
+- **LB probes with the residual editor (12-19 and 12-20, user's request): all 10 above 0.8545; best 0.8555** (s3: ADD and REPLACE on binary / palette images, REPLACE on colour images). See Phase 6.
 
 | Gate (oracle gain) | Gain | 90 % interval | Rule | Verdict |
 |---|---|---|---|---|
@@ -103,3 +105,72 @@ evaluate once on the 32 development wells. Gate: gain >= +0.010, 90 % interval a
 
 **Decision:** stop this editor. The public pipeline already has its own trained editors (+0.030), and what is left is not visible in curve and map statistics.
 Whether a model that looks at the image itself can see it is untested.
+
+## Phase 5: image-conditioned edit ranker (2026-12-19). Stopped on training wells, dev32 not used
+**Plan (user's Top-50 spec, pasted in chat 2026-12-19):** oracles first, then an image model that judges each edit, at most 2 h on 2xT4, no submission without approval.
+
+**Oracles on dev32** (`e23_oracles_dev32.py`, pool = baseline + unused public candidates + CR, CRR, FIN; exact unless "greedy"):
+
+| Edits allowed | Gain | 90 % interval |
+|---|---|---|
+| DELETE | +0.0228 | 0.014 to 0.033 |
+| ADD | +0.0212 | 0.012 to 0.033 |
+| REPLACE (greedy) | +0.0202 | 0.015 to 0.026 |
+| **Any subset (joint, exact)** | **+0.0575** | 0.043 to 0.074 |
+| One edit per window (greedy, true gains) | +0.0409 | 0.030 to 0.053 |
+
+Earlier: crossing repair +0.0013, tracer +0.0009, SPLICE / JOIN +0.0050 (over O4). Joint headroom 0.058 to 0.066 falls in the spec's "0.035 to 0.060" band, so the model was
+trained on DELETE, ADD and REPLACE.
+
+**Model:** EfficientNet-B0 (ImageNet), 8 channels at 512 x 384 per 1,600-row window (RGB min-pooled, E7 ink map, all baseline curves, curve removed,
+curve added, changed region) plus the 101 table features; Huber + 0.5 BCE (harmful) + 0.25 pairwise ranking; AdamW 3e-4, FP16; 2 well folds, one per T4.
+Inputs: `e23_img.py`, `e23_img_src.py` (prep / train / infer / apply). Prep: 209 labelled wells and 1,000 test wells, 0 failed.
+
+**Result (177 training wells, out-of-fold):**
+- AUC for "this edit helps": DELETE 0.638, ADD 0.632, REPLACE 0.582. The table-only LightGBM editor had 0.70 to 0.73.
+- Best policy (REPLACE, threshold 0.04, 1 edit): +0.00006, 5 wells better, 1 worse. With the policy picked on the other fold: -0.0021 +- 0.0013.
+- Spec gate: below +0.002 means stop. The 32 dev wells were not scored with this model.
+
+**Execution flaw:** the training length was fixed from the speed of the first 40 steps (34 samples/s, startup), so each fold trained 10.7 min (about
+61,000 samples) instead of 30. Real speed was about 95 samples/s. The code now stops by wall clock. GPU used: about 36 of 120 approved minutes.
+
+**Rerun with the fix (img-train2, 2xT4, user OK 12-19; three pushes were cancelled while queued, the fourth ran 15:48-16:34 UTC):** 30.0 min of training per fold
+(about 3,000 steps each, 3 times v1). Out-of-fold AUC "edit helps": DELETE 0.638, ADD 0.669, REPLACE 0.639, still below LightGBM.
+Every policy in the grid is negative on the training wells (best REPLACE 0.04, 1 edit: -0.00077); nested -0.0008 +- 0.0006. Gate failed again; dev32 not scored.
+GPU used in total: about 82 of 120 approved minutes. Log and grid: `Experiment Results/img/img_train2.log`, `img_train2_oof_eval.txt`.
+
+## Phase 6: LB probes with the residual editor (2026-12-19, user: "submit all of today's")
+No candidate had passed a gate, so the five submissions were used as probes: the 0.8545 file plus edits from the Phase 4 LightGBM editor
+(final model, 177 wells), five policies picked on training OOF and dev32 (`work/pub8545/diag/probe_pick.py`). The test deltas come from five CPU kernels
+(probe-apply1..5, 1,000 wells, 0 failed; one pass writes all five policies). They are applied locally to the baseline file; unchanged rows stay byte-identical.
+
+| Probe | Edits | Image modes | Wells changed | OOF | dev32 | **Public LB** |
+|---|---|---|---|---|---|---|
+| p1 | DELETE, ADD, REPLACE, tau 0.08 | binary and palette only | 71 | +0.00016 | +0.0004 | **0.8549** |
+| p3 | REPLACE, tau 0.02 | all | 473 | +0.00004 | +0.0006 | 0.8548 |
+| p2 | REPLACE, tau 0.02 | binary and palette only | 183 | +0.00005 | +0.0006 | 0.8547 |
+| p5 | DELETE + REPLACE, tau 0.02 (Phase 4 choice) | all | 668 | -0.0003 | -0.0028 | 0.8547 |
+| p4 | REPLACE, tau 0.05 | all | 78 | -0.00007 | +0.0001 | 0.8546 |
+
+- All five gain +0.0001 to +0.0004 over 0.8545: the editor is weak but not harmful on the public LB.
+- dev32 called p5 harmful (-0.0028), the LB says +0.0002. 32 wells cannot resolve gains of +-0.001.
+- Test has far more binary and palette images (376 of 1,000) than dev32 (14 of 32) or the training wells (30 of 177).
+- Kept as backup: 59974411 (0.8545).
+
+**12-20: policies split by image mode** (user: "p1+p3 combo and 5 submissions"). `work/pub8545/diag/probe_pick2.py` scores each policy per mode group on OOF and dev32.
+Binary / palette images: ADD at tau 0.05 beats p1's policy (OOF +0.00038, dev32 +0.00043). Colour images: nothing is clearly positive; colour ADD is negative on OOF.
+New test deltas: probe2-apply1..5 (binary / palette wells only, 1,000 wells, 0 failed; new per-type threshold field "off"). Built with `work/pub8545/assemble_combo.py`.
+
+| # | Binary / palette | Colour | Wells changed | **Public LB** |
+|---|---|---|---|---|
+| s1 | p1 (ALL, tau 0.08) | p3 (REPLACE 0.02) | 361 | 0.8549 |
+| s2 | ADD 0.05 | REPLACE 0.02 | 416 | 0.8553 |
+| **s3** | **ADD 0.05 + REPLACE 0.02** | **REPLACE 0.02** | 524 | **0.8555** |
+| s4 | ADD 0.05 + REPLACE 0.02 | DELETE + REPLACE 0.02 | 658 | 0.8553 |
+| s5 | ADD 0.05 + REPLACE 0.02 | none | 234 | 0.8554 |
+
+- The gain comes from binary / palette images. Scaling the OOF gain per binary / palette well (+0.0020) by their test share (376 of 1,000) predicted +0.0008 for ADD 0.05; s2 got +0.0008.
+- Colour DELETE + REPLACE costs 0.0002 (s4 vs s3): dev32 was right there, OOF was not. Colour REPLACE adds about +0.0001 (s3 vs s5).
+- Per-mode threshold scans (palette and binary separately) found no neighbour of s3's policy better on both OOF and dev32.
+- Suggested final pair: s3 (60141035, 0.8555) and the untouched baseline 59974411 (0.8545).
+
