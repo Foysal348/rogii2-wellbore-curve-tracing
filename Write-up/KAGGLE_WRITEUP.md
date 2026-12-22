@@ -1,7 +1,7 @@
 # 186th place (private 0.8625): public 0.8545 pipeline + a mode-aware residual curve editor
 
 **Team:** Md. Hamid Hosen, FOYSAL · **Private LB 0.8625** (rank 186 of 725) · Public LB 0.8555
-**Code:** https://github.com/Foysal348/rogii2-wellbore-curve-tracing
+**Code:** https://github.com/hamidhosen42/ROGII-Wellbore-curves-recognition
 
 ## TL;DR
 - Our final submission is the public **"ROGII Curve-PQ Risk-Aware Curve Editing"** notebook by **MatveyVarfolomeev**, which builds on work by **Simon Makumi** and **Moran Zavdi / Aeterna**. We ran it unchanged and reproduced its file bit for bit. All credit for the base score goes to them.
